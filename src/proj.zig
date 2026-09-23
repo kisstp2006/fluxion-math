@@ -23,8 +23,8 @@
 //! page nine.
 //!
 //! Handedness is not an API's business. Right-handed is the usual choice - it
-//! is what glTF, Blender and OpenGL's own conventions use - and means the
-//! camera looks down `-z` with `+y` up. Left-handed points the camera down
+//! is what glTF and OpenGL's own conventions use - and means the camera
+//! looks down `-z` with `+y` up. Left-handed points the camera down
 //! `+z`, which is the older Direct3D house style. Pick one, keep it, and pass
 //! the same `Handedness` on every backend.
 //!
@@ -57,8 +57,8 @@ const Mat4 = mat.Mat4;
 
 /// Which way the world is wound. Yours to choose; see the note above.
 pub const Handedness = enum {
-    /// The camera looks down `-z`, with `+x` right and `+y` up. What glTF,
-    /// Blender and OpenGL's own conventions use.
+    /// The camera looks down `-z`, with `+x` right and `+y` up. What glTF
+    /// and OpenGL's own conventions use.
     right,
     /// The camera looks down `+z`. The older Direct3D house style.
     left,

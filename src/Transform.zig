@@ -19,7 +19,7 @@
 //! turning is a shear, and a shear is not a scale, a rotation and a position.
 //! `mul` and `inverse` say so where they are defined, and `toMat4().mul(...)`
 //! is the way out when the general answer is needed. This is not a shortcut
-//! this library took - it is what glTF, Unity and every scene graph do,
+//! this library took - it is what glTF and every scene graph do,
 //! because the alternative is storing a matrix and losing everything above.
 
 const std = @import("std");
@@ -246,8 +246,8 @@ pub inline fn up(self: Transform) Vec3 {
 }
 
 /// Its own `-z`, which is forward in a right-handed world - the convention
-/// glTF, Blender and this library's `proj` default all use. In a left-handed
-/// one, forward is `back()`.
+/// glTF and this library's `proj` default both use. In a left-handed one,
+/// forward is `back()`.
 pub inline fn forward(self: Transform) Vec3 {
     return self.rotation.rotate(.init(0, 0, -1));
 }
