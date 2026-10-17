@@ -1,0 +1,3 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)Fluxion.Math/buildTransitive/Fluxion.Math.targets" />
+</Project>

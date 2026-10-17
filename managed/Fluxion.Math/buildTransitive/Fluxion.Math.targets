@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <FluxionMathRuntimeDir Condition="'$(FluxionMathRuntimeDir)' == '' and Exists('$(MSBuildThisFileDirectory)../runtimes')">$(MSBuildThisFileDirectory)../runtimes</FluxionMathRuntimeDir>
+    <FluxionMathRuntimeDir Condition="'$(FluxionMathRuntimeDir)' == ''">$(MSBuildThisFileDirectory)../../../zig-out/runtimes</FluxionMathRuntimeDir>
+    <FluxionMathBrowserObject Condition="'$(FluxionMathBrowserObject)' == '' and Exists('$(FluxionMathRuntimeDir)/browser-wasm/native/fluxion_math.o')">$(FluxionMathRuntimeDir)/browser-wasm/native/fluxion_math.o</FluxionMathBrowserObject>
+    <FluxionMathBrowserObject Condition="'$(FluxionMathBrowserObject)' == ''">$(MSBuildThisFileDirectory)../../../zig-out/browser-wasm/fluxion_math.o</FluxionMathBrowserObject>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'browser-wasm'">
+    <NativeFileReference Include="$(FluxionMathBrowserObject)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
+    <AndroidNativeLibrary Include="$(FluxionMathRuntimeDir)/android-arm64/native/libfluxion_math.so" Abi="arm64-v8a" Condition="Exists('$(FluxionMathRuntimeDir)/android-arm64/native/libfluxion_math.so')" />
+    <AndroidNativeLibrary Include="$(FluxionMathRuntimeDir)/android-arm/native/libfluxion_math.so" Abi="armeabi-v7a" Condition="Exists('$(FluxionMathRuntimeDir)/android-arm/native/libfluxion_math.so')" />
+    <AndroidNativeLibrary Include="$(FluxionMathRuntimeDir)/android-x64/native/libfluxion_math.so" Abi="x86_64" Condition="Exists('$(FluxionMathRuntimeDir)/android-x64/native/libfluxion_math.so')" />
+    <AndroidNativeLibrary Include="$(FluxionMathRuntimeDir)/android-x86/native/libfluxion_math.so" Abi="x86" Condition="Exists('$(FluxionMathRuntimeDir)/android-x86/native/libfluxion_math.so')" />
+  </ItemGroup>
+</Project>
