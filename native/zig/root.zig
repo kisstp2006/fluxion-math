@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSL-1.0
 const std = @import("std");
+const builtin = @import("builtin");
 
 pub const scalar = @import("scalars.zig");
 pub const vec = @import("vectors.zig");
@@ -56,3 +57,8 @@ pub const approx = scalar.approx;
 pub const perspective = proj.perspective;
 pub const orthographic = proj.orthographic;
 pub const lookAt = proj.lookAt;
+
+comptime {
+    // What the C asks of <math.h>, where there is no C library to have it.
+    if (builtin.os.tag == .freestanding) _ = @import("freestanding.zig");
+}
