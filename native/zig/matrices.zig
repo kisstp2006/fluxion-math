@@ -35,10 +35,7 @@ pub const Mat2 = extern struct {
     }
 
     pub fn fromAngle(radians: f32) Mat2 {
-        if (@inComptime()) return bridge.convert(Mat2, native.m_mat2_from_angle(bridge.convert(f32, radians)));
-        var out: native.fxm_mat2 = undefined;
-        native.fxm_mat2_from_angle(&out, bridge.convert(f32, radians));
-        return bridge.convert(Mat2, out);
+        return bridge.convert(Mat2, native.m_mat2_from_angle(bridge.convert(f32, radians)));
     }
 
     pub inline fn fromScale(s: Vec2) Mat2 {
@@ -48,61 +45,49 @@ pub const Mat2 = extern struct {
     pub fn mul(a: Mat2, b: Mat2) Mat2 {
         const c_a = bridge.convert(native.fxm_mat2, a);
         const c_b = bridge.convert(native.fxm_mat2, b);
-        if (@inComptime()) return bridge.convert(Mat2, native.m_mat2_mul(c_a, c_b));
-        var out: native.fxm_mat2 = undefined;
-        native.fxm_mat2_mul(&out, &c_a, &c_b);
-        return bridge.convert(Mat2, out);
+        return bridge.convert(Mat2, native.m_mat2_mul(c_a, c_b));
     }
 
     pub inline fn mulVec2(self: Mat2, v: Vec2) Vec2 {
         const c_self = bridge.convert(native.fxm_mat2, self);
         const c_v = bridge.convert(native.fxm_vec2, v);
-        if (@inComptime()) return bridge.convert(Vec2, native.m_mat2_mul_vec2(c_self, c_v));
-        var out: native.fxm_vec2 = undefined;
-        native.fxm_mat2_mul_vec2(&out, &c_self, &c_v);
-        return bridge.convert(Vec2, out);
+        return bridge.convert(Vec2, native.m_mat2_mul_vec2(c_self, c_v));
     }
 
     pub inline fn scale(self: Mat2, s: f32) Mat2 {
         const c_self = bridge.convert(native.fxm_mat2, self);
-        if (@inComptime()) return bridge.convert(Mat2, native.m_mat2_scale(c_self, bridge.convert(f32, s)));
-        var out: native.fxm_mat2 = undefined;
-        native.fxm_mat2_scale(&out, &c_self, bridge.convert(f32, s));
-        return bridge.convert(Mat2, out);
+        return bridge.convert(Mat2, native.m_mat2_scale(c_self, bridge.convert(f32, s)));
     }
 
     pub inline fn transpose(self: Mat2) Mat2 {
         const c_self = bridge.convert(native.fxm_mat2, self);
-        if (@inComptime()) return bridge.convert(Mat2, native.m_mat2_transpose(c_self));
-        var out: native.fxm_mat2 = undefined;
-        native.fxm_mat2_transpose(&out, &c_self);
-        return bridge.convert(Mat2, out);
+        return bridge.convert(Mat2, native.m_mat2_transpose(c_self));
     }
 
     pub inline fn det(self: Mat2) f32 {
         const c_self = bridge.convert(native.fxm_mat2, self);
-        const out = if (@inComptime()) native.m_mat2_det(c_self) else native.fxm_mat2_det(&c_self);
+        const out = native.m_mat2_det(c_self);
         return bridge.convert(f32, out);
     }
 
     pub fn inverse(self: Mat2) ?Mat2 {
         const c_self = bridge.convert(native.fxm_mat2, self);
         var out: native.fxm_mat2 = undefined;
-        const valid = if (@inComptime()) native.m_mat2_inverse(&out, c_self) else native.fxm_mat2_inverse(&out, &c_self);
+        const valid = native.m_mat2_inverse(&out, c_self);
         return if (valid != 0) bridge.convert(Mat2, out) else null;
     }
 
     pub fn eql(a: Mat2, b: Mat2) bool {
         const c_a = bridge.convert(native.fxm_mat2, a);
         const c_b = bridge.convert(native.fxm_mat2, b);
-        const out = if (@inComptime()) native.m_mat2_eql(c_a, c_b) else native.fxm_mat2_eql(&c_a, &c_b);
+        const out = native.m_mat2_eql(c_a, c_b);
         return bridge.convert(bool, out);
     }
 
     pub fn approxEql(a: Mat2, b: Mat2) bool {
         const c_a = bridge.convert(native.fxm_mat2, a);
         const c_b = bridge.convert(native.fxm_mat2, b);
-        const out = if (@inComptime()) native.m_mat2_approx_eql(c_a, c_b) else native.fxm_mat2_approx_eql(&c_a, &c_b);
+        const out = native.m_mat2_approx_eql(c_a, c_b);
         return bridge.convert(bool, out);
     }
 
@@ -150,71 +135,53 @@ pub const Mat3 = extern struct {
 
     pub fn fromQuat(q: Quat) Mat3 {
         const c_q = bridge.convert(native.fxm_quat, q);
-        if (@inComptime()) return bridge.convert(Mat3, native.m_mat3_from_quat(c_q));
-        var out: native.fxm_mat3 = undefined;
-        native.fxm_mat3_from_quat(&out, &c_q);
-        return bridge.convert(Mat3, out);
+        return bridge.convert(Mat3, native.m_mat3_from_quat(c_q));
     }
 
     pub fn fromAxisAngle(axis: Vec3, radians: f32) Mat3 {
         const c_axis = bridge.convert(native.fxm_vec3, axis);
-        if (@inComptime()) return bridge.convert(Mat3, native.m_mat3_from_axis_angle(c_axis, bridge.convert(f32, radians)));
-        var out: native.fxm_mat3 = undefined;
-        native.fxm_mat3_from_axis_angle(&out, &c_axis, bridge.convert(f32, radians));
-        return bridge.convert(Mat3, out);
+        return bridge.convert(Mat3, native.m_mat3_from_axis_angle(c_axis, bridge.convert(f32, radians)));
     }
 
     pub fn mul(a: Mat3, b: Mat3) Mat3 {
         const c_a = bridge.convert(native.fxm_mat3, a);
         const c_b = bridge.convert(native.fxm_mat3, b);
-        if (@inComptime()) return bridge.convert(Mat3, native.m_mat3_mul(c_a, c_b));
-        var out: native.fxm_mat3 = undefined;
-        native.fxm_mat3_mul(&out, &c_a, &c_b);
-        return bridge.convert(Mat3, out);
+        return bridge.convert(Mat3, native.m_mat3_mul(c_a, c_b));
     }
 
     pub inline fn mulVec3(self: Mat3, v: Vec3) Vec3 {
         const c_self = bridge.convert(native.fxm_mat3, self);
         const c_v = bridge.convert(native.fxm_vec3, v);
-        if (@inComptime()) return bridge.convert(Vec3, native.m_mat3_mul_vec3(c_self, c_v));
-        var out: native.fxm_vec3 = undefined;
-        native.fxm_mat3_mul_vec3(&out, &c_self, &c_v);
-        return bridge.convert(Vec3, out);
+        return bridge.convert(Vec3, native.m_mat3_mul_vec3(c_self, c_v));
     }
 
     pub inline fn scale(self: Mat3, s: f32) Mat3 {
         const c_self = bridge.convert(native.fxm_mat3, self);
-        if (@inComptime()) return bridge.convert(Mat3, native.m_mat3_scale(c_self, bridge.convert(f32, s)));
-        var out: native.fxm_mat3 = undefined;
-        native.fxm_mat3_scale(&out, &c_self, bridge.convert(f32, s));
-        return bridge.convert(Mat3, out);
+        return bridge.convert(Mat3, native.m_mat3_scale(c_self, bridge.convert(f32, s)));
     }
 
     pub inline fn transpose(self: Mat3) Mat3 {
         const c_self = bridge.convert(native.fxm_mat3, self);
-        if (@inComptime()) return bridge.convert(Mat3, native.m_mat3_transpose(c_self));
-        var out: native.fxm_mat3 = undefined;
-        native.fxm_mat3_transpose(&out, &c_self);
-        return bridge.convert(Mat3, out);
+        return bridge.convert(Mat3, native.m_mat3_transpose(c_self));
     }
 
     pub fn det(self: Mat3) f32 {
         const c_self = bridge.convert(native.fxm_mat3, self);
-        const out = if (@inComptime()) native.m_mat3_det(c_self) else native.fxm_mat3_det(&c_self);
+        const out = native.m_mat3_det(c_self);
         return bridge.convert(f32, out);
     }
 
     pub fn inverse(self: Mat3) ?Mat3 {
         const c_self = bridge.convert(native.fxm_mat3, self);
         var out: native.fxm_mat3 = undefined;
-        const valid = if (@inComptime()) native.m_mat3_inverse(&out, c_self) else native.fxm_mat3_inverse(&out, &c_self);
+        const valid = native.m_mat3_inverse(&out, c_self);
         return if (valid != 0) bridge.convert(Mat3, out) else null;
     }
 
     pub fn normalMatrix(self: Mat3) ?Mat3 {
         const c_self = bridge.convert(native.fxm_mat3, self);
         var out: native.fxm_mat3 = undefined;
-        const valid = if (@inComptime()) native.m_mat3_normal_matrix(&out, c_self) else native.fxm_mat3_normal_matrix(&out, &c_self);
+        const valid = native.m_mat3_normal_matrix(&out, c_self);
         return if (valid != 0) bridge.convert(Mat3, out) else null;
     }
 
@@ -230,14 +197,14 @@ pub const Mat3 = extern struct {
     pub fn eql(a: Mat3, b: Mat3) bool {
         const c_a = bridge.convert(native.fxm_mat3, a);
         const c_b = bridge.convert(native.fxm_mat3, b);
-        const out = if (@inComptime()) native.m_mat3_eql(c_a, c_b) else native.fxm_mat3_eql(&c_a, &c_b);
+        const out = native.m_mat3_eql(c_a, c_b);
         return bridge.convert(bool, out);
     }
 
     pub fn approxEql(a: Mat3, b: Mat3) bool {
         const c_a = bridge.convert(native.fxm_mat3, a);
         const c_b = bridge.convert(native.fxm_mat3, b);
-        const out = if (@inComptime()) native.m_mat3_approx_eql(c_a, c_b) else native.fxm_mat3_approx_eql(&c_a, &c_b);
+        const out = native.m_mat3_approx_eql(c_a, c_b);
         return bridge.convert(bool, out);
     }
 
@@ -300,97 +267,67 @@ pub const Mat4 = extern struct {
 
     pub fn fromQuat(q: Quat) Mat4 {
         const c_q = bridge.convert(native.fxm_quat, q);
-        if (@inComptime()) return bridge.convert(Mat4, native.m_mat4_from_quat(c_q));
-        var out: native.fxm_mat4 = undefined;
-        native.fxm_mat4_from_quat(&out, &c_q);
-        return bridge.convert(Mat4, out);
+        return bridge.convert(Mat4, native.m_mat4_from_quat(c_q));
     }
 
     pub fn fromAxisAngle(axis: Vec3, radians: f32) Mat4 {
         const c_axis = bridge.convert(native.fxm_vec3, axis);
-        if (@inComptime()) return bridge.convert(Mat4, native.m_mat4_from_axis_angle(c_axis, bridge.convert(f32, radians)));
-        var out: native.fxm_mat4 = undefined;
-        native.fxm_mat4_from_axis_angle(&out, &c_axis, bridge.convert(f32, radians));
-        return bridge.convert(Mat4, out);
+        return bridge.convert(Mat4, native.m_mat4_from_axis_angle(c_axis, bridge.convert(f32, radians)));
     }
 
     pub fn fromTrs(position: Vec3, rotation: Quat, s: Vec3) Mat4 {
         const c_position = bridge.convert(native.fxm_vec3, position);
         const c_rotation = bridge.convert(native.fxm_quat, rotation);
         const c_s = bridge.convert(native.fxm_vec3, s);
-        if (@inComptime()) return bridge.convert(Mat4, native.m_mat4_from_trs(c_position, c_rotation, c_s));
-        var out: native.fxm_mat4 = undefined;
-        native.fxm_mat4_from_trs(&out, &c_position, &c_rotation, &c_s);
-        return bridge.convert(Mat4, out);
+        return bridge.convert(Mat4, native.m_mat4_from_trs(c_position, c_rotation, c_s));
     }
 
     pub fn mul(a: Mat4, b: Mat4) Mat4 {
         const c_a = bridge.convert(native.fxm_mat4, a);
         const c_b = bridge.convert(native.fxm_mat4, b);
-        if (@inComptime()) return bridge.convert(Mat4, native.m_mat4_mul(c_a, c_b));
-        var out: native.fxm_mat4 = undefined;
-        native.fxm_mat4_mul(&out, &c_a, &c_b);
-        return bridge.convert(Mat4, out);
+        return bridge.convert(Mat4, native.m_mat4_mul(c_a, c_b));
     }
 
     pub inline fn mulVec4(self: Mat4, v: Vec4) Vec4 {
         const c_self = bridge.convert(native.fxm_mat4, self);
         const c_v = bridge.convert(native.fxm_vec4, v);
-        if (@inComptime()) return bridge.convert(Vec4, native.m_mat4_mul_vec4(c_self, c_v));
-        var out: native.fxm_vec4 = undefined;
-        native.fxm_mat4_mul_vec4(&out, &c_self, &c_v);
-        return bridge.convert(Vec4, out);
+        return bridge.convert(Vec4, native.m_mat4_mul_vec4(c_self, c_v));
     }
 
     pub inline fn mulPoint(self: Mat4, v: Vec3) Vec3 {
         const c_self = bridge.convert(native.fxm_mat4, self);
         const c_v = bridge.convert(native.fxm_vec3, v);
-        if (@inComptime()) return bridge.convert(Vec3, native.m_mat4_mul_point(c_self, c_v));
-        var out: native.fxm_vec3 = undefined;
-        native.fxm_mat4_mul_point(&out, &c_self, &c_v);
-        return bridge.convert(Vec3, out);
+        return bridge.convert(Vec3, native.m_mat4_mul_point(c_self, c_v));
     }
 
     pub inline fn mulDir(self: Mat4, v: Vec3) Vec3 {
         const c_self = bridge.convert(native.fxm_mat4, self);
         const c_v = bridge.convert(native.fxm_vec3, v);
-        if (@inComptime()) return bridge.convert(Vec3, native.m_mat4_mul_dir(c_self, c_v));
-        var out: native.fxm_vec3 = undefined;
-        native.fxm_mat4_mul_dir(&out, &c_self, &c_v);
-        return bridge.convert(Vec3, out);
+        return bridge.convert(Vec3, native.m_mat4_mul_dir(c_self, c_v));
     }
 
     pub fn project(self: Mat4, v: Vec3) ?Vec3 {
         const c_self = bridge.convert(native.fxm_mat4, self);
         const c_v = bridge.convert(native.fxm_vec3, v);
         var out: native.fxm_vec3 = undefined;
-        const valid = if (@inComptime()) native.m_mat4_project(&out, c_self, c_v) else native.fxm_mat4_project(&out, &c_self, &c_v);
+        const valid = native.m_mat4_project(&out, c_self, c_v);
         return if (valid != 0) bridge.convert(Vec3, out) else null;
     }
 
     pub inline fn scaleBy(self: Mat4, s: f32) Mat4 {
         const c_self = bridge.convert(native.fxm_mat4, self);
-        if (@inComptime()) return bridge.convert(Mat4, native.m_mat4_scale_by(c_self, bridge.convert(f32, s)));
-        var out: native.fxm_mat4 = undefined;
-        native.fxm_mat4_scale_by(&out, &c_self, bridge.convert(f32, s));
-        return bridge.convert(Mat4, out);
+        return bridge.convert(Mat4, native.m_mat4_scale_by(c_self, bridge.convert(f32, s)));
     }
 
     pub fn add(a: Mat4, b: Mat4) Mat4 {
         const c_a = bridge.convert(native.fxm_mat4, a);
         const c_b = bridge.convert(native.fxm_mat4, b);
-        if (@inComptime()) return bridge.convert(Mat4, native.m_mat4_add(c_a, c_b));
-        var out: native.fxm_mat4 = undefined;
-        native.fxm_mat4_add(&out, &c_a, &c_b);
-        return bridge.convert(Mat4, out);
+        return bridge.convert(Mat4, native.m_mat4_add(c_a, c_b));
     }
 
     pub inline fn transpose(self: Mat4) Mat4 {
         const c_self = bridge.convert(native.fxm_mat4, self);
-        if (@inComptime()) return bridge.convert(Mat4, native.m_mat4_transpose(c_self));
-        var out: native.fxm_mat4 = undefined;
-        native.fxm_mat4_transpose(&out, &c_self);
-        return bridge.convert(Mat4, out);
+        return bridge.convert(Mat4, native.m_mat4_transpose(c_self));
     }
 
     pub inline fn mat3(self: Mat4) Mat3 {
@@ -403,45 +340,39 @@ pub const Mat4 = extern struct {
 
     pub fn scaleOf(self: Mat4) Vec3 {
         const c_self = bridge.convert(native.fxm_mat4, self);
-        if (@inComptime()) return bridge.convert(Vec3, native.m_mat4_scale_of(c_self));
-        var out: native.fxm_vec3 = undefined;
-        native.fxm_mat4_scale_of(&out, &c_self);
-        return bridge.convert(Vec3, out);
+        return bridge.convert(Vec3, native.m_mat4_scale_of(c_self));
     }
 
     pub fn normalMatrix(self: Mat4) ?Mat3 {
         const c_self = bridge.convert(native.fxm_mat4, self);
         var out: native.fxm_mat3 = undefined;
-        const valid = if (@inComptime()) native.m_mat4_normal_matrix(&out, c_self) else native.fxm_mat4_normal_matrix(&out, &c_self);
+        const valid = native.m_mat4_normal_matrix(&out, c_self);
         return if (valid != 0) bridge.convert(Mat3, out) else null;
     }
 
     pub fn det(self: Mat4) f32 {
         const c_self = bridge.convert(native.fxm_mat4, self);
-        const out = if (@inComptime()) native.m_mat4_det(c_self) else native.fxm_mat4_det(&c_self);
+        const out = native.m_mat4_det(c_self);
         return bridge.convert(f32, out);
     }
 
     pub fn inverse(self: Mat4) ?Mat4 {
         const c_self = bridge.convert(native.fxm_mat4, self);
         var out: native.fxm_mat4 = undefined;
-        const valid = if (@inComptime()) native.m_mat4_inverse(&out, c_self) else native.fxm_mat4_inverse(&out, &c_self);
+        const valid = native.m_mat4_inverse(&out, c_self);
         return if (valid != 0) bridge.convert(Mat4, out) else null;
     }
 
     pub fn inverseAffine(self: Mat4) ?Mat4 {
         const c_self = bridge.convert(native.fxm_mat4, self);
         var out: native.fxm_mat4 = undefined;
-        const valid = if (@inComptime()) native.m_mat4_inverse_affine(&out, c_self) else native.fxm_mat4_inverse_affine(&out, &c_self);
+        const valid = native.m_mat4_inverse_affine(&out, c_self);
         return if (valid != 0) bridge.convert(Mat4, out) else null;
     }
 
     pub fn inverseRigid(self: Mat4) Mat4 {
         const c_self = bridge.convert(native.fxm_mat4, self);
-        if (@inComptime()) return bridge.convert(Mat4, native.m_mat4_inverse_rigid(c_self));
-        var out: native.fxm_mat4 = undefined;
-        native.fxm_mat4_inverse_rigid(&out, &c_self);
-        return bridge.convert(Mat4, out);
+        return bridge.convert(Mat4, native.m_mat4_inverse_rigid(c_self));
     }
 
     pub fn array(self: Mat4) [16]f32 {
@@ -463,20 +394,20 @@ pub const Mat4 = extern struct {
     pub fn eql(a: Mat4, b: Mat4) bool {
         const c_a = bridge.convert(native.fxm_mat4, a);
         const c_b = bridge.convert(native.fxm_mat4, b);
-        const out = if (@inComptime()) native.m_mat4_eql(c_a, c_b) else native.fxm_mat4_eql(&c_a, &c_b);
+        const out = native.m_mat4_eql(c_a, c_b);
         return bridge.convert(bool, out);
     }
 
     pub fn approxEql(a: Mat4, b: Mat4) bool {
         const c_a = bridge.convert(native.fxm_mat4, a);
         const c_b = bridge.convert(native.fxm_mat4, b);
-        const out = if (@inComptime()) native.m_mat4_approx_eql(c_a, c_b) else native.fxm_mat4_approx_eql(&c_a, &c_b);
+        const out = native.m_mat4_approx_eql(c_a, c_b);
         return bridge.convert(bool, out);
     }
 
     pub fn isFinite(self: Mat4) bool {
         const c_self = bridge.convert(native.fxm_mat4, self);
-        const out = if (@inComptime()) native.m_mat4_is_finite(c_self) else native.fxm_mat4_is_finite(&c_self);
+        const out = native.m_mat4_is_finite(c_self);
         return bridge.convert(bool, out);
     }
 
