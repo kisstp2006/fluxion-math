@@ -685,7 +685,7 @@ public unsafe partial struct Frustum
 {
     public PlaneArray6 Planes;
     public static Frustum FromViewProjection(Mat4 m, Clip clip) { Frustum result; Native.fxm_frustum_from_view_projection(&result, &m, &clip); return result; }
-    public static Plane Plane(Frustum self, Side side) { Plane result; Native.fxm_frustum_plane(&result, &self, (uint)side); return result; }
+    public static Plane Plane(Frustum self, Side side) { if ((uint)side >= 6) throw new ArgumentOutOfRangeException(nameof(side)); Plane result; Native.fxm_frustum_plane(&result, &self, (uint)side); return result; }
     public readonly Plane Plane(Side side) => Plane(this, side);
     public static bool ContainsPoint(Frustum self, Vec3 p) { return Native.fxm_frustum_contains_point(&self, &p) != 0; }
     public readonly bool ContainsPoint(Vec3 p) => ContainsPoint(this, p);

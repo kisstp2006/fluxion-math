@@ -2,28 +2,46 @@
 #define FLUXION_MATH_IMPL_H
 // SPDX-License-Identifier: BSL-1.0
 #include "fluxion_math.h"
-#include <math.h>
-#include <string.h>
 #include <float.h>
 
-#ifdef FXM_COMPILER_EVAL
+#ifndef FXM_COMPILER_EVAL
+#include <math.h>
+#include <string.h>
+#else
+#define INFINITY __builtin_inff()
+#define NAN __builtin_nanf("")
+#define isnan __builtin_isnan
 #define sinf __builtin_sinf
 #define cosf __builtin_cosf
-#define tanf __builtin_tanf
+#define tanf fxm_eval_tanf
 #define sqrtf __builtin_sqrtf
 #define fabsf __builtin_fabsf
-#define fminf __builtin_fminf
-#define fmaxf __builtin_fmaxf
+#define fminf fxm_eval_fminf
+#define fmaxf fxm_eval_fmaxf
 #define floorf __builtin_floorf
 #define ceilf __builtin_ceilf
 #define roundf __builtin_roundf
-#define fmaf __builtin_fmaf
-#define acosf __builtin_acosf
-#define asinf __builtin_asinf
-#define atan2f __builtin_atan2f
+#define fmaf fxm_eval_fmaf
+#define acosf fxm_eval_acosf
+#define asinf fxm_eval_asinf
+#define atan2f fxm_eval_atan2f
 #define exp2f __builtin_exp2f
-#define fmodf __builtin_fmodf
+#define fmodf fxm_eval_fmodf
 #define memcpy __builtin_memcpy
+/* Zig's C translator has no equivalents for these builtins in 0.16.
+   The build binds these primitive declarations to compiler-evaluable Zig operations.
+   The numerical routines below remain the same C source for both paths. */
+#undef isfinite
+#define isfinite fxm_eval_isfinite
+float fxm_eval_tanf(float value);
+float fxm_eval_fminf(float a, float b);
+float fxm_eval_fmaxf(float a, float b);
+float fxm_eval_fmaf(float a, float b, float c);
+float fxm_eval_acosf(float value);
+float fxm_eval_asinf(float value);
+float fxm_eval_atan2f(float y, float x);
+float fxm_eval_fmodf(float a, float b);
+int fxm_eval_isfinite(float value);
 #endif
 
 static inline fxm_vec2 m_vec2_init(float x, float y);
@@ -1654,7 +1672,8 @@ static inline float m_ray_distance(fxm_ray self, fxm_vec3 p) {
 }
 static inline int m_ray_intersect_plane(float *out, fxm_ray self, fxm_plane plane) {
     float denom = m_vec3_dot(plane.normal, self.direction);
-    if (fabsf(denom) < 1e-7f)
+    /* A ratio preserves 1e-7f through Zig 0.16 translate-c (a literal becomes zero). */
+    if (fabsf(denom) < (1.0f / 10000000.0f))
         return 0;
     float t = -m_plane_distance(plane, self.origin) / denom;
     if (t >= 0) {
@@ -1701,7 +1720,7 @@ static inline int m_ray_intersect_triangle(fxm_triangle_hit *out, fxm_ray self, 
                                            fxm_vec3 b, fxm_vec3 c) {
     fxm_vec3 e1 = m_vec3_sub(b, a), e2 = m_vec3_sub(c, a), p = m_vec3_cross(self.direction, e2);
     float det = m_vec3_dot(e1, p);
-    if (fabsf(det) < 1e-7f)
+    if (fabsf(det) < (1.0f / 10000000.0f))
         return 0;
     float inv_det = 1.0f / det;
     fxm_vec3 tv = m_vec3_sub(self.origin, a);

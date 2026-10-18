@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: BSL-1.0
 const std = @import("std");
-pub const api = @cImport({
-    @cDefine("FXM_COMPILER_EVAL", "1");
-    @cInclude("fluxion_math_impl.h");
-});
+pub const api = @import("math_eval");
 pub inline fn convert(comptime T: type, value: anytype) T {
     @setEvalBranchQuota(100000);
     if (T == @TypeOf(value)) return value;

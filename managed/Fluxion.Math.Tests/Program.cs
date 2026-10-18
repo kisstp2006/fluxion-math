@@ -407,6 +407,34 @@ static class Program
         Emit(output, Quat.FromArray(input.AsSpan(0, 4)));
         return output;
     }
+    static void CheckValueEquality<T>(T a, T b) where T : struct, IEquatable<T>
+    {
+        Require(a.Equals(a) && a.Equals(b) && b.Equals(a));
+        Require(((object)a).Equals(b));
+        Require(a.GetHashCode() == b.GetHashCode());
+        var dictionary = new Dictionary<T, int> { [a] = 42 };
+        Require(dictionary[a] == 42 && dictionary[b] == 42);
+        Require(new HashSet<T> { a }.Contains(b));
+    }
+    static void TestManagedValueSemantics()
+    {
+        float a = float.NaN, b = BitConverter.UInt32BitsToSingle(0x7fc12345);
+        var v2a = new Vec2(a, 0); var v2b = new Vec2(b, -0.0f);
+        var v3a = new Vec3(1, a, 0); var v3b = new Vec3(1, b, -0.0f);
+        var v4a = new Vec4(1, 2, a, 0); var v4b = new Vec4(1, 2, b, -0.0f);
+        CheckValueEquality(v2a, v2b); CheckValueEquality(v3a, v3b); CheckValueEquality(v4a, v4b);
+        CheckValueEquality(new Quat(a, 1, 0, 2), new Quat(b, 1, -0.0f, 2));
+        CheckValueEquality(Mat2.FromCols(v2a, Vec2.UnitY), Mat2.FromCols(v2b, Vec2.UnitY));
+        CheckValueEquality(Mat3.FromCols(v3a, Vec3.UnitY, Vec3.UnitZ), Mat3.FromCols(v3b, Vec3.UnitY, Vec3.UnitZ));
+        CheckValueEquality(Mat4.FromCols(v4a, Vec4.Zero, Vec4.One, Vec4.Zero), Mat4.FromCols(v4b, Vec4.Zero, Vec4.One, Vec4.Zero));
+        CheckValueEquality(Transform.Init(v3a, Quat.Identity, Vec3.One), Transform.Init(v3b, Quat.Identity, Vec3.One));
+        CheckValueEquality(Aabb.Init(v3a, Vec3.One), Aabb.Init(v3b, Vec3.One));
+        CheckValueEquality(Sphere.Init(Vec3.Zero, a), Sphere.Init(Vec3.Zero, b));
+        Require(!v3a.Eql(v3b) && v3a != v3b);
+        CheckValueEquality(Vec3.Zero, new Vec3(-0.0f, 0, -0.0f));
+        CheckValueEquality(new Vec3(float.PositiveInfinity, float.NegativeInfinity, 1), new Vec3(float.PositiveInfinity, float.NegativeInfinity, 1));
+        Require(!new Vec3(1, 2, 3).Equals(new Vec3(1, 2, 4)));
+    }
     public static void Main()
     {
         using var stream = typeof(Program).Assembly.GetManifestResourceStream("legacy_math.bin")!; using var buffer = new MemoryStream(); stream.CopyTo(buffer); byte[] data = buffer.ToArray(); Require(data.AsSpan(0, 4).SequenceEqual("FXMT"u8)); uint cases = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(4)); int checks = 0;
@@ -421,6 +449,17 @@ static class Program
         Require((Vec3.UnitX + Vec3.UnitY) == new Vec3(1, 1, 0)); Require((Mat4.Identity * new Vec4(1, 2, 3, 1)) == new Vec4(1, 2, 3, 1));
         Require(new Dictionary<Vec3, int> { { new Vec3(0, 1, 2), 9 } }[new Vec3(-0.0f, 1, 2)] == 9);
         Require(Vec3.UnitX.ToString() == "(1.000, 0.000, 0.000)");
+        TestManagedValueSemantics();
+        var frustum = Frustum.FromViewProjection(Mat4.Identity, Clip.Gl);
+        for (uint side = 0; side < 6; side++)
+            Require(frustum.Plane((Side)side).ApproxEql(frustum.Planes[(int)side]));
+        foreach (Side side in new[] { (Side)6u, (Side)uint.MaxValue })
+        {
+            try { frustum.Plane(side); throw new Exception("frustum bounds not checked"); }
+            catch (ArgumentOutOfRangeException) { }
+            try { Frustum.Plane(frustum, side); throw new Exception("frustum bounds not checked"); }
+            catch (ArgumentOutOfRangeException) { }
+        }
         Console.WriteLine($"C# Math: {checks} reference values and geometry invariants passed");
     }
 }

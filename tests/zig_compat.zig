@@ -475,3 +475,34 @@ test "C source also supplies constant evaluation" {
     try std.testing.expect(m.approxEql(math.Mat4.fromTrs(.init(3, 4, 5), turn, .splat(2))));
     try std.testing.expectEqual(@as(f32, 90), comptime math.degrees(math.radians(90)));
 }
+
+test "C compiler evaluation supports math primitives and point slices" {
+    const fused = comptime math.Vec3.unit_x.mulAdd(.unit_y, 2);
+    try std.testing.expect(fused.eql(.init(1, 2, 0)));
+    const angle = comptime math.Vec2.unit_y.angle();
+    try std.testing.expectApproxEqAbs(math.scalar.pi / 2, angle, 1e-6);
+    const box = comptime math.Aabb.fromPoints(&.{ math.Vec3.zero, math.Vec3.one });
+    try std.testing.expect(box.eql(.init(.zero, .one)));
+}
+
+test "all reference operations also evaluate at compile time" {
+    const input = [1]f32{0.25} ** 32;
+    const compiled = comptime blk: {
+        @setEvalBranchQuota(2000000);
+        var out: [1506]f32 = undefined;
+        if (sample(&out, &input, 5) != out.len) @compileError("unexpected result count");
+        break :blk out;
+    };
+    var runtime: [1506]f32 = undefined;
+    _ = sample(&runtime, &input, 5);
+    for (compiled, runtime, 0..) |expected, actual, i| {
+        if (std.math.isNan(expected)) {
+            try std.testing.expect(std.math.isNan(actual));
+        } else if (std.math.isInf(expected)) {
+            try std.testing.expectEqual(expected, actual);
+        } else {
+            if (@abs(expected - actual) > 3e-5 * @max(1, @abs(expected))) std.debug.print("comptime mismatch at {d}: {d} != {d}\n", .{ i, expected, actual });
+            try std.testing.expectApproxEqAbs(expected, actual, 3e-5 * @max(1, @abs(expected)));
+        }
+    }
+}

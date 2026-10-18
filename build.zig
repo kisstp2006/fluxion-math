@@ -17,6 +17,7 @@ pub fn build(b: *std.Build) void {
         .link_libc = true,
     });
 
+    mod.addImport("math_eval", @import("tools/zig_eval.zig").add(b, b.path(""), target, optimize));
     mod.addIncludePath(b.path("include"));
     mod.addCSourceFile(.{ .file = b.path("native/fluxion_math.c"), .flags = &.{ "-std=c11", "-Wall", "-Wextra", "-Werror", "-ffp-contract=off" } });
 
