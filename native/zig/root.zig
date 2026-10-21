@@ -60,5 +60,5 @@ pub const lookAt = proj.lookAt;
 
 comptime {
     // What the C asks of <math.h>, where there is no C library to have it.
-    if (builtin.os.tag == .freestanding) _ = @import("freestanding.zig");
+    if (builtin.target.os.tag == .freestanding) _ = @import("freestanding.zig");
 }

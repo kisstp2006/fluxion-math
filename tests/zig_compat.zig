@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSL-1.0
 const std = @import("std");
+const fx_meta = @import("fx_meta.zig");
 const math = @import("fluxion_math");
 fn emit(out: [*]f32, at: *usize, value: anytype) void {
     const T = @TypeOf(value);
@@ -13,11 +14,11 @@ fn emit(out: [*]f32, at: *usize, value: anytype) void {
             at.* += 1;
         },
         .@"enum" => {
-            out[at.*] = @floatFromInt(@intFromEnum(value));
+            out[at.*] = @floatFromInt(@backingInt(value));
             at.* += 1;
         },
         .array => for (value) |v| emit(out, at, v),
-        .@"struct" => inline for (std.meta.fields(T)) |field| emit(out, at, @field(value, field.name)),
+        .@"struct" => inline for (fx_meta.fields(T)) |field| emit(out, at, @field(value, field.name)),
         .optional => |info| {
             emit(out, at, value != null);
             emit(out, at, value orelse std.mem.zeroes(info.child));
@@ -38,7 +39,7 @@ fn vector(comptime N: usize, input: [*]const f32, offset: usize) switch (N) {
         else => unreachable,
     };
     var result: T = undefined;
-    inline for (std.meta.fields(T), 0..) |field, i| @field(result, field.name) = input[(offset + i) % 32];
+    inline for (fx_meta.fields(T), 0..) |field, i| @field(result, field.name) = input[(offset + i) % 32];
     return result;
 }
 fn rotation(input: [*]const f32, offset: usize) math.Quat {
@@ -58,8 +59,8 @@ fn matrix(comptime N: usize, input: [*]const f32, offset: usize) switch (N) {
 fn sample(out: [*]f32, input: [*]const f32, case: u32) usize {
     @setEvalBranchQuota(1000000);
     var at: usize = 0;
-    const clip = math.Clip{ .depth = @enumFromInt(case % 2), .flip_y = (case & 2) != 0, .reverse_z = (case & 4) != 0 };
-    const handedness: math.Handedness = @enumFromInt((case >> 3) % 2);
+    const clip = math.Clip{ .depth = @fromBackingInt(@intCast(case % 2)), .flip_y = (case & 2) != 0, .reverse_z = (case & 4) != 0 };
+    const handedness: math.Handedness = @fromBackingInt(@intCast((case >> 3) % 2));
     const points = [_]math.Vec3{ vector(3, input, 0), vector(3, input, 4), vector(3, input, 8) };
     emit(out, &at, math.Vec2.init(input[20], input[21]));
     emit(out, &at, math.Vec2.splat(input[20]));
@@ -307,9 +308,9 @@ fn sample(out: [*]f32, input: [*]const f32, case: u32) usize {
     emit(out, &at, math.ease.bounceOut(input[16]));
     emit(out, &at, math.ease.bounceIn(input[16]));
     emit(out, &at, math.ease.bounceInOut(input[16]));
-    emit(out, &at, math.ease.Kind.apply(@enumFromInt(case % 31), input[16]));
-    emit(out, &at, math.ease.Kind.overshoots(@enumFromInt(case % 31)));
-    emit(out, &at, math.ease.Kind.isMonotonic(@enumFromInt(case % 31)));
+    emit(out, &at, math.ease.Kind.apply(@fromBackingInt(@intCast(case % 31)), input[16]));
+    emit(out, &at, math.ease.Kind.overshoots(@fromBackingInt(@intCast(case % 31))));
+    emit(out, &at, math.ease.Kind.isMonotonic(@fromBackingInt(@intCast(case % 31))));
     emit(out, &at, math.Aabb.init(vector(3, input, 0), vector(3, input, 4)));
     emit(out, &at, math.Aabb.fromCenterExtents(vector(3, input, 0), vector(3, input, 4)));
     emit(out, &at, math.Aabb.fromPoints(&points));
@@ -369,7 +370,7 @@ fn sample(out: [*]f32, input: [*]const f32, case: u32) usize {
     emit(out, &at, math.Ray.throughPixel(matrix(4, input, 0), vector(2, input, 4), @as(f32, 640), @as(f32, 640), clip));
     emit(out, &at, math.Ray.approxEql(math.Ray.init(vector(3, input, 0), vector(3, input, 4)), math.Ray.init(vector(3, input, 4), vector(3, input, 8))));
     emit(out, &at, math.Frustum.fromViewProjection(matrix(4, input, 0), clip));
-    emit(out, &at, math.Frustum.plane(math.Frustum.fromViewProjection(math.perspective(.{ .fov_y = 1, .aspect = 1.3, .near = 0.1, .far = 100, .clip = clip, .handedness = handedness }), clip), @enumFromInt(case % 6)));
+    emit(out, &at, math.Frustum.plane(math.Frustum.fromViewProjection(math.perspective(.{ .fov_y = 1, .aspect = 1.3, .near = 0.1, .far = 100, .clip = clip, .handedness = handedness }), clip), @fromBackingInt(@intCast(case % 6))));
     emit(out, &at, math.Frustum.containsPoint(math.Frustum.fromViewProjection(math.perspective(.{ .fov_y = 1, .aspect = 1.3, .near = 0.1, .far = 100, .clip = clip, .handedness = handedness }), clip), vector(3, input, 4)));
     emit(out, &at, math.Frustum.testSphere(math.Frustum.fromViewProjection(math.perspective(.{ .fov_y = 1, .aspect = 1.3, .near = 0.1, .far = 100, .clip = clip, .handedness = handedness }), clip), math.Sphere.init(vector(3, input, 4), @abs(input[4]) + 1)));
     emit(out, &at, math.Frustum.testAabb(math.Frustum.fromViewProjection(math.perspective(.{ .fov_y = 1, .aspect = 1.3, .near = 0.1, .far = 100, .clip = clip, .handedness = handedness }), clip), math.Aabb.init(vector(3, input, 4).abs().neg().sub(.one), vector(3, input, 8).abs().add(.one))));
@@ -486,7 +487,7 @@ test "C compiler evaluation supports math primitives and point slices" {
 }
 
 test "all reference operations also evaluate at compile time" {
-    const input = [1]f32{0.25} ** 32;
+    const input = @as([32]f32, @splat(0.25));
     const compiled = comptime blk: {
         @setEvalBranchQuota(2000000);
         var out: [1506]f32 = undefined;

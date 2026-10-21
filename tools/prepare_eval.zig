@@ -13,7 +13,7 @@ pub fn main(init: std.process.Init) !void {
     while (lines.next()) |line| {
         const prefix = "pub extern fn fxm_eval_";
         if (std.mem.startsWith(u8, line, prefix)) {
-            const end = std.mem.indexOfScalarPos(u8, line, prefix.len, '(') orelse return error.InvalidTranslation;
+            const end = std.mem.findScalarPos(u8, line, prefix.len, '(') orelse return error.InvalidTranslation;
             const name = line[prefix.len..end];
             try writer.print("pub const fxm_eval_{s} = @import(\"math_eval_builtins\").{s};\n", .{ name, name });
             replaced += 1;

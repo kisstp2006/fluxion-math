@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: BSL-1.0
 const std = @import("std");
 
-pub fn add(b: *std.Build, directory: std.Build.LazyPath, target: std.Build.ResolvedTarget, optimize: std.builtin.OptimizeMode) *std.Build.Module {
+pub fn add(b: *std.Build, directory: std.Build.LazyPath, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize) *std.Build.Module {
     const translation = b.addTranslateC(.{
         .root_source_file = directory.path(b, "include/fluxion_math_impl.h"),
         .target = target,
         // The compiler-evaluation header needs only compiler-provided C headers.
         .link_libc = false,
-        .optimize = .Debug,
+        .optimize = .debug,
     });
     translation.addIncludePath(directory.path(b, "include"));
     translation.defineCMacro("FXM_COMPILER_EVAL", "1");
@@ -16,7 +16,7 @@ pub fn add(b: *std.Build, directory: std.Build.LazyPath, target: std.Build.Resol
         .root_module = b.createModule(.{
             .root_source_file = directory.path(b, "tools/prepare_eval.zig"),
             .target = b.graph.host,
-            .optimize = .ReleaseSafe,
+            .optimize = .safe,
         }),
     });
     const run = b.addRunArtifact(prepare);
