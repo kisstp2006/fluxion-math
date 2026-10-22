@@ -674,7 +674,7 @@ pub const Frustum = struct {
     }
 
     pub inline fn plane(self: Frustum, side: Side) Plane {
-        return self.planes[@intFromEnum(side)];
+        return self.planes[@backingInt(side)];
     }
 
     pub fn containsPoint(self: Frustum, p: Vec3) bool {
