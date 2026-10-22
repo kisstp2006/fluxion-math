@@ -1,6 +1,6 @@
 # Fluxion Math
 
-The arithmetic a renderer and a scene graph are made of. For Zig 0.17. Eight
+The arithmetic a renderer and a scene graph are made of. For Zig 0.16. Eight
 pieces that fit together:
 
 | Module | What it is |
@@ -342,7 +342,7 @@ at every call site.
 
 ## Requirements
 
-Zig 0.17.0. No dependencies, and nothing to link against.
+Zig 0.16.0. No dependencies, and nothing to link against.
 
 ## License
 

@@ -2,19 +2,15 @@
 
 .{
     .name = .fluxion_math,
-    .version = "0.2.2",
-    .minimum_zig_version = "0.17.0",
+    .version = "0.1.0",
+    .minimum_zig_version = "0.16.0",
     .fingerprint = 0xfeb4e940559fa75,
     .dependencies = .{},
     .paths = .{
         "build.zig",
         "build.zig.zon",
-        "include",
-        "native",
-        "tests",
-        "tools",
-        "web",
-        "managed",
+        "src",
+        "examples",
         "README.md",
     },
 }

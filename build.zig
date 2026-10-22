@@ -1,185 +1,56 @@
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: BSL-1.0
 
 const std = @import("std");
-const Platform = @import("tools/platform.zig").Platform;
 
 pub fn build(b: *std.Build) void {
-    const target = Platform.target(b);
-    const platform = Platform.init(b, target);
+    const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
     // The importable module. Consumers do:
     //   const math = @import("fluxion_math");
     const mod = b.addModule("fluxion_math", .{
-        .root_source_file = b.path("native/zig/root.zig"),
+        .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
-        .link_libc = target.result.os.tag != .freestanding,
     });
 
-    mod.addImport("math_eval", @import("tools/zig_eval.zig").add(b, b.path(""), target, optimize));
-    mod.addIncludePath(b.path("include"));
-    // What the C takes from the C library where there is none: wasm32-freestanding.
-    if (target.result.os.tag == .freestanding) mod.addIncludePath(b.path("native/freestanding"));
-    mod.addCSourceFile(.{ .file = b.path("native/fluxion_math.c"), .flags = &.{ "-std=c11", "-Wall", "-Wextra", "-Werror", "-ffp-contract=off" } });
-
-    const api_tests = b.createModule(.{ .root_source_file = b.path("tests/zig_api.zig"), .target = target, .optimize = optimize, .imports = &.{.{ .name = "fluxion_math", .module = mod }} });
-    if (target.result.os.tag != .freestanding) mod.linkSystemLibrary("m", .{});
     // zig build test
     const tests = b.addTest(.{
         .name = "fluxion-math-tests",
-        .root_module = api_tests,
+        .root_module = mod,
     });
-    platform.apply(b, tests, false);
     const run_tests = b.addRunArtifact(tests);
-    const zig_bins = b.step("test-zig-bin", "Compile Zig API tests without running");
-    zig_bins.dependOn(&b.addInstallArtifact(tests, .{ .dest_dir = .{ .override = .{ .custom = "test" } } }).step);
     const test_step = b.step("test", "Run the library test suite");
     test_step.dependOn(&run_tests.step);
 
-    const compatibility = b.createModule(.{ .root_source_file = b.path("tests/zig_compat.zig"), .target = target, .optimize = optimize, .imports = &.{.{ .name = "fluxion_math", .module = mod }} });
-    const compat_tests = b.addTest(.{ .name = "math-compat-tests", .root_module = compatibility });
-    platform.apply(b, compat_tests, false);
-    zig_bins.dependOn(&b.addInstallArtifact(compat_tests, .{ .dest_dir = .{ .override = .{ .custom = "test" } } }).step);
-    test_step.dependOn(&b.addRunArtifact(compat_tests).step);
-    addNative(b, target, optimize, test_step, platform);
+    // zig build example
+    const example_mod = b.createModule(.{
+        .root_source_file = b.path("examples/demo.zig"),
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{.{ .name = "fluxion_math", .module = mod }},
+    });
+    const example = b.addExecutable(.{
+        .name = "fluxion-math-demo",
+        .root_module = example_mod,
+    });
+    b.installArtifact(example);
 
-    // The library as a browser build has it - wasm32-freestanding, no C
-    // library under it - built, linked and never run: see tests/wasm_check.zig.
-    const wasm = b.resolveTargetQuery(.{ .cpu_arch = .wasm32, .os_tag = .freestanding });
-    const wasm_mod = b.createModule(.{ .root_source_file = b.path("native/zig/root.zig"), .target = wasm, .optimize = .small });
-    wasm_mod.addImport("math_eval", @import("tools/zig_eval.zig").add(b, b.path(""), wasm, .small));
-    wasm_mod.addIncludePath(b.path("include"));
-    wasm_mod.addIncludePath(b.path("native/freestanding"));
-    wasm_mod.addCSourceFile(.{ .file = b.path("native/fluxion_math.c"), .flags = &.{ "-std=c11", "-Wall", "-Wextra", "-Werror", "-ffp-contract=off" } });
-    const wasm_check = b.addExecutable(.{ .name = "fluxion-math-wasm-check", .root_module = b.createModule(.{
-        .root_source_file = b.path("tests/wasm_check.zig"),
-        .target = wasm,
-        .optimize = .small,
-        .imports = &.{.{ .name = "fluxion_math", .module = wasm_mod }},
-    }) });
-    wasm_check.entry = .disabled;
-    wasm_check.rdynamic = true;
-    _ = wasm_check.getEmittedBin();
-    test_step.dependOn(&wasm_check.step);
-}
-fn module(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize, shared: bool) *std.Build.Module {
-    const m = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true, .pic = true });
-    m.addIncludePath(b.path("include"));
-    m.addCSourceFile(.{ .file = b.path("native/fluxion_math.c"), .flags = if (shared) &.{ "-std=c11", "-Wall", "-Wextra", "-Werror", "-ffp-contract=off", "-DFXM_SHARED", "-DFXM_BUILD" } else &.{ "-std=c11", "-Wall", "-Wextra", "-Werror", "-ffp-contract=off" } });
+    const run_example = b.addRunArtifact(example);
+    run_example.step.dependOn(b.getInstallStep());
+    const example_step = b.step("example", "Build and run the demo program");
+    example_step.dependOn(&run_example.step);
 
-    return m;
-}
-fn addNative(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize, all: *std.Build.Step, platform: Platform) void {
-    const wasm = target.result.cpu.arch.isWasm();
-    const static = b.addLibrary(.{ .name = "fluxion_math_static", .linkage = .static, .root_module = module(b, target, optimize, false) });
-    platform.apply(b, static, false);
-    const binary = if (wasm) b.addExecutable(.{ .name = "fluxion_math", .root_module = module(b, target, optimize, false) }) else b.addLibrary(.{ .name = "fluxion_math", .linkage = .dynamic, .root_module = module(b, target, optimize, true) });
-    if (wasm) {
-        binary.entry = .disabled;
-        binary.rdynamic = false;
-        binary.export_memory = true;
-        var symbols: std.ArrayList([]const u8) = .empty;
-        var lines = std.mem.splitScalar(u8, @embedFile("include/fluxion_math.h"), '\n');
-        while (lines.next()) |line| {
-            if (!std.mem.startsWith(u8, line, "FXM_API ")) continue;
-            if (std.mem.find(u8, line, " fxm_")) |start| {
-                if (std.mem.findScalarPos(u8, line, start, '(')) |end| symbols.append(b.allocator, line[start + 1 .. end]) catch @panic("out of memory");
-            }
-        }
-        symbols.appendSlice(b.allocator, &.{ "fxm_web_alloc", "fxm_web_free" }) catch @panic("out of memory");
-        binary.root_module.export_symbol_names = symbols.toOwnedSlice(b.allocator) catch @panic("out of memory");
-        binary.root_module.addCSourceFile(.{ .file = b.path("native/web.c"), .flags = &.{"-std=c11"} });
-    }
-    binary.root_module.linkSystemLibrary("m", .{});
-    platform.apply(b, binary, false);
-    binary.installHeader(b.path("include/fluxion_math.h"), "fluxion_math.h");
-    binary.installHeader(b.path("include/fluxion_math_impl.h"), "fluxion_math_impl.h");
-    binary.installHeader(b.path("include/fluxion_math.hpp"), "fluxion_math.hpp");
-    const install = b.addInstallArtifact(binary, .{});
-    const install_static = b.addInstallArtifact(static, .{});
-    const native = b.step("native", "Build native libraries or a WebAssembly module and static archive");
-    native.dependOn(&install.step);
-    native.dependOn(&install_static.step);
-    @import("tools/platform.zig").installRuntime(b, binary, native);
-    b.getInstallStep().dependOn(&install.step);
-    b.getInstallStep().dependOn(&install_static.step);
-    if (wasm) {
-        const js = b.addInstallFile(b.path("web/fluxion_math.mjs"), "web/fluxion_math.mjs");
-        native.dependOn(&js.step);
-        b.getInstallStep().dependOn(&js.step);
-    }
-    const tests = b.step("test-native", "Run C and C++ integration tests");
-    all.dependOn(tests);
-    const bins = b.step("test-native-bin", "Compile native tests without running");
-    for ([_][]const u8{ "native_c.c", "native_cpp.cpp" }, 0..) |file, i| {
-        if (wasm and i == 1) continue;
-        const m = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true, .link_libcpp = i == 1 });
-        m.addIncludePath(b.path("include"));
-        m.addCSourceFile(.{ .file = b.path(b.fmt("tests/{s}", .{file})), .flags = if (i == 0) &.{ "-std=c11", "-Wall", "-Wextra", "-Werror", "-ffp-contract=off" } else &.{ "-std=c++20", "-Wall", "-Wextra", "-Werror", "-ffp-contract=off" } });
-        m.linkLibrary(static);
-        m.linkSystemLibrary("m", .{});
-
-        const exe = b.addExecutable(.{ .name = if (i == 0) "math-c-tests" else "math-cpp-tests", .root_module = m });
-        platform.apply(b, exe, i == 1);
-        const run = b.addRunArtifact(exe);
-        run.setCwd(b.path(""));
-        tests.dependOn(&run.step);
-        bins.dependOn(&b.addInstallArtifact(exe, .{ .dest_dir = .{ .override = .{ .custom = "test" } } }).step);
-    }
-    const dotnet = b.option([]const u8, "dotnet", "Path to .NET SDK") orelse "dotnet";
-    const python = b.option([]const u8, "python", "Python executable for browser compiler discovery") orelse "python3";
-    const emcc = b.option([]const u8, "emcc", "Emscripten compiler (defaults to PATH or the .NET wasm-tools workload)");
-    const browser = b.addSystemCommand(&.{python});
-    browser.addFileArg2(b.path("tools/build_browser.py"), .{});
-    browser.addArgs(&.{ "--dotnet", dotnet });
-    if (emcc) |path| browser.addArgs(&.{ "--emcc", path });
-    browser.addArg("--source");
-    browser.addFileArg2(b.path("native/fluxion_math.c"), .{});
-    browser.addArg("--include");
-    browser.addDirectoryArg2(b.path("include"), .{});
-    browser.addArg("--output");
-    browser.addFileInput(b.path("include/fluxion_math.h"));
-    browser.addFileInput(b.path("include/fluxion_math_impl.h"));
-    const browser_object = browser.addOutputFileArg2("fluxion_math.o", .{});
-    b.step("browser-native", "Build the C object for .NET browser-wasm with Emscripten, driven by Zig").dependOn(&b.addInstallFile(browser_object, "browser-wasm/fluxion_math.o").step);
-    const cpp = b.addSystemCommand(&.{python});
-    cpp.addFileArg2(b.path("tools/build_browser.py"), .{});
-    cpp.addArgs(&.{ "--dotnet", dotnet });
-    if (emcc) |path| cpp.addArgs(&.{ "--emcc", path });
-    cpp.addArg("--source");
-    cpp.addFileArg2(b.path("native/fluxion_math.c"), .{});
-    cpp.addArg("--include");
-    cpp.addDirectoryArg2(b.path("include"), .{});
-    cpp.addArg("--cpp-test");
-    cpp.addFileArg2(b.path("tests/native_cpp.cpp"), .{});
-    cpp.addArg("--fixture");
-    cpp.addFileArg2(b.path("tests/fixtures/legacy_math.bin"), .{});
-    cpp.addArg("--output");
-    cpp.addFileInput(b.path("include/fluxion_math.h"));
-    cpp.addFileInput(b.path("include/fluxion_math_impl.h"));
-    cpp.addFileInput(b.path("include/fluxion_math.hpp"));
-    const cpp_js = cpp.addOutputFileArg2("math-cpp-web.mjs", .{});
-    const node = b.option([]const u8, "node", "Node executable for WebAssembly tests") orelse "node";
-    const cpp_run = b.addSystemCommand(&.{node});
-    cpp_run.addFileArg2(b.path("tests/run_cpp_web.mjs"), .{});
-    cpp_run.addFileArg2(cpp_js, .{});
-    b.step("test-browser-cpp", "Run C++ WebAssembly tests in Node").dependOn(&cpp_run.step);
-    const web_test = b.step("test-web", "Run the standalone browser-compatible WebAssembly API tests");
-    if (wasm) {
-        const run = b.addSystemCommand(&.{node});
-        run.addFileArg2(b.path("tests/web.mjs"), .{});
-        run.addFileArg2(binary.getEmittedBin(), .{});
-        web_test.dependOn(&run.step);
-    } else web_test.dependOn(&b.addFail("test-web requires -Dtarget=wasm32-wasi").step);
-
-    const web_bins = b.step("test-browser-bin", "Build C++ tests for a browser or Node WebAssembly runtime");
-    web_bins.dependOn(&b.addInstallFile(cpp_js, "test/math-cpp-web.mjs").step);
-    web_bins.dependOn(&b.addInstallFile(cpp_js.dirname().path(b, "math-cpp-web.wasm"), "test/math-cpp-web.wasm").step);
-    const managed = b.addSystemCommand(&.{ dotnet, "run", "--project" });
-    managed.addFileArg2(b.path("managed/Fluxion.Math.Tests/Fluxion.Math.Tests.csproj"), .{});
-    managed.addArgs(&.{ "--configuration", "Release" });
-    managed.addDirectoryArg2(.{ .relative = .{ .base = if (target.result.os.tag == .windows) .install_bin else .install_lib } }, .{ .prefix = "--property:FluxionMathNativeDir=" });
-    managed.step.dependOn(&install.step);
-    b.step("test-managed", "Run C# integration tests (.NET 10)").dependOn(&managed.step);
+    // zig build docs -> zig-out/docs
+    const docs_lib = b.addLibrary(.{
+        .name = "fluxion-math",
+        .root_module = mod,
+    });
+    const install_docs = b.addInstallDirectory(.{
+        .source_dir = docs_lib.getEmittedDocs(),
+        .install_dir = .prefix,
+        .install_subdir = "docs",
+    });
+    const docs_step = b.step("docs", "Generate API documentation into zig-out/docs");
+    docs_step.dependOn(&install_docs.step);
 }
