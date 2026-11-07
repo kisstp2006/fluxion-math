@@ -12,8 +12,9 @@ pub fn build(b: *std.Build) void {
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
-        // tanf, acosf, asinf, atan2f and fmodf come from the C library.
-        .link_libc = true,
+        // tanf, acosf, asinf, atan2f and fmodf come from the C library, where
+        // there is one; native.zig stands in where there is not.
+        .link_libc = target.result.os.tag != .freestanding,
         .imports = &.{.{ .name = "fluxion_math_c", .module = cApi(b, target, optimize) }},
     });
 
@@ -52,6 +53,24 @@ pub fn build(b: *std.Build) void {
     const test_step = b.step("test", "Run the library test suite");
     test_step.dependOn(&run_tests.step);
     test_step.dependOn(&b.addRunArtifact(c_test).step);
+
+    // The library as a browser build without a C library has it -
+    // wasm32-freestanding - built and linked, never run.
+    const wasm = b.resolveTargetQuery(.{ .cpu_arch = .wasm32, .os_tag = .freestanding });
+    const wasm_check = b.addExecutable(.{ .name = "fluxion-math-wasm-check", .root_module = b.createModule(.{
+        .root_source_file = b.path("tests/wasm_check.zig"),
+        .target = wasm,
+        .optimize = .small,
+        .imports = &.{.{ .name = "fluxion_math", .module = b.createModule(.{
+            .root_source_file = b.path("src/root.zig"),
+            .target = wasm,
+            .optimize = .small,
+            .imports = &.{.{ .name = "fluxion_math_c", .module = cApi(b, wasm, .small) }},
+        }) }},
+    }) });
+    wasm_check.entry = .disabled;
+    wasm_check.rdynamic = true;
+    test_step.dependOn(&wasm_check.step);
 
     // zig build example
     const example_mod = b.createModule(.{
@@ -93,7 +112,7 @@ fn cApi(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Opti
         .root_source_file = b.path("include/fluxion_math.h"),
         .target = target,
         .optimize = optimize,
-        .link_libc = true,
+        .link_libc = target.result.os.tag != .freestanding,
     });
     translate.addIncludePath(b.path("include"));
     return translate.createModule();

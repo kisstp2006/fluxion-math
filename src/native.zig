@@ -16,6 +16,7 @@
 //! the branch quota of every function these are inlined into.
 
 const std = @import("std");
+const builtin = @import("builtin");
 
 /// `include/fluxion_math.h`, translated.
 pub const c = @import("fluxion_math_c");
@@ -99,4 +100,23 @@ pub inline fn fxCall(comptime f: anytype, args: anytype) Return(f) {
         6 => f(arg(P[0].?, args[0]), arg(P[1].?, args[1]), arg(P[2].?, args[2]), arg(P[3].?, args[3]), arg(P[4].?, args[4]), arg(P[5].?, args[5])),
         else => @compileError("fxCall takes up to six arguments"),
     };
+}
+
+// Without a C library - wasm32-freestanding - the header's acosf, asinf and
+// atan2f come from here; tanf and fmodf are compiler_rt's already.
+comptime {
+    if (!builtin.link_libc) {
+        @export(&acosf, .{ .name = "acosf", .linkage = .weak });
+        @export(&asinf, .{ .name = "asinf", .linkage = .weak });
+        @export(&atan2f, .{ .name = "atan2f", .linkage = .weak });
+    }
+}
+fn acosf(x: f32) callconv(.c) f32 {
+    return std.math.acos(x);
+}
+fn asinf(x: f32) callconv(.c) f32 {
+    return std.math.asin(x);
+}
+fn atan2f(y: f32, x: f32) callconv(.c) f32 {
+    return std.math.atan2(y, x);
 }

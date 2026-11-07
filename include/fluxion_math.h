@@ -38,7 +38,19 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+
+/* The five functions taken from the C library. Where there is none - a
+ * freestanding wasm build - they are declared here, and whoever links the
+ * program supplies them (the Zig API does: see src/native.zig). */
+#if defined(__STDC_HOSTED__) && __STDC_HOSTED__ == 0
+float tanf(float x);
+float acosf(float x);
+float asinf(float x);
+float atan2f(float y, float x);
+float fmodf(float x, float y);
+#else
 #include <math.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
