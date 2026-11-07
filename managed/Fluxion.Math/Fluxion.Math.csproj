@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>Fluxion.Math</PackageId>
+    <Version>0.1.0</Version>
+    <Description>C# API for the Fluxion Math C library.</Description>
+    <FluxionMathNativeDir Condition="'$(FluxionMathNativeDir)' == '' and '$(OS)' == 'Windows_NT'">$(MSBuildThisFileDirectory)../../zig-out/bin</FluxionMathNativeDir>
+    <FluxionMathNativeDir Condition="'$(FluxionMathNativeDir)' == ''">$(MSBuildThisFileDirectory)../../zig-out/lib</FluxionMathNativeDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(FluxionMathNativeDir)/*fluxion_math.so;$(FluxionMathNativeDir)/*fluxion_math.dylib;$(FluxionMathNativeDir)/*fluxion_math.dll"
+          Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

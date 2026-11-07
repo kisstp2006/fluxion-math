@@ -23,6 +23,10 @@
 //! projection argues about lives in `proj`, not here.
 
 const std = @import("std");
+const native = @import("native.zig");
+const fxc = native.c;
+const fxCall = native.fxCall;
+const fxAs = native.fxAs;
 const testing = std.testing;
 
 const scalar = @import("scalar.zig");
@@ -60,10 +64,7 @@ pub inline fn init(x: f32, y: f32, z: f32, w: f32) Quat {
 /// the axis. `axis` is normalised here, so it need not arrive that way; a
 /// zero-length one gives `identity`, because it names no axis to turn about.
 pub fn fromAxisAngle(rotation_axis: Vec3, radians: f32) Quat {
-    const unit = rotation_axis.tryNorm() orelse return .identity;
-    const half = radians * 0.5;
-    const s = @sin(half);
-    return .{ .x = unit.x * s, .y = unit.y * s, .z = unit.z * s, .w = @cos(half) };
+    return fxAs(Quat, fxCall(fxc.fx_quat_from_axis_angle, .{ rotation_axis, radians }));
 }
 
 /// Pitch about +x, yaw about +y, roll about +z, applied roll first, then
@@ -74,10 +75,7 @@ pub fn fromAxisAngle(rotation_axis: Vec3, radians: f32) Quat {
 /// a file hands over three numbers. Compose and interpolate as quaternions,
 /// and convert back only to show someone.
 pub fn fromEuler(pitch: f32, yaw: f32, roll: f32) Quat {
-    const y = fromAxisAngle(.unit_y, yaw);
-    const p = fromAxisAngle(.unit_x, pitch);
-    const r = fromAxisAngle(.unit_z, roll);
-    return y.mul(p).mul(r);
+    return fxAs(Quat, fxCall(fxc.fx_quat_from_euler, .{ pitch, yaw, roll }));
 }
 
 /// The three angles back out, in the same order `fromEuler` takes them.
@@ -87,25 +85,8 @@ pub fn fromEuler(pitch: f32, yaw: f32, roll: f32) Quat {
 /// have but three angles always will. There the roll is reported as zero and
 /// the whole turn is given to the yaw.
 pub fn toEuler(self: Quat) struct { pitch: f32, yaw: f32, roll: f32 } {
-    const m = self.toMat3();
-    // Column-major: at(row, col).
-    const m12 = m.at(1, 2);
-    const sin_pitch = scalar.clamp(-m12, -1, 1);
-    const pitch = std.math.asin(sin_pitch);
-
-    // cos(pitch) near zero is gimbal lock: yaw and roll stop being separable.
-    if (@abs(sin_pitch) > 0.99999) {
-        return .{
-            .pitch = pitch,
-            .yaw = std.math.atan2(-m.at(2, 0), m.at(0, 0)),
-            .roll = 0,
-        };
-    }
-    return .{
-        .pitch = pitch,
-        .yaw = std.math.atan2(m.at(0, 2), m.at(2, 2)),
-        .roll = std.math.atan2(m.at(1, 0), m.at(1, 1)),
-    };
+    const e = fxCall(fxc.fx_quat_to_euler, .{self});
+    return .{ .pitch = e.pitch, .yaw = e.yaw, .roll = e.roll };
 }
 
 /// The shortest rotation taking one direction onto another.
@@ -113,18 +94,7 @@ pub fn toEuler(self: Quat) struct { pitch: f32, yaw: f32, roll: f32 } {
 /// Where they are exactly opposite there is a whole circle of half turns that
 /// would do, and this picks one - see `Vec3.anyPerp`.
 pub fn fromTo(from: Vec3, to: Vec3) Quat {
-    const f = from.tryNorm() orelse return .identity;
-    const t = to.tryNorm() orelse return .identity;
-    const d = f.dot(t);
-
-    if (d >= 1.0 - 1e-6) return .identity;
-    if (d <= -1.0 + 1e-6) {
-        // Opposite: a half turn about anything at right angles to both.
-        return fromAxisAngle(f.anyPerp(), scalar.pi);
-    }
-
-    const c = f.cross(t);
-    return (Quat{ .x = c.x, .y = c.y, .z = c.z, .w = 1 + d }).norm();
+    return fxAs(Quat, fxCall(fxc.fx_quat_from_to, .{ from, to }));
 }
 
 /// The rotation a matrix represents, by Shepperd's method: whichever of the
@@ -135,50 +105,12 @@ pub fn fromTo(from: Vec3, to: Vec3) Quat {
 /// Anything else has no rotation to extract, and the answer will be nonsense
 /// rather than an error.
 pub fn fromMat3(m: Mat3) Quat {
-    const m00 = m.at(0, 0);
-    const m11 = m.at(1, 1);
-    const m22 = m.at(2, 2);
-    const trace = m00 + m11 + m22;
-
-    if (trace > 0) {
-        const s = @sqrt(trace + 1.0) * 2.0;
-        return .{
-            .x = (m.at(2, 1) - m.at(1, 2)) / s,
-            .y = (m.at(0, 2) - m.at(2, 0)) / s,
-            .z = (m.at(1, 0) - m.at(0, 1)) / s,
-            .w = 0.25 * s,
-        };
-    }
-    if (m00 > m11 and m00 > m22) {
-        const s = @sqrt(1.0 + m00 - m11 - m22) * 2.0;
-        return .{
-            .x = 0.25 * s,
-            .y = (m.at(0, 1) + m.at(1, 0)) / s,
-            .z = (m.at(0, 2) + m.at(2, 0)) / s,
-            .w = (m.at(2, 1) - m.at(1, 2)) / s,
-        };
-    }
-    if (m11 > m22) {
-        const s = @sqrt(1.0 + m11 - m00 - m22) * 2.0;
-        return .{
-            .x = (m.at(0, 1) + m.at(1, 0)) / s,
-            .y = 0.25 * s,
-            .z = (m.at(1, 2) + m.at(2, 1)) / s,
-            .w = (m.at(0, 2) - m.at(2, 0)) / s,
-        };
-    }
-    const s = @sqrt(1.0 + m22 - m00 - m11) * 2.0;
-    return .{
-        .x = (m.at(0, 2) + m.at(2, 0)) / s,
-        .y = (m.at(1, 2) + m.at(2, 1)) / s,
-        .z = 0.25 * s,
-        .w = (m.at(1, 0) - m.at(0, 1)) / s,
-    };
+    return fxAs(Quat, fxCall(fxc.fx_quat_from_mat3, .{m}));
 }
 
 /// The rotation part of a 4x4, ignoring its translation and its bottom row.
 pub fn fromMat4(m: Mat4) Quat {
-    return fromMat3(m.mat3());
+    return fxAs(Quat, fxCall(fxc.fx_quat_from_mat4, .{m}));
 }
 
 // -------------------------------------------------------------------------
@@ -188,12 +120,7 @@ pub fn fromMat4(m: Mat4) Quat {
 /// Both rotations, `b` first. The same order a matrix product reads in, so
 /// `a.mul(b).toMat4()` and `a.toMat4().mul(b.toMat4())` are the same thing.
 pub fn mul(a: Quat, b: Quat) Quat {
-    return .{
-        .x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
-        .y = a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
-        .z = a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
-        .w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
-    };
+    return fxAs(Quat, fxCall(fxc.fx_quat_mul, .{ a, b }));
 }
 
 /// The rotation applied to a vector.
@@ -207,37 +134,32 @@ pub fn mul(a: Quat, b: Quat) Quat {
 /// that was deliberately scaled is not a rotation at all and has no meaning
 /// here.
 pub fn rotate(self: Quat, v: Vec3) Vec3 {
-    const u: Vec3 = .{ .x = self.x, .y = self.y, .z = self.z };
-    const t = u.cross(v).scale(2);
-    return v.add(t.scale(self.w)).add(u.cross(t));
+    return fxAs(Vec3, fxCall(fxc.fx_quat_rotate, .{ self, v }));
 }
 
 /// The other way round: as if the world turned instead of the thing. Exactly
 /// `inverse().rotate(v)`, without building the inverse - and, like `rotate`,
 /// for a unit quaternion.
 pub fn unrotate(self: Quat, v: Vec3) Vec3 {
-    return self.conj().rotate(v);
+    return fxAs(Vec3, fxCall(fxc.fx_quat_unrotate, .{ self, v }));
 }
 
 /// The rotation that undoes this one, for a quaternion of length one.
 pub inline fn conj(self: Quat) Quat {
-    return .{ .x = -self.x, .y = -self.y, .z = -self.z, .w = self.w };
+    return fxAs(Quat, fxCall(fxc.fx_quat_conj, .{self}));
 }
 
 /// The rotation that undoes this one, for any quaternion. On a unit
 /// quaternion - which every rotation is - this is `conj` with a division that
 /// costs something and changes nothing.
 pub fn inverse(self: Quat) Quat {
-    const d = self.lenSq();
-    if (d == 0) return .identity;
-    const inv = 1.0 / d;
-    return .{ .x = -self.x * inv, .y = -self.y * inv, .z = -self.z * inv, .w = self.w * inv };
+    return fxAs(Quat, fxCall(fxc.fx_quat_inverse, .{self}));
 }
 
 /// The turn from this orientation to that one: `to * this⁻¹`, the rotation
 /// which, applied after this one, arrives at that one.
 pub fn delta(from: Quat, to: Quat) Quat {
-    return to.mul(from.inverse());
+    return fxAs(Quat, fxCall(fxc.fx_quat_delta, .{ from, to }));
 }
 
 // -------------------------------------------------------------------------
@@ -245,37 +167,34 @@ pub fn delta(from: Quat, to: Quat) Quat {
 // -------------------------------------------------------------------------
 
 pub inline fn dot(a: Quat, b: Quat) f32 {
-    return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+    return fxCall(fxc.fx_quat_dot, .{ a, b });
 }
 
 pub inline fn lenSq(self: Quat) f32 {
-    return self.dot(self);
+    return fxCall(fxc.fx_quat_len_sq, .{self});
 }
 
 pub inline fn len(self: Quat) f32 {
-    return @sqrt(self.lenSq());
+    return fxCall(fxc.fx_quat_len, .{self});
 }
 
 /// Length one. Rotations drift off the unit sphere as they are composed, and
 /// this is where they are put back; a zero one has no direction to keep and
 /// comes back as `identity`.
 pub fn norm(self: Quat) Quat {
-    const l = self.len();
-    if (l == 0) return .identity;
-    const inv = 1.0 / l;
-    return .{ .x = self.x * inv, .y = self.y * inv, .z = self.z * inv, .w = self.w * inv };
+    return fxAs(Quat, fxCall(fxc.fx_quat_norm, .{self}));
 }
 
 pub inline fn scale(self: Quat, s: f32) Quat {
-    return .{ .x = self.x * s, .y = self.y * s, .z = self.z * s, .w = self.w * s };
+    return fxAs(Quat, fxCall(fxc.fx_quat_scale, .{ self, s }));
 }
 
 pub inline fn add(a: Quat, b: Quat) Quat {
-    return .{ .x = a.x + b.x, .y = a.y + b.y, .z = a.z + b.z, .w = a.w + b.w };
+    return fxAs(Quat, fxCall(fxc.fx_quat_add, .{ a, b }));
 }
 
 pub inline fn neg(self: Quat) Quat {
-    return .{ .x = -self.x, .y = -self.y, .z = -self.z, .w = -self.w };
+    return fxAs(Quat, fxCall(fxc.fx_quat_neg, .{self}));
 }
 
 // -------------------------------------------------------------------------
@@ -290,20 +209,7 @@ pub inline fn neg(self: Quat) Quat {
 /// short to divide by and this falls through to `nlerp`, which is
 /// indistinguishable there.
 pub fn slerp(a: Quat, b: Quat, t: f32) Quat {
-    var end = b;
-    var cosine = a.dot(b);
-    if (cosine < 0) {
-        end = b.neg();
-        cosine = -cosine;
-    }
-
-    if (cosine > slerp_threshold) return nlerpRaw(a, end, t);
-
-    const theta = std.math.acos(scalar.clamp(cosine, -1, 1));
-    const sin_theta = @sin(theta);
-    const wa = @sin((1 - t) * theta) / sin_theta;
-    const wb = @sin(t * theta) / sin_theta;
-    return a.scale(wa).add(end.scale(wb)).norm();
+    return fxAs(Quat, fxCall(fxc.fx_quat_slerp, .{ a, b, t }));
 }
 
 /// Straight-line interpolation, put back on the unit sphere.
@@ -313,8 +219,7 @@ pub fn slerp(a: Quat, b: Quat, t: f32) Quat {
 /// which is every pair of consecutive animation frames - the difference is not
 /// visible.
 pub fn nlerp(a: Quat, b: Quat, t: f32) Quat {
-    const end = if (a.dot(b) < 0) b.neg() else b;
-    return nlerpRaw(a, end, t);
+    return fxAs(Quat, fxCall(fxc.fx_quat_nlerp, .{ a, b, t }));
 }
 
 /// `nlerp` with the shortest-arc choice already made by the caller.
@@ -336,24 +241,19 @@ fn nlerpRaw(a: Quat, b: Quat, t: f32) Quat {
 /// From `atan2` rather than `acos(w)`, which loses its precision at exactly
 /// the small angles a frame of animation is made of.
 pub fn angle(self: Quat) f32 {
-    const v: Vec3 = .{ .x = self.x, .y = self.y, .z = self.z };
-    return 2 * std.math.atan2(v.len(), @abs(self.w));
+    return fxCall(fxc.fx_quat_angle, .{self});
 }
 
 /// What it turns about, as a unit vector. A rotation of nothing has no axis,
 /// and answers `unit_x` so that the result is still a direction.
 pub fn axis(self: Quat) Vec3 {
-    const v: Vec3 = .{ .x = self.x, .y = self.y, .z = self.z };
-    const unit = v.tryNorm() orelse return .unit_x;
-    // For w < 0 the same rotation is spelled with the axis reversed; report
-    // the one that goes with the angle in [0, pi] that `angle` returns.
-    return if (self.w < 0) unit.neg() else unit;
+    return fxAs(Vec3, fxCall(fxc.fx_quat_axis, .{self}));
 }
 
 /// The angle between two orientations: how far one would have to turn to
 /// become the other.
 pub fn angleBetween(a: Quat, b: Quat) f32 {
-    return a.delta(b).angle();
+    return fxCall(fxc.fx_quat_angle_between, .{ a, b });
 }
 
 // -------------------------------------------------------------------------
@@ -363,12 +263,12 @@ pub fn angleBetween(a: Quat, b: Quat) f32 {
 /// The 3x3 rotation matrix this quaternion is. See `Mat3.fromQuat`, which is
 /// the same call under the name a matrix-shaped call site expects.
 pub fn toMat3(self: Quat) Mat3 {
-    return .fromQuat(self);
+    return fxAs(Mat3, fxCall(fxc.fx_quat_to_mat3, .{self}));
 }
 
 /// The same, as a 4x4 with no translation.
 pub fn toMat4(self: Quat) Mat4 {
-    return .fromQuat(self);
+    return fxAs(Mat4, fxCall(fxc.fx_quat_to_mat4, .{self}));
 }
 
 // -------------------------------------------------------------------------
@@ -376,26 +276,24 @@ pub fn toMat4(self: Quat) Mat4 {
 // -------------------------------------------------------------------------
 
 pub inline fn eql(a: Quat, b: Quat) bool {
-    return a.x == b.x and a.y == b.y and a.z == b.z and a.w == b.w;
+    return fxCall(fxc.fx_quat_eql, .{ a, b });
 }
 
 /// The same four numbers, near enough. Note that `q` and `-q` are the same
 /// *rotation* but are not equal here - for that question, see
 /// `sameRotation`.
 pub fn approxEql(a: Quat, b: Quat) bool {
-    return scalar.approx(a.x, b.x) and scalar.approx(a.y, b.y) and
-        scalar.approx(a.z, b.z) and scalar.approx(a.w, b.w);
+    return fxCall(fxc.fx_quat_approx_eql, .{ a, b });
 }
 
 /// Do these two turn a vector to the same place? True for `q` and `-q`, which
 /// are the same orientation written the two ways round.
 pub fn sameRotation(a: Quat, b: Quat) bool {
-    return scalar.approxEql(@abs(a.dot(b)), 1, 1e-4);
+    return fxCall(fxc.fx_quat_same_rotation, .{ a, b });
 }
 
 pub fn isFinite(self: Quat) bool {
-    return std.math.isFinite(self.x) and std.math.isFinite(self.y) and
-        std.math.isFinite(self.z) and std.math.isFinite(self.w);
+    return fxCall(fxc.fx_quat_is_finite, .{self});
 }
 
 // -------------------------------------------------------------------------

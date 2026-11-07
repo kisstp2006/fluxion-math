@@ -26,6 +26,10 @@
 //! the answer when you are already in it is none.
 
 const std = @import("std");
+const native = @import("native.zig");
+const fxc = native.c;
+const fxCall = native.fxCall;
+const fxAs = native.fxAs;
 const testing = std.testing;
 
 const scalar = @import("scalar.zig");
@@ -84,117 +88,97 @@ pub const Aabb = extern struct {
     /// From the middle and the half-width on each axis - which is how a box
     /// is usually described, and never how it is stored.
     pub inline fn fromCenterExtents(centre: Vec3, half_size: Vec3) Aabb {
-        return .{ .min = centre.sub(half_size), .max = centre.add(half_size) };
+        return fxAs(Aabb, fxCall(fxc.fx_aabb_from_center_extents, .{ centre, half_size }));
     }
 
     /// The smallest box holding all of them. An empty slice gives `empty`.
     pub fn fromPoints(points: []const Vec3) Aabb {
-        var out: Aabb = .empty;
-        for (points) |p| out = out.expand(p);
-        return out;
+        return fxAs(Aabb, fxc.fx_aabb_from_points(@ptrCast(points.ptr), points.len));
     }
 
     pub inline fn center(self: Aabb) Vec3 {
-        return self.min.add(self.max).scale(0.5);
+        return fxAs(Vec3, fxCall(fxc.fx_aabb_center, .{self}));
     }
 
     /// Half the width on each axis.
     pub inline fn extents(self: Aabb) Vec3 {
-        return self.max.sub(self.min).scale(0.5);
+        return fxAs(Vec3, fxCall(fxc.fx_aabb_extents, .{self}));
     }
 
     /// The full width on each axis.
     pub inline fn size(self: Aabb) Vec3 {
-        return self.max.sub(self.min);
+        return fxAs(Vec3, fxCall(fxc.fx_aabb_size, .{self}));
     }
 
     /// Nothing in it: `empty`, or any box whose corners have crossed over.
     pub fn isEmpty(self: Aabb) bool {
-        return self.min.x > self.max.x or self.min.y > self.max.y or
-            self.min.z > self.max.z;
+        return fxCall(fxc.fx_aabb_is_empty, .{self});
     }
 
     pub fn volume(self: Aabb) f32 {
-        if (self.isEmpty()) return 0;
-        const s = self.size();
-        return s.x * s.y * s.z;
+        return fxCall(fxc.fx_aabb_volume, .{self});
     }
 
     /// The area of the six faces - what a bounding volume hierarchy is built
     /// to make small, because it is proportional to the chance a ray hits it.
     pub fn surfaceArea(self: Aabb) f32 {
-        if (self.isEmpty()) return 0;
-        const s = self.size();
-        return 2 * (s.x * s.y + s.y * s.z + s.z * s.x);
+        return fxCall(fxc.fx_aabb_surface_area, .{self});
     }
 
     /// The eight corners, in the order the bits of the index give: bit 0 is
     /// x, bit 1 is y, bit 2 is z, set meaning `max`.
     pub fn corners(self: Aabb) [8]Vec3 {
         var out: [8]Vec3 = undefined;
-        for (&out, 0..) |*c, i| {
-            c.* = .init(
-                if (i & 1 != 0) self.max.x else self.min.x,
-                if (i & 2 != 0) self.max.y else self.min.y,
-                if (i & 4 != 0) self.max.z else self.min.z,
-            );
-        }
+        fxCall(fxc.fx_aabb_corners, .{ self, &out });
         return out;
     }
 
     pub fn contains(self: Aabb, p: Vec3) bool {
-        return p.x >= self.min.x and p.x <= self.max.x and
-            p.y >= self.min.y and p.y <= self.max.y and
-            p.z >= self.min.z and p.z <= self.max.z;
+        return fxCall(fxc.fx_aabb_contains, .{ self, p });
     }
 
     pub fn containsAabb(self: Aabb, other: Aabb) bool {
-        if (other.isEmpty()) return true;
-        return self.contains(other.min) and self.contains(other.max);
+        return fxCall(fxc.fx_aabb_contains_aabb, .{ self, other });
     }
 
     /// Do they overlap? Touching exactly counts.
     pub fn intersects(a: Aabb, b: Aabb) bool {
-        if (a.isEmpty() or b.isEmpty()) return false;
-        return a.min.x <= b.max.x and a.max.x >= b.min.x and
-            a.min.y <= b.max.y and a.max.y >= b.min.y and
-            a.min.z <= b.max.z and a.max.z >= b.min.z;
+        return fxCall(fxc.fx_aabb_intersects, .{ a, b });
     }
 
     /// The smallest box holding this one and that point.
     pub inline fn expand(self: Aabb, p: Vec3) Aabb {
-        return .{ .min = self.min.min(p), .max = self.max.max(p) };
+        return fxAs(Aabb, fxCall(fxc.fx_aabb_expand, .{ self, p }));
     }
 
     /// Grown by `amount` on every side.
     pub inline fn grow(self: Aabb, amount: f32) Aabb {
-        const v: Vec3 = .splat(amount);
-        return .{ .min = self.min.sub(v), .max = self.max.add(v) };
+        return fxAs(Aabb, fxCall(fxc.fx_aabb_grow, .{ self, amount }));
     }
 
     /// The smallest box holding both.
     pub inline fn unionWith(a: Aabb, b: Aabb) Aabb {
-        return .{ .min = a.min.min(b.min), .max = a.max.max(b.max) };
+        return fxAs(Aabb, fxCall(fxc.fx_aabb_union, .{ a, b }));
     }
 
     /// The part they share, which is `isEmpty` where they do not meet.
     pub inline fn intersection(a: Aabb, b: Aabb) Aabb {
-        return .{ .min = a.min.max(b.min), .max = a.max.min(b.max) };
+        return fxAs(Aabb, fxCall(fxc.fx_aabb_intersection, .{ a, b }));
     }
 
     /// The point of the box nearest `p` - which is `p` itself when `p` is
     /// inside.
     pub inline fn closestPoint(self: Aabb, p: Vec3) Vec3 {
-        return p.clamp(self.min, self.max);
+        return fxAs(Vec3, fxCall(fxc.fx_aabb_closest_point, .{ self, p }));
     }
 
     /// How far `p` is from the box, and zero when it is inside.
     pub inline fn distance(self: Aabb, p: Vec3) f32 {
-        return @sqrt(self.distanceSq(p));
+        return fxCall(fxc.fx_aabb_distance, .{ self, p });
     }
 
     pub inline fn distanceSq(self: Aabb, p: Vec3) f32 {
-        return self.closestPoint(p).distSq(p);
+        return fxCall(fxc.fx_aabb_distance_sq, .{ self, p });
     }
 
     /// The box around the transformed box.
@@ -205,37 +189,15 @@ pub const Aabb = extern struct {
     /// repeatedly through a chain inflates. Transform the points and rebuild
     /// where that matters.
     pub fn transformed(self: Aabb, m: Mat4) Aabb {
-        if (self.isEmpty()) return .empty;
-
-        // Arvo's method: each output axis takes, from each input axis, the
-        // smaller and the larger of the two products. Eight corners' worth of
-        // answer for nine multiplies.
-        var lo = m.translation();
-        var hi = lo;
-        inline for (0..3) |i| {
-            const column = m.cols[i].xyz();
-            const a = column.scale(switch (i) {
-                0 => self.min.x,
-                1 => self.min.y,
-                else => self.min.z,
-            });
-            const b = column.scale(switch (i) {
-                0 => self.max.x,
-                1 => self.max.y,
-                else => self.max.z,
-            });
-            lo = lo.add(a.min(b));
-            hi = hi.add(a.max(b));
-        }
-        return .{ .min = lo, .max = hi };
+        return fxAs(Aabb, fxCall(fxc.fx_aabb_transformed, .{ self, m }));
     }
 
     pub fn eql(a: Aabb, b: Aabb) bool {
-        return a.min.eql(b.min) and a.max.eql(b.max);
+        return fxCall(fxc.fx_aabb_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Aabb, b: Aabb) bool {
-        return a.min.approxEql(b.min) and a.max.approxEql(b.max);
+        return fxCall(fxc.fx_aabb_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Aabb, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -273,46 +235,33 @@ pub const Sphere = extern struct {
     /// the distance to the furthest point, which is within a few per cent and
     /// is one pass.
     pub fn fromPoints(points: []const Vec3) Sphere {
-        if (points.len == 0) return .empty;
-        const box: Aabb = .fromPoints(points);
-        const centre = box.center();
-        var r_sq: f32 = 0;
-        for (points) |p| r_sq = @max(r_sq, centre.distSq(p));
-        return .{ .center = centre, .radius = @sqrt(r_sq) };
+        return fxAs(Sphere, fxc.fx_sphere_from_points(@ptrCast(points.ptr), points.len));
     }
 
     /// The sphere around a box.
     pub fn fromAabb(box: Aabb) Sphere {
-        if (box.isEmpty()) return .empty;
-        return .{ .center = box.center(), .radius = box.extents().len() };
+        return fxAs(Sphere, fxCall(fxc.fx_sphere_from_aabb, .{box}));
     }
 
     /// The box around this sphere.
     pub fn aabb(self: Sphere) Aabb {
-        if (self.isEmpty()) return .empty;
-        return .fromCenterExtents(self.center, .splat(self.radius));
+        return fxAs(Aabb, fxCall(fxc.fx_sphere_aabb, .{self}));
     }
 
     pub inline fn isEmpty(self: Sphere) bool {
-        return self.radius < 0;
+        return fxCall(fxc.fx_sphere_is_empty, .{self});
     }
 
     pub inline fn contains(self: Sphere, p: Vec3) bool {
-        return self.center.distSq(p) <= self.radius * self.radius;
+        return fxCall(fxc.fx_sphere_contains, .{ self, p });
     }
 
     pub fn containsSphere(self: Sphere, other: Sphere) bool {
-        if (other.isEmpty()) return true;
-        if (self.isEmpty()) return false;
-        const gap = self.radius - other.radius;
-        if (gap < 0) return false;
-        return self.center.distSq(other.center) <= gap * gap;
+        return fxCall(fxc.fx_sphere_contains_sphere, .{ self, other });
     }
 
     pub fn intersects(a: Sphere, b: Sphere) bool {
-        if (a.isEmpty() or b.isEmpty()) return false;
-        const reach = a.radius + b.radius;
-        return a.center.distSq(b.center) <= reach * reach;
+        return fxCall(fxc.fx_sphere_intersects, .{ a, b });
     }
 
     /// Sphere against box, which is a distance to the box's nearest point.
@@ -323,14 +272,11 @@ pub const Sphere = extern struct {
 
     /// The point on or in the sphere nearest `p`.
     pub fn closestPoint(self: Sphere, p: Vec3) Vec3 {
-        const offset = p.sub(self.center);
-        const d = offset.len();
-        if (d <= self.radius or d == 0) return p;
-        return self.center.add(offset.scale(self.radius / d));
+        return fxAs(Vec3, fxCall(fxc.fx_sphere_closest_point, .{ self, p }));
     }
 
     pub inline fn distance(self: Sphere, p: Vec3) f32 {
-        return @max(0, self.center.dist(p) - self.radius);
+        return fxCall(fxc.fx_sphere_distance, .{ self, p });
     }
 
     /// Moved and scaled by a matrix.
@@ -339,20 +285,15 @@ pub const Sphere = extern struct {
     /// cannot hold, so the radius takes the largest of the three scales - a
     /// sphere that still contains the shape, and is loose on the other axes.
     pub fn transformed(self: Sphere, m: Mat4) Sphere {
-        if (self.isEmpty()) return .empty;
-        const s = m.scaleOf();
-        return .{
-            .center = m.mulPoint(self.center),
-            .radius = self.radius * s.maxComp(),
-        };
+        return fxAs(Sphere, fxCall(fxc.fx_sphere_transformed, .{ self, m }));
     }
 
     pub fn eql(a: Sphere, b: Sphere) bool {
-        return a.center.eql(b.center) and a.radius == b.radius;
+        return fxCall(fxc.fx_sphere_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Sphere, b: Sphere) bool {
-        return a.center.approxEql(b.center) and scalar.approx(a.radius, b.radius);
+        return fxCall(fxc.fx_sphere_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Sphere, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -379,61 +320,51 @@ pub const Plane = extern struct {
 
     /// Through `point`, facing along `normal`.
     pub fn fromPointNormal(point: Vec3, normal: Vec3) Plane {
-        const n = normal.norm();
-        // The `+ 0` turns the negative zero that a plane through the origin
-        // would otherwise carry into a positive one. The two compare equal
-        // and behave identically; only one of them prints as `0.000`.
-        return .{ .normal = n, .d = -n.dot(point) + 0.0 };
+        return fxAs(Plane, fxCall(fxc.fx_plane_from_point_normal, .{ point, normal }));
     }
 
     /// Through three points, facing the side they are wound anticlockwise
     /// from - the same winding as a front face. Three points on a line name
     /// no plane, and give a normal of zero.
     pub fn fromPoints(a: Vec3, b: Vec3, c: Vec3) Plane {
-        return fromPointNormal(a, b.sub(a).cross(c.sub(a)));
+        return fxAs(Plane, fxCall(fxc.fx_plane_from_points, .{ a, b, c }));
     }
 
     /// The same plane with a unit normal, which is what `distance` needs to
     /// be a distance rather than a number that is merely the right sign.
     pub fn normalized(self: Plane) Plane {
-        const l = self.normal.len();
-        if (l == 0) return self;
-        const inv = 1.0 / l;
-        return .{ .normal = self.normal.scale(inv), .d = self.d * inv };
+        return fxAs(Plane, fxCall(fxc.fx_plane_normalized, .{self}));
     }
 
     /// How far `p` is in front of the plane: positive in front, negative
     /// behind, zero on it.
     pub inline fn distance(self: Plane, p: Vec3) f32 {
-        return self.normal.dot(p) + self.d;
+        return fxCall(fxc.fx_plane_distance, .{ self, p });
     }
 
     /// Which side `p` is on, with a tolerance so that a point which should be
     /// on the plane is not reported as being a hair in front of it.
     pub fn classify(self: Plane, p: Vec3, tolerance: f32) enum { front, back, on } {
-        const dist = self.distance(p);
-        if (dist > tolerance) return .front;
-        if (dist < -tolerance) return .back;
-        return .on;
+        return @fromBackingInt(@intCast(fxCall(fxc.fx_plane_classify, .{ self, p, tolerance })));
     }
 
     /// `p` moved onto the plane, along the normal.
     pub inline fn project(self: Plane, p: Vec3) Vec3 {
-        return p.sub(self.normal.scale(self.distance(p)));
+        return fxAs(Vec3, fxCall(fxc.fx_plane_project, .{ self, p }));
     }
 
     /// `p` mirrored through the plane.
     pub inline fn reflectPoint(self: Plane, p: Vec3) Vec3 {
-        return p.sub(self.normal.scale(2 * self.distance(p)));
+        return fxAs(Vec3, fxCall(fxc.fx_plane_reflect_point, .{ self, p }));
     }
 
     /// Facing the other way, describing the same flat surface.
     pub inline fn flipped(self: Plane) Plane {
-        return .{ .normal = self.normal.neg(), .d = -self.d };
+        return fxAs(Plane, fxCall(fxc.fx_plane_flipped, .{self}));
     }
 
     pub fn approxEql(a: Plane, b: Plane) bool {
-        return a.normal.approxEql(b.normal) and scalar.approx(a.d, b.d);
+        return fxCall(fxc.fx_plane_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Plane, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -473,12 +404,12 @@ pub const Ray = extern struct {
     /// Normalises the direction, which is what every distance here is
     /// measured in.
     pub fn init(origin: Vec3, direction: Vec3) Ray {
-        return .{ .origin = origin, .direction = direction.norm() };
+        return fxAs(Ray, fxCall(fxc.fx_ray_make, .{ origin, direction }));
     }
 
     /// From one place towards another.
     pub fn between(from: Vec3, to: Vec3) Ray {
-        return init(from, to.sub(from));
+        return fxAs(Ray, fxCall(fxc.fx_ray_between, .{ from, to }));
     }
 
     /// The point `t` along the ray.
@@ -488,90 +419,42 @@ pub const Ray = extern struct {
 
     /// The point on the ray nearest `p`. Never behind the origin.
     pub fn closestPoint(self: Ray, p: Vec3) Vec3 {
-        return self.at(@max(0, p.sub(self.origin).dot(self.direction)));
+        return fxAs(Vec3, fxCall(fxc.fx_ray_closest_point, .{ self, p }));
     }
 
     pub inline fn distance(self: Ray, p: Vec3) f32 {
-        return self.closestPoint(p).dist(p);
+        return fxCall(fxc.fx_ray_distance, .{ self, p });
     }
 
     /// Where the ray meets the plane, or nothing where it runs parallel to it
     /// or points away.
     pub fn intersectPlane(self: Ray, plane: Plane) ?f32 {
-        const denom = plane.normal.dot(self.direction);
-        if (@abs(denom) < parallel_epsilon) return null;
-        const t = -plane.distance(self.origin) / denom;
-        return if (t >= 0) t else null;
+        var out: f32 = undefined;
+        if (!fxCall(fxc.fx_ray_intersect_plane, .{ self, plane, &out })) return null;
+        return out;
     }
 
     /// Where the ray enters the sphere, or zero if it starts inside one.
     pub fn intersectSphere(self: Ray, sphere: Sphere) ?f32 {
-        if (sphere.isEmpty()) return null;
-        const oc = self.origin.sub(sphere.center);
-        const b = oc.dot(self.direction);
-        const c = oc.lenSq() - sphere.radius * sphere.radius;
-
-        // Starting inside: the answer is here.
-        if (c <= 0) return 0;
-        // Starting outside and heading away.
-        if (b > 0) return null;
-
-        const discriminant = b * b - c;
-        if (discriminant < 0) return null;
-
-        const t = -b - @sqrt(discriminant);
-        return if (t >= 0) t else null;
+        var out: f32 = undefined;
+        if (!fxCall(fxc.fx_ray_intersect_sphere, .{ self, sphere, &out })) return null;
+        return out;
     }
 
     /// Where the ray enters the box, by the slab method, or zero if it starts
     /// inside one.
     pub fn intersectAabb(self: Ray, box: Aabb) ?f32 {
-        if (box.isEmpty()) return null;
-
-        // A direction component of zero gives an infinite reciprocal, and the
-        // products below then come out as the infinities that correctly mean
-        // "never leaves this slab" - except where the origin sits exactly on
-        // a face, where `0 * inf` is NaN. `@min` and `@max` return the other
-        // operand for a NaN, which is what makes that case fall out right.
-        const inv = Vec3.one.div(self.direction);
-        const t1 = box.min.sub(self.origin).mul(inv);
-        const t2 = box.max.sub(self.origin).mul(inv);
-
-        const near = t1.min(t2);
-        const far = t1.max(t2);
-
-        const t_enter = @max(near.x, @max(near.y, near.z));
-        const t_exit = @min(far.x, @min(far.y, far.z));
-
-        if (t_exit < 0 or t_enter > t_exit) return null;
-        return @max(0, t_enter);
+        var out: f32 = undefined;
+        if (!fxCall(fxc.fx_ray_intersect_aabb, .{ self, box, &out })) return null;
+        return out;
     }
 
     /// Where the ray meets the triangle, by Moller-Trumbore - which finds the
     /// barycentric coordinates on the way, and so never builds the plane.
     pub fn intersectTriangle(self: Ray, a: Vec3, b: Vec3, c: Vec3) ?TriangleHit {
-        const e1 = b.sub(a);
-        const e2 = c.sub(a);
-        const p = self.direction.cross(e2);
-        const det = e1.dot(p);
-
-        // Parallel to the triangle's plane, or the triangle has no area.
-        if (@abs(det) < parallel_epsilon) return null;
-
-        const inv_det = 1.0 / det;
-        const tv = self.origin.sub(a);
-
-        const u = tv.dot(p) * inv_det;
-        if (u < 0 or u > 1) return null;
-
-        const q = tv.cross(e1);
-        const v = self.direction.dot(q) * inv_det;
-        if (v < 0 or u + v > 1) return null;
-
-        const t = e2.dot(q) * inv_det;
-        if (t < 0) return null;
-
-        return .{ .t = t, .u = u, .v = v, .front_facing = det > 0 };
+        var hit: fxc.fx_triangle_hit = undefined;
+        if (!fxCall(fxc.fx_ray_intersect_triangle, .{ self, a, b, c, &hit })) return null;
+        return .{ .t = hit.t, .u = hit.u, .v = hit.v, .front_facing = hit.front_facing };
     }
 
     /// The ray through a pixel, out into the world.
@@ -590,18 +473,13 @@ pub const Ray = extern struct {
         height: f32,
         clip: proj.Clip,
     ) ?Ray {
-        const ndc = proj.pixelToNdc(pixel, width, height, clip);
-        const range = clip.depthRange();
-
-        const near = inverse_view_proj.project(ndc.vec3(range.near)) orelse return null;
-        const far = inverse_view_proj.project(ndc.vec3(range.far)) orelse return null;
-
-        const direction = far.sub(near).tryNorm() orelse return null;
-        return .{ .origin = near, .direction = direction };
+        var out: Ray = undefined;
+        if (!fxCall(fxc.fx_ray_through_pixel, .{ inverse_view_proj, pixel, width, height, clip.toC(), &out })) return null;
+        return out;
     }
 
     pub fn approxEql(a: Ray, b: Ray) bool {
-        return a.origin.approxEql(b.origin) and a.direction.approxEql(b.direction);
+        return fxCall(fxc.fx_ray_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Ray, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -620,7 +498,7 @@ pub const Ray = extern struct {
 /// matrix as combinations of its rows. That means it works for any projection
 /// this library can build - perspective, orthographic, off-centre, infinite,
 /// reversed - without knowing which it was given.
-pub const Frustum = struct {
+pub const Frustum = extern struct {
     /// Indexed by `Side`. All six face inwards, so a point is inside the
     /// frustum exactly where all six distances are positive.
     planes: [6]Plane,
@@ -645,32 +523,7 @@ pub const Frustum = struct {
     /// about. The six planes still bound the same volume and every test here
     /// is unaffected; it matters only if you read one out by name.
     pub fn fromViewProjection(m: Mat4, clip: proj.Clip) Frustum {
-        const r0 = m.row(0);
-        const r1 = m.row(1);
-        const r2 = m.row(2);
-        const r3 = m.row(3);
-
-        // Clip space is `-w <= x, y <= w` on every API, and either
-        // `-w <= z <= w` or `0 <= z <= w` depending on the one in hand. Each
-        // of those inequalities, rearranged, is a plane.
-        const near_row: Vec4 = switch (clip.depth) {
-            .neg_one_to_one => r3.add(r2),
-            .zero_to_one => r2,
-        };
-
-        var out: Frustum = .{ .planes = undefined };
-        const rows = [6]Vec4{
-            r3.add(r0), // left:   x + w >= 0
-            r3.sub(r0), // right:  w - x >= 0
-            r3.add(r1), // bottom: y + w >= 0
-            r3.sub(r1), // top:    w - y >= 0
-            near_row,
-            r3.sub(r2), // far:    w - z >= 0
-        };
-        for (&out.planes, rows) |*slot, r| {
-            slot.* = (Plane{ .normal = r.xyz(), .d = r.w }).normalized();
-        }
-        return out;
+        return fxAs(Frustum, fxc.fx_frustum_from_view_projection(fxAs(fxc.fx_mat4, m), clip.toC()));
     }
 
     pub inline fn plane(self: Frustum, side: Side) Plane {
@@ -678,22 +531,12 @@ pub const Frustum = struct {
     }
 
     pub fn containsPoint(self: Frustum, p: Vec3) bool {
-        for (self.planes) |pl| {
-            if (pl.distance(p) < 0) return false;
-        }
-        return true;
+        return fxCall(fxc.fx_frustum_contains_point, .{ &self, p });
     }
 
     /// Where a sphere sits. One dot product per plane and nothing else.
     pub fn testSphere(self: Frustum, sphere: Sphere) Containment {
-        if (sphere.isEmpty()) return .outside;
-        var result: Containment = .inside;
-        for (self.planes) |pl| {
-            const dist = pl.distance(sphere.center);
-            if (dist < -sphere.radius) return .outside;
-            if (dist < sphere.radius) result = .intersecting;
-        }
-        return result;
+        return @fromBackingInt(@intCast(fxCall(fxc.fx_frustum_test_sphere, .{ &self, sphere })));
     }
 
     /// Where a box sits.
@@ -707,19 +550,7 @@ pub const Frustum = struct {
     /// of this test, it is rare, and the price of being wrong is drawing
     /// something that turns out not to be visible.
     pub fn testAabb(self: Frustum, box: Aabb) Containment {
-        if (box.isEmpty()) return .outside;
-        const centre = box.center();
-        const extent = box.extents();
-
-        var result: Containment = .inside;
-        for (self.planes) |pl| {
-            // How far the box reaches along this plane's normal, either way.
-            const reach = extent.dot(pl.normal.abs());
-            const dist = pl.distance(centre);
-            if (dist < -reach) return .outside;
-            if (dist < reach) result = .intersecting;
-        }
-        return result;
+        return @fromBackingInt(@intCast(fxCall(fxc.fx_frustum_test_aabb, .{ &self, box })));
     }
 
     /// The quick form of `testAabb`, for a caller that only wants to know

@@ -41,6 +41,10 @@
 //! and everything after it is the same code.
 
 const std = @import("std");
+const native = @import("native.zig");
+const fxc = native.c;
+const fxCall = native.fxCall;
+const fxAs = native.fxAs;
 const testing = std.testing;
 
 const scalar = @import("scalar.zig");
@@ -121,38 +125,18 @@ pub const Clip = struct {
 
     /// The clip-space `z` of the near and far planes, in that order - which
     /// is what to clear a depth buffer to, and which way round to compare.
+    /// The C header's `fx_clip`, which is this.
+    pub fn toC(self: Clip) fxc.fx_clip {
+        return .{ .depth = @backingInt(self.depth), .flip_y = self.flip_y, .reverse_z = self.reverse_z };
+    }
+
     pub fn depthRange(self: Clip) struct { near: f32, far: f32 } {
-        const lo: f32 = switch (self.depth) {
-            .neg_one_to_one => -1,
-            .zero_to_one => 0,
-        };
-        return if (self.reverse_z)
-            .{ .near = 1, .far = lo }
-        else
-            .{ .near = lo, .far = 1 };
+        var near: f32 = undefined;
+        var far: f32 = undefined;
+        fxc.fx_clip_depth_range(self.toC(), &near, &far);
+        return .{ .near = near, .far = far };
     }
 };
-
-/// `flip_y` and nothing else: the second row negated, in place.
-fn applyFlipY(m: Mat4, clip: Clip) Mat4 {
-    if (!clip.flip_y) return m;
-    var out = m;
-    out.cols[0].y = -out.cols[0].y;
-    out.cols[1].y = -out.cols[1].y;
-    out.cols[2].y = -out.cols[2].y;
-    out.cols[3].y = -out.cols[3].y;
-    return out;
-}
-
-/// The near and far planes as the projection formulae should see them, with
-/// `reverse_z` applied by swapping them - which is all reversing the depth
-/// range amounts to for a finite projection.
-fn planes(near: f32, far: f32, clip: Clip) struct { near: f32, far: f32 } {
-    return if (clip.reverse_z)
-        .{ .near = far, .far = near }
-    else
-        .{ .near = near, .far = far };
-}
 
 // -------------------------------------------------------------------------
 // Perspective
@@ -179,44 +163,14 @@ pub const Perspective = struct {
 
 /// The usual camera projection: things further away are smaller.
 pub fn perspective(opts: Perspective) Mat4 {
-    const p = planes(opts.near, opts.far, opts.clip);
-    const near = p.near;
-    const far = p.far;
-
-    const f = 1.0 / @tan(opts.fov_y * 0.5);
-    const x = f / opts.aspect;
-
-    // The third row is the whole of the disagreement, and the fourth row is
-    // the handedness: it is what ends up in `w`, and so what the divide is by.
-    const depth_row: Vec4, const w_row: Vec4 = switch (opts.handedness) {
-        .right => switch (opts.clip.depth) {
-            .neg_one_to_one => .{
-                .init(0, 0, (far + near) / (near - far), 2 * far * near / (near - far)),
-                .init(0, 0, -1, 0),
-            },
-            .zero_to_one => .{
-                .init(0, 0, far / (near - far), far * near / (near - far)),
-                .init(0, 0, -1, 0),
-            },
-        },
-        .left => switch (opts.clip.depth) {
-            .neg_one_to_one => .{
-                .init(0, 0, (far + near) / (far - near), -2 * far * near / (far - near)),
-                .init(0, 0, 1, 0),
-            },
-            .zero_to_one => .{
-                .init(0, 0, far / (far - near), -far * near / (far - near)),
-                .init(0, 0, 1, 0),
-            },
-        },
-    };
-
-    return applyFlipY(.fromRows(
-        .init(x, 0, 0, 0),
-        .init(0, f, 0, 0),
-        depth_row,
-        w_row,
-    ), opts.clip);
+    return fxAs(Mat4, fxc.fx_perspective(.{
+        .fov_y = opts.fov_y,
+        .aspect = opts.aspect,
+        .z_near = opts.near,
+        .z_far = opts.far,
+        .clip = opts.clip.toC(),
+        .handedness = @backingInt(opts.handedness),
+    }));
 }
 
 pub const InfinitePerspective = struct {
@@ -235,34 +189,13 @@ pub const InfinitePerspective = struct {
 /// horizon to zero, and the float depth buffer's resolution sits where the
 /// geometry is.
 pub fn infinitePerspective(opts: InfinitePerspective) Mat4 {
-    const f = 1.0 / @tan(opts.fov_y * 0.5);
-    const x = f / opts.aspect;
-    const near = opts.near;
-    const sign: f32 = switch (opts.handedness) {
-        .right => -1,
-        .left => 1,
-    };
-
-    // With `w` of `sign * z`, a depth row of `(0, 0, a, b)` gives a device
-    // depth of `a/sign + b/(sign*z)`. The limit as `z` runs away is `a/sign`,
-    // and the value at the near plane fixes `b`.
-    const depth_row: Vec4 = if (opts.clip.reverse_z)
-        // Near maps to the far end of the range, infinity to the near end.
-        switch (opts.clip.depth) {
-            .zero_to_one => .init(0, 0, 0, near),
-            .neg_one_to_one => .init(0, 0, -sign, 2 * near),
-        }
-    else switch (opts.clip.depth) {
-        .zero_to_one => .init(0, 0, sign, -near),
-        .neg_one_to_one => .init(0, 0, sign, -2 * near),
-    };
-
-    return applyFlipY(.fromRows(
-        .init(x, 0, 0, 0),
-        .init(0, f, 0, 0),
-        depth_row,
-        .init(0, 0, sign, 0),
-    ), opts.clip);
+    return fxAs(Mat4, fxc.fx_infinite_perspective(.{
+        .fov_y = opts.fov_y,
+        .aspect = opts.aspect,
+        .z_near = opts.near,
+        .clip = opts.clip.toC(),
+        .handedness = @backingInt(opts.handedness),
+    }));
 }
 
 pub const Frustum = struct {
@@ -282,41 +215,16 @@ pub const Frustum = struct {
 /// a stereo pair needs - each eye's frustum is off to one side - and what a
 /// portal or a mirror renders through.
 pub fn frustum(opts: Frustum) Mat4 {
-    const p = planes(opts.near, opts.far, opts.clip);
-    const near = p.near;
-    const far = p.far;
-
-    const rl = opts.right - opts.left;
-    const tb = opts.top - opts.bottom;
-    const fnr = far - near;
-
-    // The window is measured on the real near plane, so these use `opts.near`
-    // rather than the possibly swapped `near` that the depth row wants.
-    const x = 2 * opts.near / rl;
-    const y = 2 * opts.near / tb;
-    const a = (opts.right + opts.left) / rl;
-    const b = (opts.top + opts.bottom) / tb;
-
-    return applyFlipY(switch (opts.handedness) {
-        .right => .fromRows(
-            .init(x, 0, a, 0),
-            .init(0, y, b, 0),
-            switch (opts.clip.depth) {
-                .neg_one_to_one => .init(0, 0, -(far + near) / fnr, -2 * far * near / fnr),
-                .zero_to_one => .init(0, 0, -far / fnr, -far * near / fnr),
-            },
-            .init(0, 0, -1, 0),
-        ),
-        .left => .fromRows(
-            .init(x, 0, -a, 0),
-            .init(0, y, -b, 0),
-            switch (opts.clip.depth) {
-                .neg_one_to_one => .init(0, 0, (far + near) / fnr, -2 * far * near / fnr),
-                .zero_to_one => .init(0, 0, far / fnr, -far * near / fnr),
-            },
-            .init(0, 0, 1, 0),
-        ),
-    }, opts.clip);
+    return fxAs(Mat4, fxc.fx_frustum_matrix(.{
+        .left = opts.left,
+        .right = opts.right,
+        .bottom = opts.bottom,
+        .top = opts.top,
+        .z_near = opts.near,
+        .z_far = opts.far,
+        .clip = opts.clip.toC(),
+        .handedness = @backingInt(opts.handedness),
+    }));
 }
 
 // -------------------------------------------------------------------------
@@ -340,49 +248,23 @@ pub const Orthographic = struct {
 /// map all project through. Unlike `perspective`, `near` may be negative -
 /// there is no divide, so there is no plane the maths falls apart on.
 pub fn orthographic(opts: Orthographic) Mat4 {
-    const p = planes(opts.near, opts.far, opts.clip);
-    const near = p.near;
-    const far = p.far;
-
-    const rl = opts.right - opts.left;
-    const tb = opts.top - opts.bottom;
-    const fnr = far - near;
-
-    const tx = -(opts.right + opts.left) / rl;
-    const ty = -(opts.top + opts.bottom) / tb;
-
-    const depth_row: Vec4 = switch (opts.handedness) {
-        .right => switch (opts.clip.depth) {
-            .neg_one_to_one => .init(0, 0, -2 / fnr, -(far + near) / fnr),
-            .zero_to_one => .init(0, 0, -1 / fnr, -near / fnr),
-        },
-        .left => switch (opts.clip.depth) {
-            .neg_one_to_one => .init(0, 0, 2 / fnr, -(far + near) / fnr),
-            .zero_to_one => .init(0, 0, 1 / fnr, -near / fnr),
-        },
-    };
-
-    return applyFlipY(.fromRows(
-        .init(2 / rl, 0, 0, tx),
-        .init(0, 2 / tb, 0, ty),
-        depth_row,
-        .init(0, 0, 0, 1),
-    ), opts.clip);
+    return fxAs(Mat4, fxc.fx_orthographic(.{
+        .left = opts.left,
+        .right = opts.right,
+        .bottom = opts.bottom,
+        .top = opts.top,
+        .z_near = opts.near,
+        .z_far = opts.far,
+        .clip = opts.clip.toC(),
+        .handedness = @backingInt(opts.handedness),
+    }));
 }
 
 /// An orthographic projection for a screen of this many pixels, with the
 /// origin at the top left and `+y` downwards - the coordinate system a UI is
 /// laid out in.
 pub fn screen(width: f32, height: f32, clip: Clip) Mat4 {
-    return orthographic(.{
-        .left = 0,
-        .right = width,
-        .bottom = height,
-        .top = 0,
-        .near = -1,
-        .far = 1,
-        .clip = clip,
-    });
+    return fxAs(Mat4, fxc.fx_screen(width, height, clip.toC()));
 }
 
 // -------------------------------------------------------------------------
@@ -397,33 +279,12 @@ pub fn screen(width: f32, height: f32, clip: Clip) Mat4 {
 /// straight down with `up` of `+y` has no way to know which way is left, and
 /// the result is the degenerate matrix that says so.
 pub fn lookAt(eye: Vec3, target: Vec3, up: Vec3, handedness: Handedness) Mat4 {
-    return lookTowards(eye, target.sub(eye), up, handedness);
+    return fxAs(Mat4, fxCall(fxc.fx_look_at, .{ eye, target, up, handedness }));
 }
 
 /// The same, given a direction rather than a place to look at.
 pub fn lookTowards(eye: Vec3, direction: Vec3, up: Vec3, handedness: Handedness) Mat4 {
-    const f = direction.norm();
-    const s = switch (handedness) {
-        .right => f.cross(up).norm(),
-        .left => up.cross(f).norm(),
-    };
-    const u = switch (handedness) {
-        .right => s.cross(f),
-        .left => f.cross(s),
-    };
-    // The forward row points backwards in a right-handed view, because the
-    // camera looks down -z there.
-    const fwd = switch (handedness) {
-        .right => f.neg(),
-        .left => f,
-    };
-
-    return .fromRows(
-        s.vec4(-s.dot(eye)),
-        u.vec4(-u.dot(eye)),
-        fwd.vec4(-fwd.dot(eye)),
-        .init(0, 0, 0, 1),
-    );
+    return fxAs(Mat4, fxCall(fxc.fx_look_towards, .{ eye, direction, up, handedness }));
 }
 
 // -------------------------------------------------------------------------
@@ -444,7 +305,9 @@ pub fn lookTowards(eye: Vec3, direction: Vec3, up: Vec3, handedness: Handedness)
 /// the cursor and not fine for anything that has to agree with itself twice;
 /// a larger near plane is the fix, and it is the same fix as for z-fighting.
 pub fn unproject(inverse_view_proj: Mat4, ndc: Vec3) ?Vec3 {
-    return inverse_view_proj.project(ndc);
+    var out: Vec3 = undefined;
+    if (!fxCall(fxc.fx_unproject, .{ inverse_view_proj, ndc, &out })) return null;
+    return out;
 }
 
 /// Where a pixel is, in normalised device coordinates.
@@ -455,9 +318,7 @@ pub fn unproject(inverse_view_proj: Mat4, ndc: Vec3) ?Vec3 {
 /// getting it wrong gives a picture that is subtly upside down rather than an
 /// error.
 pub fn pixelToNdc(pixel: vec.Vec2, width: f32, height: f32, clip: Clip) vec.Vec2 {
-    const x = (pixel.x / width) * 2 - 1;
-    const y = 1 - (pixel.y / height) * 2;
-    return .init(x, if (clip.flip_y) -y else y);
+    return fxAs(vec.Vec2, fxCall(fxc.fx_pixel_to_ndc, .{ pixel, width, height, clip.toC() }));
 }
 
 // -------------------------------------------------------------------------

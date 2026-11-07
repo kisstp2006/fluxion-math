@@ -12,7 +12,36 @@ pub fn build(b: *std.Build) void {
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
+        // tanf, acosf, asinf, atan2f and fmodf come from the C library.
+        .link_libc = true,
+        .imports = &.{.{ .name = "fluxion_math_c", .module = cApi(b, target, optimize) }},
     });
+
+    // The library as a C library: every function of the header exported
+    // once, for C and for the .NET binding. `zig build native`.
+    const native = b.addLibrary(.{
+        .name = "fluxion_math",
+        .linkage = .dynamic,
+        .root_module = nativeModule(b, target, optimize),
+    });
+    const install_native = b.addInstallArtifact(native, .{});
+    const native_step = b.step("native", "Build the C library (fluxion_math, shared)");
+    native_step.dependOn(&install_native.step);
+
+    // The C# binding against that library (.NET 10): managed/.
+    const dotnet = b.option([]const u8, "dotnet", "Path to the .NET SDK executable") orelse "dotnet";
+    const managed = b.addSystemCommand(&.{ dotnet, "run", "--project" });
+    managed.addFileArg2(b.path("managed/Fluxion.Math.Tests/Fluxion.Math.Tests.csproj"), .{});
+    managed.addArgs(&.{ "--configuration", "Release" });
+    // The project finds the library where this installs it: zig-out/bin or zig-out/lib.
+    managed.step.dependOn(&install_native.step);
+    b.step("test-managed", "Build the C library and run the C# binding's tests (.NET 10)").dependOn(&managed.step);
+
+    // The header from C, warnings as errors: tests/c_test.c.
+    const c_test_mod = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true });
+    c_test_mod.addIncludePath(b.path("include"));
+    c_test_mod.addCSourceFile(.{ .file = b.path("tests/c_test.c"), .flags = &c_flags });
+    const c_test = b.addExecutable(.{ .name = "fluxion-math-c-test", .root_module = c_test_mod });
 
     // zig build test
     const tests = b.addTest(.{
@@ -22,6 +51,7 @@ pub fn build(b: *std.Build) void {
     const run_tests = b.addRunArtifact(tests);
     const test_step = b.step("test", "Run the library test suite");
     test_step.dependOn(&run_tests.step);
+    test_step.dependOn(&b.addRunArtifact(c_test).step);
 
     // zig build example
     const example_mod = b.createModule(.{
@@ -53,4 +83,25 @@ pub fn build(b: *std.Build) void {
     });
     const docs_step = b.step("docs", "Generate API documentation into zig-out/docs");
     docs_step.dependOn(&install_docs.step);
+}
+
+const c_flags = [_][]const u8{ "-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror" };
+
+/// The header as Zig sees it.
+fn cApi(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize) *std.Build.Module {
+    const translate = b.addTranslateC(.{
+        .root_source_file = b.path("include/fluxion_math.h"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+    });
+    translate.addIncludePath(b.path("include"));
+    return translate.createModule();
+}
+
+fn nativeModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize) *std.Build.Module {
+    const m = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true });
+    m.addIncludePath(b.path("include"));
+    m.addCSourceFile(.{ .file = b.path("native/fluxion_math.c"), .flags = &c_flags });
+    return m;
 }

@@ -1,12 +1,13 @@
 # Fluxion Math
 
-The arithmetic a renderer and a scene graph are made of. For Zig 0.17. Eight
-pieces that fit together:
+The arithmetic a renderer and a scene graph are made of. Written in C
+(`include/fluxion_math.h`), with a Zig API over it for Zig 0.17 and a C# one for
+.NET 10. Eight pieces that fit together:
 
 | Module | What it is |
 | --- | --- |
 | `scalar` | Angles in whichever unit they were typed in, ranges, frame-rate-independent smoothing, and comparing two floats that have been through a matrix. |
-| `vec` | `Vec2`, `Vec3`, `Vec4`, as `extern struct`s with named fields and `@Vector` arithmetic underneath. |
+| `vec` | `Vec2`, `Vec3`, `Vec4`, as `extern struct`s with named fields. |
 | `mat` | `Mat2`, `Mat3`, `Mat4`, column-major, with the three inverses an engine actually uses. |
 | `Quat` | A rotation, as four numbers: composes with a multiply, interpolates along the shortest arc, and has no gimbal lock. |
 | `Transform` | Where a thing is, which way it faces, and how big it is - the ten floats a scene graph should store instead of sixteen. |
@@ -28,15 +29,36 @@ block with a `memcpy` and no repacking. `&m.cols[0].x` is sixteen floats a
 driver takes as they are - no transpose on the way out, and no
 `transpose = GL_TRUE` anywhere.
 
-**The element-wise arithmetic goes through `@Vector`**, which the compiler
-lowers to SSE on x86 and to NEON on ARM without either being named here. There
-are no intrinsics in this library and no `cpu.arch` switch: the same source is
-the fast path on a desktop, on a phone and on a Raspberry Pi. The reductions -
-`dot`, `len`, `cross` - are written plainly, because a horizontal add is not
-faster for being spelled as a shuffle.
+**The arithmetic is plain C, lane by lane**, written so the compiler can see
+it whole: every function is inline, so `a.add(b).scale(s)` reaches the
+optimiser as six multiplies and adds, which it packs into SSE on x86 and NEON
+on ARM where that pays. There are no intrinsics in this library and no
+`cpu.arch` switch: the same source is the fast path on a desktop, on a phone
+and on a Raspberry Pi.
 
 **Nothing here allocates.** There is no `Allocator` parameter in the whole
 library, because there is nothing in it that outlives a stack frame.
+
+## Three languages, one implementation
+
+Every function is written once, in C, in `include/fluxion_math.h`: `static
+inline`, so a C caller pays nothing a hand-written expression would not.
+
+- **Zig** (`src/`) is that header translated (`addTranslateC`), with the
+  methods, optionals and enums Zig code expects over it. The translation is Zig
+  source, so the calls inline and run at compile time like Zig's own; the Zig
+  tests in `src/` check the C through it.
+- **C** callers include the header. `native/fluxion_math.c` compiles every
+  function once more as an exported symbol: `zig build native` makes the
+  shared library.
+- **C#** (`managed/Fluxion.Math`) calls that library: `Native.cs` and
+  `Methods.g.cs` are generated from the header by `managed/gen/gen_cs.py`, the
+  types (`Types.cs`) are the C structs field for field. A call crosses into
+  native code, about 10-15 ns on a laptop against 1 ns for a `Vec3` add
+  written in C#, so per-vertex loops belong on the native side.
+
+`zig build test` runs the Zig tests and `tests/c_test.c`; `zig build
+test-managed` builds the library and runs the C# tests.
 
 ## Install
 
@@ -320,8 +342,10 @@ ASCII.
 ## Build
 
 ```bash
-zig build test        # run the test suite
-zig build example     # build and run the demo tour
+zig build test          # the Zig tests and the C header test
+zig build native        # the C library, shared (for C and .NET)
+zig build test-managed  # the C# binding's tests (.NET 10 SDK)
+zig build example       # build and run the demo tour
 zig build docs        # generate API docs into zig-out/docs
 ```
 
@@ -342,7 +366,9 @@ at every call site.
 
 ## Requirements
 
-Zig 0.17.0. No dependencies, and nothing to link against.
+Zig 0.17.0, which also compiles the C. No dependencies; the C library's
+`tanf`, `acosf`, `asinf`, `atan2f` and `fmodf` are the only things linked. The
+C# binding needs the .NET 10 SDK.
 
 ## License
 

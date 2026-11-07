@@ -6,7 +6,7 @@
 //!
 //!   `scalar`     angles, ranges, and comparing two floats that have been
 //!                through something
-//!   `vec`        `Vec2`, `Vec3`, `Vec4`, over `@Vector`
+//!   `vec`        `Vec2`, `Vec3`, `Vec4`
 //!   `mat`        `Mat2`, `Mat3`, `Mat4`, column-major
 //!   `Quat`       a rotation, as four numbers
 //!   `Transform`  where a thing is, which way it faces, and how big it is
@@ -28,12 +28,15 @@
 //! block with a `memcpy` and no repacking. `&m.cols[0].x` is sixteen floats a
 //! driver takes as they are.
 //!
-//! **The element-wise arithmetic goes through `@Vector`**, which the compiler
-//! lowers to SSE on x86 and NEON on ARM without either being named here.
-//! There are no intrinsics anywhere in this library and no `cpu.arch` switch:
-//! the same source is the fast path on a desktop, on a phone and on a
-//! Raspberry Pi. The reductions - `dot`, `len`, `cross` - are written plainly,
-//! because a horizontal add is not faster for being spelled as a shuffle.
+//! **The arithmetic is plain C, lane by lane**, written so the compiler can see
+//! it whole: every function is inline, so `a.add(b).scale(s)` reaches the
+//! optimiser as six multiplies and adds, which it packs into SSE on x86 and NEON
+//! on ARM where that pays. There are no intrinsics in this library and no
+//! `cpu.arch` switch: the same source is the fast path on a desktop, on a phone
+//! and on a Raspberry Pi.
+//!
+//! **The work is done in C**, in `include/fluxion_math.h`; this is the Zig
+//! face of it. See `native.zig` for how the two meet.
 //!
 //! **Nothing here allocates.** There is no `Allocator` parameter in the whole
 //! library, because there is nothing in it that outlives a stack frame.

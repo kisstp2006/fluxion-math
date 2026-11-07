@@ -23,6 +23,10 @@
 //! because the alternative is storing a matrix and losing everything above.
 
 const std = @import("std");
+const native = @import("native.zig");
+const fxc = native.c;
+const fxCall = native.fxCall;
+const fxAs = native.fxAs;
 const testing = std.testing;
 
 const scalar = @import("scalar.zig");
@@ -81,34 +85,7 @@ pub inline fn fromUniformScale(s: f32) Transform {
 /// any one of the three axes would do, and there is no way to tell from the
 /// matrix which one was meant.
 pub fn fromMat4(m: Mat4) Transform {
-    var basis = m.mat3();
-    var s: Vec3 = .init(
-        basis.cols[0].len(),
-        basis.cols[1].len(),
-        basis.cols[2].len(),
-    );
-
-    if (basis.det() < 0) {
-        s.x = -s.x;
-        basis.cols[0] = basis.cols[0].neg();
-    }
-
-    // Divide the scale out to leave a rotation. A zero axis has no direction
-    // to recover, and the column is left as the axis it should have been.
-    const axes = [_]Vec3{ .unit_x, .unit_y, .unit_z };
-    const lengths = [_]f32{ @abs(s.x), @abs(s.y), @abs(s.z) };
-    inline for (0..3) |i| {
-        basis.cols[i] = if (lengths[i] == 0)
-            axes[i]
-        else
-            basis.cols[i].scale(1.0 / lengths[i]);
-    }
-
-    return .{
-        .translation = m.translation(),
-        .rotation = Quat.fromMat3(basis).norm(),
-        .scale = s,
-    };
+    return fxAs(Transform, fxCall(fxc.fx_transform_from_mat4, .{m}));
 }
 
 // -------------------------------------------------------------------------
@@ -117,40 +94,30 @@ pub fn fromMat4(m: Mat4) Transform {
 
 /// Scale, then rotate, then translate - as one matrix.
 pub fn toMat4(self: Transform) Mat4 {
-    return .fromTrs(self.translation, self.rotation, self.scale);
+    return fxAs(Mat4, fxCall(fxc.fx_transform_to_mat4, .{self}));
 }
 
 /// The rotation and scale without the translation.
 pub fn toMat3(self: Transform) Mat3 {
-    const r = Mat3.fromQuat(self.rotation);
-    return .{ .cols = .{
-        r.cols[0].scale(self.scale.x),
-        r.cols[1].scale(self.scale.y),
-        r.cols[2].scale(self.scale.z),
-    } };
+    return fxAs(Mat3, fxCall(fxc.fx_transform_to_mat3, .{self}));
 }
 
 /// A point, moved into this transform's space. The same as
 /// `toMat4().mulPoint(p)`, without building the matrix.
 pub inline fn apply(self: Transform, p: Vec3) Vec3 {
-    return self.rotation.rotate(p.mul(self.scale)).add(self.translation);
+    return fxAs(Vec3, fxCall(fxc.fx_transform_apply, .{ self, p }));
 }
 
 /// A direction: scaled and turned, but not moved.
 pub inline fn applyDir(self: Transform, d: Vec3) Vec3 {
-    return self.rotation.rotate(d.mul(self.scale));
+    return fxAs(Vec3, fxCall(fxc.fx_transform_apply_dir, .{ self, d }));
 }
 
 /// The other way: a point in this transform's space, back out into the one
 /// it sits in. Exact for any scale, including a non-uniform one, because it
 /// undoes the three steps in turn rather than composing a transform.
 pub fn applyInverse(self: Transform, p: Vec3) Vec3 {
-    const local = self.rotation.unrotate(p.sub(self.translation));
-    return .init(
-        if (self.scale.x == 0) 0 else local.x / self.scale.x,
-        if (self.scale.y == 0) 0 else local.y / self.scale.y,
-        if (self.scale.z == 0) 0 else local.z / self.scale.z,
-    );
+    return fxAs(Vec3, fxCall(fxc.fx_transform_apply_inverse, .{ self, p }));
 }
 
 // -------------------------------------------------------------------------
@@ -164,11 +131,7 @@ pub fn applyInverse(self: Transform, p: Vec3) Vec3 {
 /// carries a shear that a `Transform` has nowhere to keep, and this is the
 /// nearest transform to it. For the general answer, multiply the matrices.
 pub fn mul(a: Transform, b: Transform) Transform {
-    return .{
-        .translation = a.apply(b.translation),
-        .rotation = a.rotation.mul(b.rotation),
-        .scale = a.scale.mul(b.scale),
-    };
+    return fxAs(Transform, fxCall(fxc.fx_transform_mul, .{ a, b }));
 }
 
 /// The transform that undoes this one.
@@ -178,24 +141,14 @@ pub fn mul(a: Transform, b: Transform) Transform {
 /// `applyInverse` is exact whatever the scale, and is what to use to move one
 /// point back.
 pub fn inverse(self: Transform) Transform {
-    const inv_rotation = self.rotation.conj();
-    const inv_scale: Vec3 = .init(
-        if (self.scale.x == 0) 0 else 1.0 / self.scale.x,
-        if (self.scale.y == 0) 0 else 1.0 / self.scale.y,
-        if (self.scale.z == 0) 0 else 1.0 / self.scale.z,
-    );
-    return .{
-        .translation = inv_rotation.rotate(self.translation.neg()).mul(inv_scale),
-        .rotation = inv_rotation,
-        .scale = inv_scale,
-    };
+    return fxAs(Transform, fxCall(fxc.fx_transform_inverse, .{self}));
 }
 
 /// This transform expressed relative to another: the transform which, applied
 /// after `parent`, gives this one back. What a scene graph does when a thing
 /// changes parent and must not appear to move.
 pub fn relativeTo(self: Transform, parent: Transform) Transform {
-    return parent.inverse().mul(self);
+    return fxAs(Transform, fxCall(fxc.fx_transform_relative_to, .{ self, parent }));
 }
 
 // -------------------------------------------------------------------------
@@ -212,9 +165,7 @@ pub inline fn translated(self: Transform, delta: Vec3) Transform {
 /// Moved by `delta`, in its own space - so "forward" means the way it is
 /// actually facing.
 pub fn movedLocally(self: Transform, delta: Vec3) Transform {
-    var out = self;
-    out.translation = self.translation.add(self.rotation.rotate(delta.mul(self.scale)));
-    return out;
+    return fxAs(Transform, fxCall(fxc.fx_transform_moved_locally, .{ self, delta }));
 }
 
 /// Turned by `q`, about its own origin.
@@ -263,16 +214,7 @@ pub inline fn back(self: Transform) Vec3 {
 /// target in the same place as the transform leaves the rotation alone,
 /// because there is no direction to face.
 pub fn facing(self: Transform, target: Vec3, up_hint: Vec3) Transform {
-    const dir = target.sub(self.translation).tryNorm() orelse return self;
-    // Build the basis a right-handed camera would have and read the rotation
-    // off it: -z along the view direction.
-    const f = dir.neg();
-    const s = up_hint.cross(f).tryNorm() orelse f.anyPerp();
-    const u = f.cross(s);
-
-    var out = self;
-    out.rotation = Quat.fromMat3(.fromCols(s, u, f)).norm();
-    return out;
+    return fxAs(Transform, fxCall(fxc.fx_transform_facing, .{ self, target, up_hint }));
 }
 
 // -------------------------------------------------------------------------
@@ -285,22 +227,14 @@ pub fn facing(self: Transform, target: Vec3, up_hint: Vec3) Transform {
 /// This is the whole reason not to store a matrix. Halfway between two
 /// matrices is a shear; halfway between two transforms is a pose.
 pub fn lerp(a: Transform, b: Transform, t: f32) Transform {
-    return .{
-        .translation = Vec3.lerp(a.translation, b.translation, t),
-        .rotation = Quat.slerp(a.rotation, b.rotation, t),
-        .scale = Vec3.lerp(a.scale, b.scale, t),
-    };
+    return fxAs(Transform, fxCall(fxc.fx_transform_lerp, .{ a, b, t }));
 }
 
 /// The cheaper interpolation: `nlerp` for the rotation rather than `slerp`.
 /// For two poses one animation frame apart, which is every pose an animation
 /// system blends, the difference cannot be seen.
 pub fn lerpFast(a: Transform, b: Transform, t: f32) Transform {
-    return .{
-        .translation = Vec3.lerp(a.translation, b.translation, t),
-        .rotation = Quat.nlerp(a.rotation, b.rotation, t),
-        .scale = Vec3.lerp(a.scale, b.scale, t),
-    };
+    return fxAs(Transform, fxCall(fxc.fx_transform_lerp_fast, .{ a, b, t }));
 }
 
 // -------------------------------------------------------------------------
@@ -308,26 +242,21 @@ pub fn lerpFast(a: Transform, b: Transform, t: f32) Transform {
 // -------------------------------------------------------------------------
 
 pub fn eql(a: Transform, b: Transform) bool {
-    return a.translation.eql(b.translation) and a.rotation.eql(b.rotation) and
-        a.scale.eql(b.scale);
+    return fxCall(fxc.fx_transform_eql, .{ a, b });
 }
 
 pub fn approxEql(a: Transform, b: Transform) bool {
-    return a.translation.approxEql(b.translation) and
-        a.rotation.sameRotation(b.rotation) and
-        a.scale.approxEql(b.scale);
+    return fxCall(fxc.fx_transform_approx_eql, .{ a, b });
 }
 
 pub fn isFinite(self: Transform) bool {
-    return self.translation.isFinite() and self.rotation.isFinite() and
-        self.scale.isFinite();
+    return fxCall(fxc.fx_transform_is_finite, .{self});
 }
 
 /// Is the scale the same on all three axes? The question `mul` and `inverse`
 /// are exact under.
 pub fn hasUniformScale(self: Transform) bool {
-    return scalar.approx(self.scale.x, self.scale.y) and
-        scalar.approx(self.scale.y, self.scale.z);
+    return fxCall(fxc.fx_transform_has_uniform_scale, .{self});
 }
 
 pub fn format(self: Transform, w: *std.Io.Writer) std.Io.Writer.Error!void {
