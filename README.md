@@ -53,9 +53,14 @@ inline`, so a C caller pays nothing a hand-written expression would not.
   shared library.
 - **C#** (`managed/Fluxion.Math`) calls that library: `Native.cs` and
   `Methods.g.cs` are generated from the header by `managed/gen/gen_cs.py`, the
-  types (`Types.cs`) are the C structs field for field. A call crosses into
-  native code, about 10-15 ns on a laptop against 1 ns for a `Vec3` add
-  written in C#, so per-vertex loops belong on the native side.
+  types (`Types.cs`) are the C structs field for field. A call into native
+  code costs about 10 ns, ten times a `Vec3` add, so the 96 smallest functions
+  (`managed/gen/managed_ops.py`: vector arithmetic, dot and cross, length and
+  normalising, min and max, lerp, the quaternion product and rotation, a
+  matrix times a vector or a point, `Transform.Apply`) are done in C#, the C's
+  operations in the C's order. The tests run every one of them against the
+  library on random inputs and fail on a single differing bit, so the two
+  cannot drift apart.
 
 `zig build test` runs the Zig tests and `tests/c_test.c`; `zig build
 test-managed` builds the library and runs the C# tests.

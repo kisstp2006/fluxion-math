@@ -13,6 +13,7 @@ void Check(bool ok, string what)
 }
 
 FxMath.CheckLibrary();
+failures += Checks.ManagedAgainstNative();
 
 var v = new Vec3(3, 4, 0);
 Check(FxMath.Approx(v.Len(), 5), "Vec3.Len");
@@ -46,23 +47,7 @@ var ray = Ray.Make(new Vec3(0, 1, 10), new Vec3(0, 0, -1));
 Check(ray.IntersectAabb(box, out var hit) && FxMath.Approx(hit, 7), "Ray.IntersectAabb");
 Check(Easing.Apply(Ease.BounceOut, 1) == 1 && Easing.Overshoots(Ease.BackIn), "Easing");
 
-// What a call costs: ten million Vec3 additions through the C library.
-var acc = Vec3.Zero;
-var step = new Vec3(1e-7f, 2e-7f, 3e-7f);
-var clock = Stopwatch.StartNew();
-for (var i = 0; i < 10_000_000; i++) acc = acc + step;
-clock.Stop();
-Console.WriteLine($"Vec3 add through the C library: {clock.Elapsed.TotalNanoseconds / 10_000_000:0.0} ns a call ({acc})");
-var acc2 = Vec3.Zero;
-clock.Restart();
-for (var i = 0; i < 10_000_000; i++) acc2 = new Vec3(acc2.X + step.X, acc2.Y + step.Y, acc2.Z + step.Z);
-clock.Stop();
-Console.WriteLine($"Vec3 add written in C#: {clock.Elapsed.TotalNanoseconds / 10_000_000:0.0} ns ({acc2})");
-var mm = Mat4.Identity();
-clock.Restart();
-for (var i = 0; i < 10_000_000; i++) mm = mm * m;
-clock.Stop();
-Console.WriteLine($"Mat4 mul through the C library: {clock.Elapsed.TotalNanoseconds / 10_000_000:0.0} ns a call");
+Bench.Run(m);
 
 Console.WriteLine(failures == 0 ? "Fluxion.Math: all checks passed" : $"Fluxion.Math: {failures} failed");
 return failures == 0 ? 0 : 1;
