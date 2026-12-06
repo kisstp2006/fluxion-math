@@ -19,29 +19,55 @@ pub fn build(b: *std.Build) void {
     });
 
     // The library as a C library: every function of the header exported
-    // once, for C and for the .NET binding. `zig build native`.
+    // once, for C, the .NET binding (the shared one) and C3 (the static
+    // one). `zig build native`.
     const native = b.addLibrary(.{
         .name = "fluxion_math",
         .linkage = .dynamic,
-        .root_module = nativeModule(b, target, optimize),
+        .root_module = nativeModule(b, target, optimize, true),
+    });
+    const static = b.addLibrary(.{
+        .name = "fluxion_math_static",
+        .linkage = .static,
+        .root_module = nativeModule(b, target, optimize, false),
     });
     const install_native = b.addInstallArtifact(native, .{});
-    const native_step = b.step("native", "Build the C library (fluxion_math, shared)");
+    const native_step = b.step("native", "Build the C library (fluxion_math, shared, and fluxion_math_static)");
     native_step.dependOn(&install_native.step);
+    native_step.dependOn(&b.addInstallArtifact(static, .{}).step);
 
-    // The C# binding against that library (.NET 10): managed/.
+    // The C# binding against that library (.NET 10).
     const dotnet = b.option([]const u8, "dotnet", "Path to the .NET SDK executable") orelse "dotnet";
     const managed = b.addSystemCommand(&.{ dotnet, "run", "--project" });
-    managed.addFileArg2(b.path("managed/Fluxion.Math.Tests/Fluxion.Math.Tests.csproj"), .{});
+    managed.addFileArg2(b.path(tests_dir ++ "/Fluxion.Math.Tests/Fluxion.Math.Tests.csproj"), .{});
     managed.addArgs(&.{ "--configuration", "Release" });
     // The project finds the library where this installs it: zig-out/bin or zig-out/lib.
     managed.step.dependOn(&install_native.step);
     b.step("test-managed", "Build the C library and run the C# binding's tests (.NET 10)").dependOn(&managed.step);
 
-    // The header from C, warnings as errors: tests/c_test.c.
+    // zig build test-c3: the C3 module's tests, linked against the static
+    // library. c3c is looked for on PATH unless -Dc3c says where.
+    const c3c = b.option([]const u8, "c3c", "Path to the C3 compiler (c3c)") orelse "c3c";
+    const c3 = b.addSystemCommand(&.{ c3c, "compile-test", "--test-quiet" });
+    c3.addFileArg2(b.path(module_dir ++ "/C3/fluxion_math.c3"), .{ .make_absolute = true });
+    c3.addFileArg2(b.path(tests_dir ++ "/math_test.c3"), .{ .make_absolute = true });
+    c3.addArg("-l");
+    c3.addFileArg2(static.getEmittedBin(), .{ .make_absolute = true });
+    c3.addArg("--obj-out");
+    _ = c3.addOutputDirectoryArg2("c3-obj", .{ .make_absolute = true });
+    c3.addArg("-o");
+    _ = c3.addOutputFileArg2("fluxion-math-c3-tests", .{ .make_absolute = true });
+    // c3c leaves a build/ directory wherever it runs; somewhere that is not
+    // the source tree.
+    const c3_scratch = b.addWriteFiles();
+    _ = c3_scratch.add("README", "c3c working directory");
+    c3.setCwd(c3_scratch.getDirectory());
+    b.step("test-c3", "Build the static library and run the C3 module's tests against it").dependOn(&c3.step);
+
+    // The header from C, warnings as errors: c_test.c.
     const c_test_mod = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true });
-    c_test_mod.addIncludePath(b.path("include"));
-    c_test_mod.addCSourceFile(.{ .file = b.path("tests/c_test.c"), .flags = &c_flags });
+    c_test_mod.addIncludePath(b.path(module_dir));
+    c_test_mod.addCSourceFile(.{ .file = b.path(tests_dir ++ "/c_test.c"), .flags = &c_flags });
     const c_test = b.addExecutable(.{ .name = "fluxion-math-c-test", .root_module = c_test_mod });
 
     // zig build test
@@ -124,6 +150,11 @@ pub fn build(b: *std.Build) void {
     docs_step.dependOn(&install_docs.step);
 }
 
+/// The C library, its C3 module and its C# binding, where the engine keeps
+/// its foundation modules; their tests beside the engine's.
+const module_dir = "Code/Foundation/Math";
+const tests_dir = "UnitTests/FoundationTest/Math";
+
 // No contraction: a * b + c is two roundings here, as it is in the Zig and
 // the C# that do the same sums, so all three give the same bits.
 const c_flags = [_][]const u8{ "-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror", "-ffp-contract=off" };
@@ -131,21 +162,29 @@ const c_flags = [_][]const u8{ "-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-W
 /// The header as Zig sees it.
 fn cApi(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize) *std.Build.Module {
     const translate = b.addTranslateC(.{
-        .root_source_file = b.path("include/fluxion_math.h"),
+        .root_source_file = b.path(module_dir ++ "/fluxion_math.h"),
         .target = target,
         .optimize = optimize,
         .link_libc = target.result.os.tag != .freestanding,
     });
-    translate.addIncludePath(b.path("include"));
+    translate.addIncludePath(b.path(module_dir));
     return translate.createModule();
 }
 
 /// The C library, optimised even in a debug build: it is the header's
-/// functions as calls for C and .NET, and nothing in it is stepped through
-/// from Zig.
-fn nativeModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize) *std.Build.Module {
-    const m = b.createModule(.{ .target = target, .optimize = if (optimize == .debug) .fast else optimize, .link_libc = true });
-    m.addIncludePath(b.path("include"));
-    m.addCSourceFile(.{ .file = b.path("native/fluxion_math.c"), .flags = &c_flags });
+/// functions as calls for C, .NET and C3, and nothing in it is stepped
+/// through from Zig. The static one is built without a C library: a
+/// consumer's C library settings (the Android NDK's libc file) do not reach
+/// a dependency's own library, so with none to find there is none to miss.
+/// Freestanding, the header declares the five functions it takes from the
+/// C library (tanf, acosf, asinf, atan2f, fmodf), and the program the
+/// library is linked into supplies them.
+fn nativeModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize, shared: bool) *std.Build.Module {
+    const m = b.createModule(.{ .target = target, .optimize = if (optimize == .debug) .fast else optimize, .link_libc = shared, .pic = true });
+    m.addIncludePath(b.path(module_dir));
+    m.addCSourceFile(.{
+        .file = b.path(module_dir ++ "/Implementation/fluxion_math.c"),
+        .flags = if (shared) &(c_flags ++ [_][]const u8{ "-DFX_MATH_BUILD", "-DFX_MATH_SHARED" }) else &(c_flags ++ [_][]const u8{ "-DFX_MATH_BUILD", "-ffreestanding" }),
+    });
     return m;
 }

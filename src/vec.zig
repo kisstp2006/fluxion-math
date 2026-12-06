@@ -8,7 +8,7 @@
 //! with a `memcpy` and no repacking, which is the whole reason not to hide the
 //! fields behind accessors.
 //!
-//! **Where the work is.** Every method is a call into `include/fluxion_math.h`,
+//! **Where the work is.** Every method is a call into `Code/Foundation/Math/fluxion_math.h`,
 //! whose functions are inline C written lane by lane; translated, they inline
 //! here like Zig, and the optimiser packs the lanes into SSE or NEON where that
 //! pays. `simd` and `fromSimd` remain for code of its own that wants `@Vector`.

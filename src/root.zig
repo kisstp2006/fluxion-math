@@ -35,7 +35,7 @@
 //! `cpu.arch` switch: the same source is the fast path on a desktop, on a phone
 //! and on a Raspberry Pi.
 //!
-//! **The work is done in C**, in `include/fluxion_math.h`; this is the Zig
+//! **The work is done in C**, in `Code/Foundation/Math/fluxion_math.h`; this is the Zig
 //! face of it. See `native.zig` for how the two meet.
 //!
 //! **Nothing here allocates.** There is no `Allocator` parameter in the whole

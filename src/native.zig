@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSL-1.0
 
-//! Where the Zig face of the library meets the C one: `include/fluxion_math.h`
+//! Where the Zig face of the library meets the C one: `Code/Foundation/Math/fluxion_math.h`
 //! as Zig sees it, and the two helpers every method goes through.
 //!
 //! The header's functions are `static inline`, so its translation is Zig
@@ -18,7 +18,7 @@
 const std = @import("std");
 const builtin = @import("builtin");
 
-/// `include/fluxion_math.h`, translated.
+/// `Code/Foundation/Math/fluxion_math.h`, translated.
 pub const c = @import("fluxion_math_c");
 
 /// `value`, a Zig type or its C twin, as `T`. Both have the fields of one of

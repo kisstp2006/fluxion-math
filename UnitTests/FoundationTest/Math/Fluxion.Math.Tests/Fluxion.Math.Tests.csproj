@@ -8,6 +8,6 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Fluxion.Math/Fluxion.Math.csproj" />
+    <ProjectReference Include="../../../../Code/Foundation/Math/Managed/Fluxion.Math/Fluxion.Math.csproj" />
   </ItemGroup>
 </Project>

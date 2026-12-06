@@ -22,9 +22,10 @@
  *
  * Every function is defined in this header, static inline, so a call costs
  * nothing a hand-written expression would not. A library that has to be
- * called through a symbol - a DLL for .NET, say - compiles fluxion_math.c,
- * which defines FX_MATH_EXPORT and gets every function once more as an
- * exported one under the same name.
+ * called through a symbol - a DLL for .NET, say - compiles
+ * Implementation/fluxion_math.c with FX_MATH_BUILD (and FX_MATH_SHARED for a
+ * shared library) and gets every function once more as a symbol under the
+ * same name, exported from a shared one.
  *
  * The conventions are OpenGL's and most textbooks': column-major matrices
  * applied to column vectors, so fx_mat4_mul(projection, fx_mat4_mul(view,
@@ -74,14 +75,16 @@ extern "C" {
 #  define __builtin_inff() ((float)INFINITY)
 #endif
 
-#if defined(FX_MATH_EXPORT)
-#  if defined(_WIN32)
-#    define FX_MATH_DEF __declspec(dllexport)
+#if defined(FX_MATH_BUILD)
+#  if defined(_WIN32) && defined(FX_MATH_SHARED)
+#    define FX_MATH_API __declspec(dllexport)
+#  elif defined(FX_MATH_SHARED) && defined(__GNUC__)
+#    define FX_MATH_API __attribute__((visibility("default")))
 #  else
-#    define FX_MATH_DEF __attribute__((visibility("default")))
+#    define FX_MATH_API
 #  endif
 #else
-#  define FX_MATH_DEF static inline
+#  define FX_MATH_API static inline
 #endif
 
 /* ------------------------------------------------------------------------
@@ -188,245 +191,245 @@ typedef enum fx_ease {
 #define FX_TAU 6.28318530717958647692f
 #define FX_EPSILON 1.1920928955078125e-07f
 
-FX_MATH_DEF uint32_t fx_math_abi_version(void) { return FX_MATH_ABI_VERSION; }
+FX_MATH_API uint32_t fx_math_abi_version(void) { return FX_MATH_ABI_VERSION; }
 
 /* The smaller; a NaN loses to a number, as fminf has it. */
-FX_MATH_DEF float fx_minf(float a, float b) { return (a < b || b != b) ? a : b; }
-FX_MATH_DEF float fx_maxf(float a, float b) { return (a > b || b != b) ? a : b; }
-FX_MATH_DEF float fx_absf(float a) { return __builtin_fabsf(a); }
-FX_MATH_DEF float fx_sqrtf(float a) { return __builtin_sqrtf(a); }
-FX_MATH_DEF bool fx_is_finite(float a) { return !__builtin_isnan(a) && !__builtin_isinf(a); }
-FX_MATH_DEF float fx_inf(void) { return __builtin_inff(); }
+FX_MATH_API float fx_minf(float a, float b) { return (a < b || b != b) ? a : b; }
+FX_MATH_API float fx_maxf(float a, float b) { return (a > b || b != b) ? a : b; }
+FX_MATH_API float fx_absf(float a) { return __builtin_fabsf(a); }
+FX_MATH_API float fx_sqrtf(float a) { return __builtin_sqrtf(a); }
+FX_MATH_API bool fx_is_finite(float a) { return !__builtin_isnan(a) && !__builtin_isinf(a); }
+FX_MATH_API float fx_inf(void) { return __builtin_inff(); }
 
-FX_MATH_DEF float fx_radians(float degrees) { return degrees * (FX_PI / 180.0f); }
-FX_MATH_DEF float fx_degrees(float radians) { return radians * (180.0f / FX_PI); }
-FX_MATH_DEF float fx_turns(float turns) { return turns * FX_TAU; }
+FX_MATH_API float fx_radians(float degrees) { return degrees * (FX_PI / 180.0f); }
+FX_MATH_API float fx_degrees(float radians) { return radians * (180.0f / FX_PI); }
+FX_MATH_API float fx_turns(float turns) { return turns * FX_TAU; }
 
 /* Into [-pi, pi). */
-FX_MATH_DEF float fx_wrap_angle(float value) {
+FX_MATH_API float fx_wrap_angle(float value) {
     /* A floored remainder: fmodf's, moved up a turn when it is negative. */
     float wrapped = fmodf(value + FX_PI, FX_TAU);
     if (wrapped < 0) wrapped += FX_TAU;
     return wrapped - FX_PI;
 }
 /* The shortest way round from one angle to the other. */
-FX_MATH_DEF float fx_angle_delta(float from, float to) { return fx_wrap_angle(to - from); }
-FX_MATH_DEF float fx_lerp_angle(float from, float to, float t) {
+FX_MATH_API float fx_angle_delta(float from, float to) { return fx_wrap_angle(to - from); }
+FX_MATH_API float fx_lerp_angle(float from, float to, float t) {
     return fx_wrap_angle(from + fx_angle_delta(from, to) * t);
 }
 
-FX_MATH_DEF float fx_clampf(float value, float low, float high) {
+FX_MATH_API float fx_clampf(float value, float low, float high) {
     return fx_minf(fx_maxf(value, low), high);
 }
-FX_MATH_DEF float fx_saturate(float value) { return fx_clampf(value, 0.0f, 1.0f); }
+FX_MATH_API float fx_saturate(float value) { return fx_clampf(value, 0.0f, 1.0f); }
 /* Exactly a at 0 and exactly b at 1. */
-FX_MATH_DEF float fx_lerpf(float a, float b, float t) { return a * (1.0f - t) + b * t; }
+FX_MATH_API float fx_lerpf(float a, float b, float t) { return a * (1.0f - t) + b * t; }
 /* Where value is between a and b; 0 when they are the same. */
-FX_MATH_DEF float fx_unlerp(float a, float b, float value) {
+FX_MATH_API float fx_unlerp(float a, float b, float value) {
     float span = b - a;
     return span == 0 ? 0.0f : (value - a) / span;
 }
-FX_MATH_DEF float fx_remap(float value, float in_low, float in_high, float out_low, float out_high) {
+FX_MATH_API float fx_remap(float value, float in_low, float in_high, float out_low, float out_high) {
     return fx_lerpf(out_low, out_high, fx_unlerp(in_low, in_high, value));
 }
-FX_MATH_DEF float fx_step(float edge, float value) { return value < edge ? 0.0f : 1.0f; }
-FX_MATH_DEF float fx_smoothstep(float low, float high, float value) {
+FX_MATH_API float fx_step(float edge, float value) { return value < edge ? 0.0f : 1.0f; }
+FX_MATH_API float fx_smoothstep(float low, float high, float value) {
     float t = fx_saturate(fx_unlerp(low, high, value));
     return t * t * (3.0f - 2.0f * t);
 }
-FX_MATH_DEF float fx_smootherstep(float low, float high, float value) {
+FX_MATH_API float fx_smootherstep(float low, float high, float value) {
     float t = fx_saturate(fx_unlerp(low, high, value));
     return t * t * t * (t * (t * 6.0f - 15.0f) + 10.0f);
 }
-FX_MATH_DEF float fx_signf(float value) {
+FX_MATH_API float fx_signf(float value) {
     if (value > 0) return 1.0f;
     if (value < 0) return -1.0f;
     return 0.0f;
 }
-FX_MATH_DEF float fx_move_towards(float value, float target, float max_delta) {
+FX_MATH_API float fx_move_towards(float value, float target, float max_delta) {
     float delta = target - value;
     if (fx_absf(delta) <= max_delta) return target;
     return value + fx_signf(delta) * max_delta;
 }
 /* Frame-rate-independent smoothing: half the way to target every half_life. */
-FX_MATH_DEF float fx_damp(float current, float target, float half_life, float dt) {
+FX_MATH_API float fx_damp(float current, float target, float half_life, float dt) {
     if (half_life <= 0) return target;
     return fx_lerpf(target, current, __builtin_exp2f(-dt / half_life));
 }
 /* Within tolerance absolutely, or relatively to the larger. */
-FX_MATH_DEF bool fx_approx_eql(float a, float b, float tolerance) {
+FX_MATH_API bool fx_approx_eql(float a, float b, float tolerance) {
     if (a == b) return true;
     float diff = fx_absf(a - b);
     if (diff <= tolerance) return true;
     return diff <= tolerance * fx_maxf(fx_absf(a), fx_absf(b));
 }
-FX_MATH_DEF bool fx_approx(float a, float b) { return fx_approx_eql(a, b, 1e-5f); }
+FX_MATH_API bool fx_approx(float a, float b) { return fx_approx_eql(a, b, 1e-5f); }
 
 /* ------------------------------------------------------------------------
  * Vec2
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_vec2 fx_vec2_make(float x, float y) { fx_vec2 r = { x, y }; return r; }
-FX_MATH_DEF fx_vec2 fx_vec2_splat(float v) { return fx_vec2_make(v, v); }
-FX_MATH_DEF fx_vec2 fx_vec2_add(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(a.x + b.x, a.y + b.y); }
-FX_MATH_DEF fx_vec2 fx_vec2_sub(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(a.x - b.x, a.y - b.y); }
-FX_MATH_DEF fx_vec2 fx_vec2_mul(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(a.x * b.x, a.y * b.y); }
-FX_MATH_DEF fx_vec2 fx_vec2_div(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(a.x / b.x, a.y / b.y); }
-FX_MATH_DEF fx_vec2 fx_vec2_scale(fx_vec2 v, float s) { return fx_vec2_make(v.x * s, v.y * s); }
-FX_MATH_DEF fx_vec2 fx_vec2_neg(fx_vec2 v) { return fx_vec2_make(-v.x, -v.y); }
+FX_MATH_API fx_vec2 fx_vec2_make(float x, float y) { fx_vec2 r = { x, y }; return r; }
+FX_MATH_API fx_vec2 fx_vec2_splat(float v) { return fx_vec2_make(v, v); }
+FX_MATH_API fx_vec2 fx_vec2_add(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(a.x + b.x, a.y + b.y); }
+FX_MATH_API fx_vec2 fx_vec2_sub(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(a.x - b.x, a.y - b.y); }
+FX_MATH_API fx_vec2 fx_vec2_mul(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(a.x * b.x, a.y * b.y); }
+FX_MATH_API fx_vec2 fx_vec2_div(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(a.x / b.x, a.y / b.y); }
+FX_MATH_API fx_vec2 fx_vec2_scale(fx_vec2 v, float s) { return fx_vec2_make(v.x * s, v.y * s); }
+FX_MATH_API fx_vec2 fx_vec2_neg(fx_vec2 v) { return fx_vec2_make(-v.x, -v.y); }
 /* a + b * s. */
-FX_MATH_DEF fx_vec2 fx_vec2_mul_add(fx_vec2 a, fx_vec2 b, float s) {
+FX_MATH_API fx_vec2 fx_vec2_mul_add(fx_vec2 a, fx_vec2 b, float s) {
     return fx_vec2_make(b.x * s + a.x, b.y * s + a.y);
 }
-FX_MATH_DEF float fx_vec2_dot(fx_vec2 a, fx_vec2 b) { return a.x * b.x + a.y * b.y; }
+FX_MATH_API float fx_vec2_dot(fx_vec2 a, fx_vec2 b) { return a.x * b.x + a.y * b.y; }
 /* The z of the 3D cross product; positive when b is anticlockwise of a. */
-FX_MATH_DEF float fx_vec2_cross_z(fx_vec2 a, fx_vec2 b) { return a.x * b.y - a.y * b.x; }
-FX_MATH_DEF fx_vec2 fx_vec2_perp(fx_vec2 v) { return fx_vec2_make(-v.y, v.x); }
-FX_MATH_DEF float fx_vec2_len_sq(fx_vec2 v) { return fx_vec2_dot(v, v); }
-FX_MATH_DEF float fx_vec2_len(fx_vec2 v) { return fx_sqrtf(fx_vec2_len_sq(v)); }
-FX_MATH_DEF float fx_vec2_dist_sq(fx_vec2 a, fx_vec2 b) { return fx_vec2_len_sq(fx_vec2_sub(a, b)); }
-FX_MATH_DEF float fx_vec2_dist(fx_vec2 a, fx_vec2 b) { return fx_vec2_len(fx_vec2_sub(a, b)); }
+FX_MATH_API float fx_vec2_cross_z(fx_vec2 a, fx_vec2 b) { return a.x * b.y - a.y * b.x; }
+FX_MATH_API fx_vec2 fx_vec2_perp(fx_vec2 v) { return fx_vec2_make(-v.y, v.x); }
+FX_MATH_API float fx_vec2_len_sq(fx_vec2 v) { return fx_vec2_dot(v, v); }
+FX_MATH_API float fx_vec2_len(fx_vec2 v) { return fx_sqrtf(fx_vec2_len_sq(v)); }
+FX_MATH_API float fx_vec2_dist_sq(fx_vec2 a, fx_vec2 b) { return fx_vec2_len_sq(fx_vec2_sub(a, b)); }
+FX_MATH_API float fx_vec2_dist(fx_vec2 a, fx_vec2 b) { return fx_vec2_len(fx_vec2_sub(a, b)); }
 /* False, and *out untouched, for a zero-length vector. */
-FX_MATH_DEF bool fx_vec2_try_norm(fx_vec2 v, fx_vec2 *out) {
+FX_MATH_API bool fx_vec2_try_norm(fx_vec2 v, fx_vec2 *out) {
     float l = fx_vec2_len(v);
     if (l == 0) return false;
     *out = fx_vec2_scale(v, 1.0f / l);
     return true;
 }
 /* Zero for a zero-length vector, not NaN. */
-FX_MATH_DEF fx_vec2 fx_vec2_norm(fx_vec2 v) {
+FX_MATH_API fx_vec2 fx_vec2_norm(fx_vec2 v) {
     fx_vec2 r = { 0, 0 };
     fx_vec2_try_norm(v, &r);
     return r;
 }
-FX_MATH_DEF fx_vec2 fx_vec2_clamp_len(fx_vec2 v, float max_len) {
+FX_MATH_API fx_vec2 fx_vec2_clamp_len(fx_vec2 v, float max_len) {
     float l = fx_vec2_len(v);
     if (l <= max_len || l == 0) return v;
     return fx_vec2_scale(v, max_len / l);
 }
-FX_MATH_DEF fx_vec2 fx_vec2_min(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(fx_minf(a.x, b.x), fx_minf(a.y, b.y)); }
-FX_MATH_DEF fx_vec2 fx_vec2_max(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(fx_maxf(a.x, b.x), fx_maxf(a.y, b.y)); }
-FX_MATH_DEF fx_vec2 fx_vec2_clamp(fx_vec2 v, fx_vec2 low, fx_vec2 high) { return fx_vec2_min(fx_vec2_max(v, low), high); }
-FX_MATH_DEF fx_vec2 fx_vec2_abs(fx_vec2 v) { return fx_vec2_make(fx_absf(v.x), fx_absf(v.y)); }
-FX_MATH_DEF fx_vec2 fx_vec2_floor(fx_vec2 v) { return fx_vec2_make(__builtin_floorf(v.x), __builtin_floorf(v.y)); }
-FX_MATH_DEF fx_vec2 fx_vec2_ceil(fx_vec2 v) { return fx_vec2_make(__builtin_ceilf(v.x), __builtin_ceilf(v.y)); }
-FX_MATH_DEF fx_vec2 fx_vec2_round(fx_vec2 v) { return fx_vec2_make(__builtin_roundf(v.x), __builtin_roundf(v.y)); }
-FX_MATH_DEF float fx_vec2_max_comp(fx_vec2 v) { return fx_maxf(v.x, v.y); }
-FX_MATH_DEF float fx_vec2_min_comp(fx_vec2 v) { return fx_minf(v.x, v.y); }
-FX_MATH_DEF fx_vec2 fx_vec2_lerp(fx_vec2 a, fx_vec2 b, float t) {
+FX_MATH_API fx_vec2 fx_vec2_min(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(fx_minf(a.x, b.x), fx_minf(a.y, b.y)); }
+FX_MATH_API fx_vec2 fx_vec2_max(fx_vec2 a, fx_vec2 b) { return fx_vec2_make(fx_maxf(a.x, b.x), fx_maxf(a.y, b.y)); }
+FX_MATH_API fx_vec2 fx_vec2_clamp(fx_vec2 v, fx_vec2 low, fx_vec2 high) { return fx_vec2_min(fx_vec2_max(v, low), high); }
+FX_MATH_API fx_vec2 fx_vec2_abs(fx_vec2 v) { return fx_vec2_make(fx_absf(v.x), fx_absf(v.y)); }
+FX_MATH_API fx_vec2 fx_vec2_floor(fx_vec2 v) { return fx_vec2_make(__builtin_floorf(v.x), __builtin_floorf(v.y)); }
+FX_MATH_API fx_vec2 fx_vec2_ceil(fx_vec2 v) { return fx_vec2_make(__builtin_ceilf(v.x), __builtin_ceilf(v.y)); }
+FX_MATH_API fx_vec2 fx_vec2_round(fx_vec2 v) { return fx_vec2_make(__builtin_roundf(v.x), __builtin_roundf(v.y)); }
+FX_MATH_API float fx_vec2_max_comp(fx_vec2 v) { return fx_maxf(v.x, v.y); }
+FX_MATH_API float fx_vec2_min_comp(fx_vec2 v) { return fx_minf(v.x, v.y); }
+FX_MATH_API fx_vec2 fx_vec2_lerp(fx_vec2 a, fx_vec2 b, float t) {
     float inv = 1.0f - t;
     return fx_vec2_make(a.x * inv + b.x * t, a.y * inv + b.y * t);
 }
-FX_MATH_DEF fx_vec2 fx_vec2_reflect(fx_vec2 v, fx_vec2 normal) {
+FX_MATH_API fx_vec2 fx_vec2_reflect(fx_vec2 v, fx_vec2 normal) {
     return fx_vec2_sub(v, fx_vec2_scale(normal, 2.0f * fx_vec2_dot(v, normal)));
 }
-FX_MATH_DEF fx_vec2 fx_vec2_project(fx_vec2 v, fx_vec2 onto) {
+FX_MATH_API fx_vec2 fx_vec2_project(fx_vec2 v, fx_vec2 onto) {
     float d = fx_vec2_len_sq(onto);
     if (d == 0) return fx_vec2_make(0, 0);
     return fx_vec2_scale(onto, fx_vec2_dot(v, onto) / d);
 }
-FX_MATH_DEF fx_vec2 fx_vec2_reject(fx_vec2 v, fx_vec2 from) { return fx_vec2_sub(v, fx_vec2_project(v, from)); }
-FX_MATH_DEF float fx_vec2_angle_between(fx_vec2 a, fx_vec2 b) {
+FX_MATH_API fx_vec2 fx_vec2_reject(fx_vec2 v, fx_vec2 from) { return fx_vec2_sub(v, fx_vec2_project(v, from)); }
+FX_MATH_API float fx_vec2_angle_between(fx_vec2 a, fx_vec2 b) {
     float d = fx_sqrtf(fx_vec2_len_sq(a) * fx_vec2_len_sq(b));
     if (d == 0) return 0.0f;
     return acosf(fx_clampf(fx_vec2_dot(a, b) / d, -1.0f, 1.0f));
 }
-FX_MATH_DEF float fx_vec2_angle(fx_vec2 v) { return atan2f(v.y, v.x); }
-FX_MATH_DEF fx_vec2 fx_vec2_from_angle(float radians) {
+FX_MATH_API float fx_vec2_angle(fx_vec2 v) { return atan2f(v.y, v.x); }
+FX_MATH_API fx_vec2 fx_vec2_from_angle(float radians) {
     return fx_vec2_make(__builtin_cosf(radians), __builtin_sinf(radians));
 }
-FX_MATH_DEF fx_vec2 fx_vec2_rotate(fx_vec2 v, float radians) {
+FX_MATH_API fx_vec2 fx_vec2_rotate(fx_vec2 v, float radians) {
     float c = __builtin_cosf(radians);
     float s = __builtin_sinf(radians);
     return fx_vec2_make(v.x * c - v.y * s, v.x * s + v.y * c);
 }
-FX_MATH_DEF fx_vec2 fx_vec2_move_towards(fx_vec2 v, fx_vec2 target, float max_delta) {
+FX_MATH_API fx_vec2 fx_vec2_move_towards(fx_vec2 v, fx_vec2 target, float max_delta) {
     fx_vec2 delta = fx_vec2_sub(target, v);
     float l = fx_vec2_len(delta);
     if (l <= max_delta || l == 0) return target;
     return fx_vec2_add(v, fx_vec2_scale(delta, max_delta / l));
 }
-FX_MATH_DEF bool fx_vec2_eql(fx_vec2 a, fx_vec2 b) { return a.x == b.x && a.y == b.y; }
-FX_MATH_DEF bool fx_vec2_approx_eql(fx_vec2 a, fx_vec2 b) { return fx_approx(a.x, b.x) && fx_approx(a.y, b.y); }
-FX_MATH_DEF bool fx_vec2_is_finite(fx_vec2 v) { return fx_is_finite(v.x) && fx_is_finite(v.y); }
+FX_MATH_API bool fx_vec2_eql(fx_vec2 a, fx_vec2 b) { return a.x == b.x && a.y == b.y; }
+FX_MATH_API bool fx_vec2_approx_eql(fx_vec2 a, fx_vec2 b) { return fx_approx(a.x, b.x) && fx_approx(a.y, b.y); }
+FX_MATH_API bool fx_vec2_is_finite(fx_vec2 v) { return fx_is_finite(v.x) && fx_is_finite(v.y); }
 
 /* ------------------------------------------------------------------------
  * Vec3
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_vec3 fx_vec3_make(float x, float y, float z) { fx_vec3 r = { x, y, z }; return r; }
-FX_MATH_DEF fx_vec3 fx_vec3_splat(float v) { return fx_vec3_make(v, v, v); }
-FX_MATH_DEF fx_vec3 fx_vec3_add(fx_vec3 a, fx_vec3 b) { return fx_vec3_make(a.x + b.x, a.y + b.y, a.z + b.z); }
-FX_MATH_DEF fx_vec3 fx_vec3_sub(fx_vec3 a, fx_vec3 b) { return fx_vec3_make(a.x - b.x, a.y - b.y, a.z - b.z); }
-FX_MATH_DEF fx_vec3 fx_vec3_mul(fx_vec3 a, fx_vec3 b) { return fx_vec3_make(a.x * b.x, a.y * b.y, a.z * b.z); }
-FX_MATH_DEF fx_vec3 fx_vec3_div(fx_vec3 a, fx_vec3 b) { return fx_vec3_make(a.x / b.x, a.y / b.y, a.z / b.z); }
-FX_MATH_DEF fx_vec3 fx_vec3_scale(fx_vec3 v, float s) { return fx_vec3_make(v.x * s, v.y * s, v.z * s); }
-FX_MATH_DEF fx_vec3 fx_vec3_neg(fx_vec3 v) { return fx_vec3_make(-v.x, -v.y, -v.z); }
-FX_MATH_DEF fx_vec3 fx_vec3_mul_add(fx_vec3 a, fx_vec3 b, float s) {
+FX_MATH_API fx_vec3 fx_vec3_make(float x, float y, float z) { fx_vec3 r = { x, y, z }; return r; }
+FX_MATH_API fx_vec3 fx_vec3_splat(float v) { return fx_vec3_make(v, v, v); }
+FX_MATH_API fx_vec3 fx_vec3_add(fx_vec3 a, fx_vec3 b) { return fx_vec3_make(a.x + b.x, a.y + b.y, a.z + b.z); }
+FX_MATH_API fx_vec3 fx_vec3_sub(fx_vec3 a, fx_vec3 b) { return fx_vec3_make(a.x - b.x, a.y - b.y, a.z - b.z); }
+FX_MATH_API fx_vec3 fx_vec3_mul(fx_vec3 a, fx_vec3 b) { return fx_vec3_make(a.x * b.x, a.y * b.y, a.z * b.z); }
+FX_MATH_API fx_vec3 fx_vec3_div(fx_vec3 a, fx_vec3 b) { return fx_vec3_make(a.x / b.x, a.y / b.y, a.z / b.z); }
+FX_MATH_API fx_vec3 fx_vec3_scale(fx_vec3 v, float s) { return fx_vec3_make(v.x * s, v.y * s, v.z * s); }
+FX_MATH_API fx_vec3 fx_vec3_neg(fx_vec3 v) { return fx_vec3_make(-v.x, -v.y, -v.z); }
+FX_MATH_API fx_vec3 fx_vec3_mul_add(fx_vec3 a, fx_vec3 b, float s) {
     return fx_vec3_make(b.x * s + a.x, b.y * s + a.y, b.z * s + a.z);
 }
-FX_MATH_DEF float fx_vec3_dot(fx_vec3 a, fx_vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-FX_MATH_DEF fx_vec3 fx_vec3_cross(fx_vec3 a, fx_vec3 b) {
+FX_MATH_API float fx_vec3_dot(fx_vec3 a, fx_vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+FX_MATH_API fx_vec3 fx_vec3_cross(fx_vec3 a, fx_vec3 b) {
     return fx_vec3_make(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-FX_MATH_DEF float fx_vec3_len_sq(fx_vec3 v) { return fx_vec3_dot(v, v); }
-FX_MATH_DEF float fx_vec3_len(fx_vec3 v) { return fx_sqrtf(fx_vec3_len_sq(v)); }
-FX_MATH_DEF float fx_vec3_dist_sq(fx_vec3 a, fx_vec3 b) { return fx_vec3_len_sq(fx_vec3_sub(a, b)); }
-FX_MATH_DEF float fx_vec3_dist(fx_vec3 a, fx_vec3 b) { return fx_vec3_len(fx_vec3_sub(a, b)); }
-FX_MATH_DEF bool fx_vec3_try_norm(fx_vec3 v, fx_vec3 *out) {
+FX_MATH_API float fx_vec3_len_sq(fx_vec3 v) { return fx_vec3_dot(v, v); }
+FX_MATH_API float fx_vec3_len(fx_vec3 v) { return fx_sqrtf(fx_vec3_len_sq(v)); }
+FX_MATH_API float fx_vec3_dist_sq(fx_vec3 a, fx_vec3 b) { return fx_vec3_len_sq(fx_vec3_sub(a, b)); }
+FX_MATH_API float fx_vec3_dist(fx_vec3 a, fx_vec3 b) { return fx_vec3_len(fx_vec3_sub(a, b)); }
+FX_MATH_API bool fx_vec3_try_norm(fx_vec3 v, fx_vec3 *out) {
     float l = fx_vec3_len(v);
     if (l == 0) return false;
     *out = fx_vec3_scale(v, 1.0f / l);
     return true;
 }
-FX_MATH_DEF fx_vec3 fx_vec3_norm(fx_vec3 v) {
+FX_MATH_API fx_vec3 fx_vec3_norm(fx_vec3 v) {
     fx_vec3 r = { 0, 0, 0 };
     fx_vec3_try_norm(v, &r);
     return r;
 }
-FX_MATH_DEF fx_vec3 fx_vec3_clamp_len(fx_vec3 v, float max_len) {
+FX_MATH_API fx_vec3 fx_vec3_clamp_len(fx_vec3 v, float max_len) {
     float l = fx_vec3_len(v);
     if (l <= max_len || l == 0) return v;
     return fx_vec3_scale(v, max_len / l);
 }
-FX_MATH_DEF fx_vec3 fx_vec3_min(fx_vec3 a, fx_vec3 b) {
+FX_MATH_API fx_vec3 fx_vec3_min(fx_vec3 a, fx_vec3 b) {
     return fx_vec3_make(fx_minf(a.x, b.x), fx_minf(a.y, b.y), fx_minf(a.z, b.z));
 }
-FX_MATH_DEF fx_vec3 fx_vec3_max(fx_vec3 a, fx_vec3 b) {
+FX_MATH_API fx_vec3 fx_vec3_max(fx_vec3 a, fx_vec3 b) {
     return fx_vec3_make(fx_maxf(a.x, b.x), fx_maxf(a.y, b.y), fx_maxf(a.z, b.z));
 }
-FX_MATH_DEF fx_vec3 fx_vec3_clamp(fx_vec3 v, fx_vec3 low, fx_vec3 high) { return fx_vec3_min(fx_vec3_max(v, low), high); }
-FX_MATH_DEF fx_vec3 fx_vec3_abs(fx_vec3 v) { return fx_vec3_make(fx_absf(v.x), fx_absf(v.y), fx_absf(v.z)); }
-FX_MATH_DEF fx_vec3 fx_vec3_floor(fx_vec3 v) {
+FX_MATH_API fx_vec3 fx_vec3_clamp(fx_vec3 v, fx_vec3 low, fx_vec3 high) { return fx_vec3_min(fx_vec3_max(v, low), high); }
+FX_MATH_API fx_vec3 fx_vec3_abs(fx_vec3 v) { return fx_vec3_make(fx_absf(v.x), fx_absf(v.y), fx_absf(v.z)); }
+FX_MATH_API fx_vec3 fx_vec3_floor(fx_vec3 v) {
     return fx_vec3_make(__builtin_floorf(v.x), __builtin_floorf(v.y), __builtin_floorf(v.z));
 }
-FX_MATH_DEF fx_vec3 fx_vec3_ceil(fx_vec3 v) {
+FX_MATH_API fx_vec3 fx_vec3_ceil(fx_vec3 v) {
     return fx_vec3_make(__builtin_ceilf(v.x), __builtin_ceilf(v.y), __builtin_ceilf(v.z));
 }
-FX_MATH_DEF fx_vec3 fx_vec3_round(fx_vec3 v) {
+FX_MATH_API fx_vec3 fx_vec3_round(fx_vec3 v) {
     return fx_vec3_make(__builtin_roundf(v.x), __builtin_roundf(v.y), __builtin_roundf(v.z));
 }
-FX_MATH_DEF float fx_vec3_max_comp(fx_vec3 v) { return fx_maxf(v.x, fx_maxf(v.y, v.z)); }
-FX_MATH_DEF float fx_vec3_min_comp(fx_vec3 v) { return fx_minf(v.x, fx_minf(v.y, v.z)); }
-FX_MATH_DEF fx_vec3 fx_vec3_lerp(fx_vec3 a, fx_vec3 b, float t) {
+FX_MATH_API float fx_vec3_max_comp(fx_vec3 v) { return fx_maxf(v.x, fx_maxf(v.y, v.z)); }
+FX_MATH_API float fx_vec3_min_comp(fx_vec3 v) { return fx_minf(v.x, fx_minf(v.y, v.z)); }
+FX_MATH_API fx_vec3 fx_vec3_lerp(fx_vec3 a, fx_vec3 b, float t) {
     float inv = 1.0f - t;
     return fx_vec3_make(a.x * inv + b.x * t, a.y * inv + b.y * t, a.z * inv + b.z * t);
 }
-FX_MATH_DEF fx_vec3 fx_vec3_reflect(fx_vec3 v, fx_vec3 normal) {
+FX_MATH_API fx_vec3 fx_vec3_reflect(fx_vec3 v, fx_vec3 normal) {
     return fx_vec3_sub(v, fx_vec3_scale(normal, 2.0f * fx_vec3_dot(v, normal)));
 }
-FX_MATH_DEF fx_vec3 fx_vec3_project(fx_vec3 v, fx_vec3 onto) {
+FX_MATH_API fx_vec3 fx_vec3_project(fx_vec3 v, fx_vec3 onto) {
     float d = fx_vec3_len_sq(onto);
     if (d == 0) return fx_vec3_make(0, 0, 0);
     return fx_vec3_scale(onto, fx_vec3_dot(v, onto) / d);
 }
-FX_MATH_DEF fx_vec3 fx_vec3_reject(fx_vec3 v, fx_vec3 from) { return fx_vec3_sub(v, fx_vec3_project(v, from)); }
-FX_MATH_DEF float fx_vec3_angle_between(fx_vec3 a, fx_vec3 b) {
+FX_MATH_API fx_vec3 fx_vec3_reject(fx_vec3 v, fx_vec3 from) { return fx_vec3_sub(v, fx_vec3_project(v, from)); }
+FX_MATH_API float fx_vec3_angle_between(fx_vec3 a, fx_vec3 b) {
     float d = fx_sqrtf(fx_vec3_len_sq(a) * fx_vec3_len_sq(b));
     if (d == 0) return 0.0f;
     return acosf(fx_clampf(fx_vec3_dot(a, b) / d, -1.0f, 1.0f));
 }
-FX_MATH_DEF fx_vec3 fx_vec3_move_towards(fx_vec3 v, fx_vec3 target, float max_delta) {
+FX_MATH_API fx_vec3 fx_vec3_move_towards(fx_vec3 v, fx_vec3 target, float max_delta) {
     fx_vec3 delta = fx_vec3_sub(target, v);
     float l = fx_vec3_len(delta);
     if (l <= max_delta || l == 0) return target;
@@ -434,7 +437,7 @@ FX_MATH_DEF fx_vec3 fx_vec3_move_towards(fx_vec3 v, fx_vec3 target, float max_de
 }
 /* Some unit vector at right angles to v: crossed with the axis v is least
  * along, so the result never degenerates. */
-FX_MATH_DEF fx_vec3 fx_vec3_any_perp(fx_vec3 v) {
+FX_MATH_API fx_vec3 fx_vec3_any_perp(fx_vec3 v) {
     fx_vec3 a = fx_vec3_abs(v);
     fx_vec3 axis;
     if (a.x <= a.y && a.x <= a.z) axis = fx_vec3_make(1, 0, 0);
@@ -442,77 +445,77 @@ FX_MATH_DEF fx_vec3 fx_vec3_any_perp(fx_vec3 v) {
     else axis = fx_vec3_make(0, 0, 1);
     return fx_vec3_norm(fx_vec3_cross(v, axis));
 }
-FX_MATH_DEF bool fx_vec3_eql(fx_vec3 a, fx_vec3 b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
-FX_MATH_DEF bool fx_vec3_approx_eql(fx_vec3 a, fx_vec3 b) {
+FX_MATH_API bool fx_vec3_eql(fx_vec3 a, fx_vec3 b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
+FX_MATH_API bool fx_vec3_approx_eql(fx_vec3 a, fx_vec3 b) {
     return fx_approx(a.x, b.x) && fx_approx(a.y, b.y) && fx_approx(a.z, b.z);
 }
-FX_MATH_DEF bool fx_vec3_is_finite(fx_vec3 v) { return fx_is_finite(v.x) && fx_is_finite(v.y) && fx_is_finite(v.z); }
+FX_MATH_API bool fx_vec3_is_finite(fx_vec3 v) { return fx_is_finite(v.x) && fx_is_finite(v.y) && fx_is_finite(v.z); }
 
 /* ------------------------------------------------------------------------
  * Vec4
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_vec4 fx_vec4_make(float x, float y, float z, float w) { fx_vec4 r = { x, y, z, w }; return r; }
-FX_MATH_DEF fx_vec4 fx_vec4_splat(float v) { return fx_vec4_make(v, v, v, v); }
-FX_MATH_DEF fx_vec4 fx_vec4_from_vec3(fx_vec3 v, float w) { return fx_vec4_make(v.x, v.y, v.z, w); }
-FX_MATH_DEF fx_vec3 fx_vec4_xyz(fx_vec4 v) { return fx_vec3_make(v.x, v.y, v.z); }
-FX_MATH_DEF fx_vec4 fx_vec4_add(fx_vec4 a, fx_vec4 b) { return fx_vec4_make(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w); }
-FX_MATH_DEF fx_vec4 fx_vec4_sub(fx_vec4 a, fx_vec4 b) { return fx_vec4_make(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w); }
-FX_MATH_DEF fx_vec4 fx_vec4_mul(fx_vec4 a, fx_vec4 b) { return fx_vec4_make(a.x * b.x, a.y * b.y, a.z * b.z, a.w * b.w); }
-FX_MATH_DEF fx_vec4 fx_vec4_div(fx_vec4 a, fx_vec4 b) { return fx_vec4_make(a.x / b.x, a.y / b.y, a.z / b.z, a.w / b.w); }
-FX_MATH_DEF fx_vec4 fx_vec4_scale(fx_vec4 v, float s) { return fx_vec4_make(v.x * s, v.y * s, v.z * s, v.w * s); }
-FX_MATH_DEF fx_vec4 fx_vec4_neg(fx_vec4 v) { return fx_vec4_make(-v.x, -v.y, -v.z, -v.w); }
-FX_MATH_DEF fx_vec4 fx_vec4_mul_add(fx_vec4 a, fx_vec4 b, float s) {
+FX_MATH_API fx_vec4 fx_vec4_make(float x, float y, float z, float w) { fx_vec4 r = { x, y, z, w }; return r; }
+FX_MATH_API fx_vec4 fx_vec4_splat(float v) { return fx_vec4_make(v, v, v, v); }
+FX_MATH_API fx_vec4 fx_vec4_from_vec3(fx_vec3 v, float w) { return fx_vec4_make(v.x, v.y, v.z, w); }
+FX_MATH_API fx_vec3 fx_vec4_xyz(fx_vec4 v) { return fx_vec3_make(v.x, v.y, v.z); }
+FX_MATH_API fx_vec4 fx_vec4_add(fx_vec4 a, fx_vec4 b) { return fx_vec4_make(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w); }
+FX_MATH_API fx_vec4 fx_vec4_sub(fx_vec4 a, fx_vec4 b) { return fx_vec4_make(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w); }
+FX_MATH_API fx_vec4 fx_vec4_mul(fx_vec4 a, fx_vec4 b) { return fx_vec4_make(a.x * b.x, a.y * b.y, a.z * b.z, a.w * b.w); }
+FX_MATH_API fx_vec4 fx_vec4_div(fx_vec4 a, fx_vec4 b) { return fx_vec4_make(a.x / b.x, a.y / b.y, a.z / b.z, a.w / b.w); }
+FX_MATH_API fx_vec4 fx_vec4_scale(fx_vec4 v, float s) { return fx_vec4_make(v.x * s, v.y * s, v.z * s, v.w * s); }
+FX_MATH_API fx_vec4 fx_vec4_neg(fx_vec4 v) { return fx_vec4_make(-v.x, -v.y, -v.z, -v.w); }
+FX_MATH_API fx_vec4 fx_vec4_mul_add(fx_vec4 a, fx_vec4 b, float s) {
     return fx_vec4_make(b.x * s + a.x, b.y * s + a.y, b.z * s + a.z, b.w * s + a.w);
 }
-FX_MATH_DEF float fx_vec4_dot(fx_vec4 a, fx_vec4 b) { return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w; }
-FX_MATH_DEF float fx_vec4_len_sq(fx_vec4 v) { return fx_vec4_dot(v, v); }
-FX_MATH_DEF float fx_vec4_len(fx_vec4 v) { return fx_sqrtf(fx_vec4_len_sq(v)); }
-FX_MATH_DEF float fx_vec4_dist_sq(fx_vec4 a, fx_vec4 b) { return fx_vec4_len_sq(fx_vec4_sub(a, b)); }
-FX_MATH_DEF float fx_vec4_dist(fx_vec4 a, fx_vec4 b) { return fx_vec4_len(fx_vec4_sub(a, b)); }
-FX_MATH_DEF bool fx_vec4_try_norm(fx_vec4 v, fx_vec4 *out) {
+FX_MATH_API float fx_vec4_dot(fx_vec4 a, fx_vec4 b) { return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w; }
+FX_MATH_API float fx_vec4_len_sq(fx_vec4 v) { return fx_vec4_dot(v, v); }
+FX_MATH_API float fx_vec4_len(fx_vec4 v) { return fx_sqrtf(fx_vec4_len_sq(v)); }
+FX_MATH_API float fx_vec4_dist_sq(fx_vec4 a, fx_vec4 b) { return fx_vec4_len_sq(fx_vec4_sub(a, b)); }
+FX_MATH_API float fx_vec4_dist(fx_vec4 a, fx_vec4 b) { return fx_vec4_len(fx_vec4_sub(a, b)); }
+FX_MATH_API bool fx_vec4_try_norm(fx_vec4 v, fx_vec4 *out) {
     float l = fx_vec4_len(v);
     if (l == 0) return false;
     *out = fx_vec4_scale(v, 1.0f / l);
     return true;
 }
-FX_MATH_DEF fx_vec4 fx_vec4_norm(fx_vec4 v) {
+FX_MATH_API fx_vec4 fx_vec4_norm(fx_vec4 v) {
     fx_vec4 r = { 0, 0, 0, 0 };
     fx_vec4_try_norm(v, &r);
     return r;
 }
-FX_MATH_DEF fx_vec4 fx_vec4_min(fx_vec4 a, fx_vec4 b) {
+FX_MATH_API fx_vec4 fx_vec4_min(fx_vec4 a, fx_vec4 b) {
     return fx_vec4_make(fx_minf(a.x, b.x), fx_minf(a.y, b.y), fx_minf(a.z, b.z), fx_minf(a.w, b.w));
 }
-FX_MATH_DEF fx_vec4 fx_vec4_max(fx_vec4 a, fx_vec4 b) {
+FX_MATH_API fx_vec4 fx_vec4_max(fx_vec4 a, fx_vec4 b) {
     return fx_vec4_make(fx_maxf(a.x, b.x), fx_maxf(a.y, b.y), fx_maxf(a.z, b.z), fx_maxf(a.w, b.w));
 }
-FX_MATH_DEF fx_vec4 fx_vec4_clamp(fx_vec4 v, fx_vec4 low, fx_vec4 high) { return fx_vec4_min(fx_vec4_max(v, low), high); }
-FX_MATH_DEF fx_vec4 fx_vec4_abs(fx_vec4 v) { return fx_vec4_make(fx_absf(v.x), fx_absf(v.y), fx_absf(v.z), fx_absf(v.w)); }
-FX_MATH_DEF fx_vec4 fx_vec4_floor(fx_vec4 v) {
+FX_MATH_API fx_vec4 fx_vec4_clamp(fx_vec4 v, fx_vec4 low, fx_vec4 high) { return fx_vec4_min(fx_vec4_max(v, low), high); }
+FX_MATH_API fx_vec4 fx_vec4_abs(fx_vec4 v) { return fx_vec4_make(fx_absf(v.x), fx_absf(v.y), fx_absf(v.z), fx_absf(v.w)); }
+FX_MATH_API fx_vec4 fx_vec4_floor(fx_vec4 v) {
     return fx_vec4_make(__builtin_floorf(v.x), __builtin_floorf(v.y), __builtin_floorf(v.z), __builtin_floorf(v.w));
 }
-FX_MATH_DEF fx_vec4 fx_vec4_ceil(fx_vec4 v) {
+FX_MATH_API fx_vec4 fx_vec4_ceil(fx_vec4 v) {
     return fx_vec4_make(__builtin_ceilf(v.x), __builtin_ceilf(v.y), __builtin_ceilf(v.z), __builtin_ceilf(v.w));
 }
-FX_MATH_DEF fx_vec4 fx_vec4_round(fx_vec4 v) {
+FX_MATH_API fx_vec4 fx_vec4_round(fx_vec4 v) {
     return fx_vec4_make(__builtin_roundf(v.x), __builtin_roundf(v.y), __builtin_roundf(v.z), __builtin_roundf(v.w));
 }
-FX_MATH_DEF float fx_vec4_max_comp(fx_vec4 v) { return fx_maxf(fx_maxf(v.x, v.y), fx_maxf(v.z, v.w)); }
-FX_MATH_DEF float fx_vec4_min_comp(fx_vec4 v) { return fx_minf(fx_minf(v.x, v.y), fx_minf(v.z, v.w)); }
-FX_MATH_DEF fx_vec4 fx_vec4_lerp(fx_vec4 a, fx_vec4 b, float t) {
+FX_MATH_API float fx_vec4_max_comp(fx_vec4 v) { return fx_maxf(fx_maxf(v.x, v.y), fx_maxf(v.z, v.w)); }
+FX_MATH_API float fx_vec4_min_comp(fx_vec4 v) { return fx_minf(fx_minf(v.x, v.y), fx_minf(v.z, v.w)); }
+FX_MATH_API fx_vec4 fx_vec4_lerp(fx_vec4 a, fx_vec4 b, float t) {
     float inv = 1.0f - t;
     return fx_vec4_make(a.x * inv + b.x * t, a.y * inv + b.y * t, a.z * inv + b.z * t, a.w * inv + b.w * t);
 }
-FX_MATH_DEF bool fx_vec4_eql(fx_vec4 a, fx_vec4 b) { return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w; }
-FX_MATH_DEF bool fx_vec4_approx_eql(fx_vec4 a, fx_vec4 b) {
+FX_MATH_API bool fx_vec4_eql(fx_vec4 a, fx_vec4 b) { return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w; }
+FX_MATH_API bool fx_vec4_approx_eql(fx_vec4 a, fx_vec4 b) {
     return fx_approx(a.x, b.x) && fx_approx(a.y, b.y) && fx_approx(a.z, b.z) && fx_approx(a.w, b.w);
 }
-FX_MATH_DEF bool fx_vec4_is_finite(fx_vec4 v) {
+FX_MATH_API bool fx_vec4_is_finite(fx_vec4 v) {
     return fx_is_finite(v.x) && fx_is_finite(v.y) && fx_is_finite(v.z) && fx_is_finite(v.w);
 }
 /* x, y, z over w; false when w is zero. */
-FX_MATH_DEF bool fx_vec4_perspective_divide(fx_vec4 v, fx_vec3 *out) {
+FX_MATH_API bool fx_vec4_perspective_divide(fx_vec4 v, fx_vec3 *out) {
     if (v.w == 0) return false;
     float inv = 1.0f / v.w;
     *out = fx_vec3_make(v.x * inv, v.y * inv, v.z * inv);
@@ -523,36 +526,36 @@ FX_MATH_DEF bool fx_vec4_perspective_divide(fx_vec4 v, fx_vec3 *out) {
  * Mat2
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF float fx_vec2_at(fx_vec2 v, size_t i) { return i == 0 ? v.x : v.y; }
-FX_MATH_DEF float fx_vec3_at(fx_vec3 v, size_t i) { return i == 0 ? v.x : i == 1 ? v.y : v.z; }
-FX_MATH_DEF float fx_vec4_at(fx_vec4 v, size_t i) { return i == 0 ? v.x : i == 1 ? v.y : i == 2 ? v.z : v.w; }
+FX_MATH_API float fx_vec2_at(fx_vec2 v, size_t i) { return i == 0 ? v.x : v.y; }
+FX_MATH_API float fx_vec3_at(fx_vec3 v, size_t i) { return i == 0 ? v.x : i == 1 ? v.y : v.z; }
+FX_MATH_API float fx_vec4_at(fx_vec4 v, size_t i) { return i == 0 ? v.x : i == 1 ? v.y : i == 2 ? v.z : v.w; }
 
-FX_MATH_DEF fx_mat2 fx_mat2_identity(void) { fx_mat2 m = { { { 1, 0 }, { 0, 1 } } }; return m; }
-FX_MATH_DEF fx_mat2 fx_mat2_from_cols(fx_vec2 c0, fx_vec2 c1) { fx_mat2 m = { { c0, c1 } }; return m; }
-FX_MATH_DEF fx_mat2 fx_mat2_from_rows(fx_vec2 r0, fx_vec2 r1) {
+FX_MATH_API fx_mat2 fx_mat2_identity(void) { fx_mat2 m = { { { 1, 0 }, { 0, 1 } } }; return m; }
+FX_MATH_API fx_mat2 fx_mat2_from_cols(fx_vec2 c0, fx_vec2 c1) { fx_mat2 m = { { c0, c1 } }; return m; }
+FX_MATH_API fx_mat2 fx_mat2_from_rows(fx_vec2 r0, fx_vec2 r1) {
     return fx_mat2_from_cols(fx_vec2_make(r0.x, r1.x), fx_vec2_make(r0.y, r1.y));
 }
-FX_MATH_DEF float fx_mat2_at(fx_mat2 m, size_t row, size_t col) { return fx_vec2_at(m.cols[col], row); }
-FX_MATH_DEF fx_mat2 fx_mat2_from_angle(float radians) {
+FX_MATH_API float fx_mat2_at(fx_mat2 m, size_t row, size_t col) { return fx_vec2_at(m.cols[col], row); }
+FX_MATH_API fx_mat2 fx_mat2_from_angle(float radians) {
     float c = __builtin_cosf(radians);
     float s = __builtin_sinf(radians);
     return fx_mat2_from_cols(fx_vec2_make(c, s), fx_vec2_make(-s, c));
 }
-FX_MATH_DEF fx_mat2 fx_mat2_from_scale(fx_vec2 s) { return fx_mat2_from_cols(fx_vec2_make(s.x, 0), fx_vec2_make(0, s.y)); }
-FX_MATH_DEF fx_vec2 fx_mat2_mul_vec2(fx_mat2 m, fx_vec2 v) {
+FX_MATH_API fx_mat2 fx_mat2_from_scale(fx_vec2 s) { return fx_mat2_from_cols(fx_vec2_make(s.x, 0), fx_vec2_make(0, s.y)); }
+FX_MATH_API fx_vec2 fx_mat2_mul_vec2(fx_mat2 m, fx_vec2 v) {
     return fx_vec2_add(fx_vec2_scale(m.cols[0], v.x), fx_vec2_scale(m.cols[1], v.y));
 }
-FX_MATH_DEF fx_mat2 fx_mat2_mul(fx_mat2 a, fx_mat2 b) {
+FX_MATH_API fx_mat2 fx_mat2_mul(fx_mat2 a, fx_mat2 b) {
     return fx_mat2_from_cols(fx_mat2_mul_vec2(a, b.cols[0]), fx_mat2_mul_vec2(a, b.cols[1]));
 }
-FX_MATH_DEF fx_mat2 fx_mat2_scale(fx_mat2 m, float s) {
+FX_MATH_API fx_mat2 fx_mat2_scale(fx_mat2 m, float s) {
     return fx_mat2_from_cols(fx_vec2_scale(m.cols[0], s), fx_vec2_scale(m.cols[1], s));
 }
-FX_MATH_DEF fx_mat2 fx_mat2_transpose(fx_mat2 m) { return fx_mat2_from_rows(m.cols[0], m.cols[1]); }
-FX_MATH_DEF float fx_mat2_det(fx_mat2 m) {
+FX_MATH_API fx_mat2 fx_mat2_transpose(fx_mat2 m) { return fx_mat2_from_rows(m.cols[0], m.cols[1]); }
+FX_MATH_API float fx_mat2_det(fx_mat2 m) {
     return fx_mat2_at(m, 0, 0) * fx_mat2_at(m, 1, 1) - fx_mat2_at(m, 0, 1) * fx_mat2_at(m, 1, 0);
 }
-FX_MATH_DEF bool fx_mat2_inverse(fx_mat2 m, fx_mat2 *out) {
+FX_MATH_API bool fx_mat2_inverse(fx_mat2 m, fx_mat2 *out) {
     float d = fx_mat2_det(m);
     if (d == 0) return false;
     float inv = 1.0f / d;
@@ -561,8 +564,8 @@ FX_MATH_DEF bool fx_mat2_inverse(fx_mat2 m, fx_mat2 *out) {
         fx_vec2_make(-fx_mat2_at(m, 0, 1) * inv, fx_mat2_at(m, 0, 0) * inv));
     return true;
 }
-FX_MATH_DEF bool fx_mat2_eql(fx_mat2 a, fx_mat2 b) { return fx_vec2_eql(a.cols[0], b.cols[0]) && fx_vec2_eql(a.cols[1], b.cols[1]); }
-FX_MATH_DEF bool fx_mat2_approx_eql(fx_mat2 a, fx_mat2 b) {
+FX_MATH_API bool fx_mat2_eql(fx_mat2 a, fx_mat2 b) { return fx_vec2_eql(a.cols[0], b.cols[0]) && fx_vec2_eql(a.cols[1], b.cols[1]); }
+FX_MATH_API bool fx_mat2_approx_eql(fx_mat2 a, fx_mat2 b) {
     return fx_vec2_approx_eql(a.cols[0], b.cols[0]) && fx_vec2_approx_eql(a.cols[1], b.cols[1]);
 }
 
@@ -570,20 +573,20 @@ FX_MATH_DEF bool fx_mat2_approx_eql(fx_mat2 a, fx_mat2 b) {
  * Quat (the parts Mat3 needs first)
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_quat fx_quat_make(float x, float y, float z, float w) { fx_quat q = { x, y, z, w }; return q; }
-FX_MATH_DEF fx_quat fx_quat_identity(void) { return fx_quat_make(0, 0, 0, 1); }
-FX_MATH_DEF float fx_quat_dot(fx_quat a, fx_quat b) { return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w; }
-FX_MATH_DEF float fx_quat_len_sq(fx_quat q) { return fx_quat_dot(q, q); }
-FX_MATH_DEF float fx_quat_len(fx_quat q) { return fx_sqrtf(fx_quat_len_sq(q)); }
+FX_MATH_API fx_quat fx_quat_make(float x, float y, float z, float w) { fx_quat q = { x, y, z, w }; return q; }
+FX_MATH_API fx_quat fx_quat_identity(void) { return fx_quat_make(0, 0, 0, 1); }
+FX_MATH_API float fx_quat_dot(fx_quat a, fx_quat b) { return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w; }
+FX_MATH_API float fx_quat_len_sq(fx_quat q) { return fx_quat_dot(q, q); }
+FX_MATH_API float fx_quat_len(fx_quat q) { return fx_sqrtf(fx_quat_len_sq(q)); }
 /* The identity for a zero quaternion. */
-FX_MATH_DEF fx_quat fx_quat_norm(fx_quat q) {
+FX_MATH_API fx_quat fx_quat_norm(fx_quat q) {
     float l = fx_quat_len(q);
     if (l == 0) return fx_quat_identity();
     float inv = 1.0f / l;
     return fx_quat_make(q.x * inv, q.y * inv, q.z * inv, q.w * inv);
 }
 /* The identity for a zero axis. */
-FX_MATH_DEF fx_quat fx_quat_from_axis_angle(fx_vec3 axis, float radians) {
+FX_MATH_API fx_quat fx_quat_from_axis_angle(fx_vec3 axis, float radians) {
     fx_vec3 unit;
     if (!fx_vec3_try_norm(axis, &unit)) return fx_quat_identity();
     float half = radians * 0.5f;
@@ -595,17 +598,17 @@ FX_MATH_DEF fx_quat fx_quat_from_axis_angle(fx_vec3 axis, float radians) {
  * Mat3
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_mat3 fx_mat3_identity(void) { fx_mat3 m = { { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 } } }; return m; }
-FX_MATH_DEF fx_mat3 fx_mat3_from_cols(fx_vec3 c0, fx_vec3 c1, fx_vec3 c2) { fx_mat3 m = { { c0, c1, c2 } }; return m; }
-FX_MATH_DEF fx_mat3 fx_mat3_from_rows(fx_vec3 r0, fx_vec3 r1, fx_vec3 r2) {
+FX_MATH_API fx_mat3 fx_mat3_identity(void) { fx_mat3 m = { { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 } } }; return m; }
+FX_MATH_API fx_mat3 fx_mat3_from_cols(fx_vec3 c0, fx_vec3 c1, fx_vec3 c2) { fx_mat3 m = { { c0, c1, c2 } }; return m; }
+FX_MATH_API fx_mat3 fx_mat3_from_rows(fx_vec3 r0, fx_vec3 r1, fx_vec3 r2) {
     return fx_mat3_from_cols(fx_vec3_make(r0.x, r1.x, r2.x), fx_vec3_make(r0.y, r1.y, r2.y), fx_vec3_make(r0.z, r1.z, r2.z));
 }
-FX_MATH_DEF float fx_mat3_at(fx_mat3 m, size_t row, size_t col) { return fx_vec3_at(m.cols[col], row); }
-FX_MATH_DEF fx_mat3 fx_mat3_from_scale(fx_vec3 s) {
+FX_MATH_API float fx_mat3_at(fx_mat3 m, size_t row, size_t col) { return fx_vec3_at(m.cols[col], row); }
+FX_MATH_API fx_mat3 fx_mat3_from_scale(fx_vec3 s) {
     return fx_mat3_from_cols(fx_vec3_make(s.x, 0, 0), fx_vec3_make(0, s.y, 0), fx_vec3_make(0, 0, s.z));
 }
 /* The rotation q is, normalised first. */
-FX_MATH_DEF fx_mat3 fx_mat3_from_quat(fx_quat q) {
+FX_MATH_API fx_mat3 fx_mat3_from_quat(fx_quat q) {
     fx_quat n = fx_quat_norm(q);
     float x = n.x, y = n.y, z = n.z, w = n.w;
     float xx = x * x, yy = y * y, zz = z * z;
@@ -616,21 +619,21 @@ FX_MATH_DEF fx_mat3 fx_mat3_from_quat(fx_quat q) {
         fx_vec3_make(2 * (xy - wz), 1 - 2 * (xx + zz), 2 * (yz + wx)),
         fx_vec3_make(2 * (xz + wy), 2 * (yz - wx), 1 - 2 * (xx + yy)));
 }
-FX_MATH_DEF fx_mat3 fx_mat3_from_axis_angle(fx_vec3 axis, float radians) {
+FX_MATH_API fx_mat3 fx_mat3_from_axis_angle(fx_vec3 axis, float radians) {
     return fx_mat3_from_quat(fx_quat_from_axis_angle(axis, radians));
 }
-FX_MATH_DEF fx_vec3 fx_mat3_mul_vec3(fx_mat3 m, fx_vec3 v) {
+FX_MATH_API fx_vec3 fx_mat3_mul_vec3(fx_mat3 m, fx_vec3 v) {
     return fx_vec3_add(fx_vec3_add(fx_vec3_scale(m.cols[0], v.x), fx_vec3_scale(m.cols[1], v.y)), fx_vec3_scale(m.cols[2], v.z));
 }
-FX_MATH_DEF fx_mat3 fx_mat3_mul(fx_mat3 a, fx_mat3 b) {
+FX_MATH_API fx_mat3 fx_mat3_mul(fx_mat3 a, fx_mat3 b) {
     return fx_mat3_from_cols(fx_mat3_mul_vec3(a, b.cols[0]), fx_mat3_mul_vec3(a, b.cols[1]), fx_mat3_mul_vec3(a, b.cols[2]));
 }
-FX_MATH_DEF fx_mat3 fx_mat3_scale(fx_mat3 m, float s) {
+FX_MATH_API fx_mat3 fx_mat3_scale(fx_mat3 m, float s) {
     return fx_mat3_from_cols(fx_vec3_scale(m.cols[0], s), fx_vec3_scale(m.cols[1], s), fx_vec3_scale(m.cols[2], s));
 }
-FX_MATH_DEF fx_mat3 fx_mat3_transpose(fx_mat3 m) { return fx_mat3_from_rows(m.cols[0], m.cols[1], m.cols[2]); }
-FX_MATH_DEF float fx_mat3_det(fx_mat3 m) { return fx_vec3_dot(m.cols[0], fx_vec3_cross(m.cols[1], m.cols[2])); }
-FX_MATH_DEF bool fx_mat3_inverse(fx_mat3 m, fx_mat3 *out) {
+FX_MATH_API fx_mat3 fx_mat3_transpose(fx_mat3 m) { return fx_mat3_from_rows(m.cols[0], m.cols[1], m.cols[2]); }
+FX_MATH_API float fx_mat3_det(fx_mat3 m) { return fx_vec3_dot(m.cols[0], fx_vec3_cross(m.cols[1], m.cols[2])); }
+FX_MATH_API bool fx_mat3_inverse(fx_mat3 m, fx_mat3 *out) {
     fx_vec3 r0 = fx_vec3_cross(m.cols[1], m.cols[2]);
     fx_vec3 r1 = fx_vec3_cross(m.cols[2], m.cols[0]);
     fx_vec3 r2 = fx_vec3_cross(m.cols[0], m.cols[1]);
@@ -641,20 +644,20 @@ FX_MATH_DEF bool fx_mat3_inverse(fx_mat3 m, fx_mat3 *out) {
     return true;
 }
 /* The inverse transpose: what carries normals. */
-FX_MATH_DEF bool fx_mat3_normal_matrix(fx_mat3 m, fx_mat3 *out) {
+FX_MATH_API bool fx_mat3_normal_matrix(fx_mat3 m, fx_mat3 *out) {
     fx_mat3 inv;
     if (!fx_mat3_inverse(m, &inv)) return false;
     *out = fx_mat3_transpose(inv);
     return true;
 }
-FX_MATH_DEF fx_mat4 fx_mat3_to_mat4(fx_mat3 m) {
+FX_MATH_API fx_mat4 fx_mat3_to_mat4(fx_mat3 m) {
     fx_mat4 r = { { fx_vec4_from_vec3(m.cols[0], 0), fx_vec4_from_vec3(m.cols[1], 0), fx_vec4_from_vec3(m.cols[2], 0), { 0, 0, 0, 1 } } };
     return r;
 }
-FX_MATH_DEF bool fx_mat3_eql(fx_mat3 a, fx_mat3 b) {
+FX_MATH_API bool fx_mat3_eql(fx_mat3 a, fx_mat3 b) {
     return fx_vec3_eql(a.cols[0], b.cols[0]) && fx_vec3_eql(a.cols[1], b.cols[1]) && fx_vec3_eql(a.cols[2], b.cols[2]);
 }
-FX_MATH_DEF bool fx_mat3_approx_eql(fx_mat3 a, fx_mat3 b) {
+FX_MATH_API bool fx_mat3_approx_eql(fx_mat3 a, fx_mat3 b) {
     return fx_vec3_approx_eql(a.cols[0], b.cols[0]) && fx_vec3_approx_eql(a.cols[1], b.cols[1]) &&
         fx_vec3_approx_eql(a.cols[2], b.cols[2]);
 }
@@ -664,7 +667,7 @@ FX_MATH_DEF bool fx_mat3_approx_eql(fx_mat3 a, fx_mat3 b) {
  * --------------------------------------------------------------------- */
 
 /* Four floats as one value where the compiler has vector types; the helpers
- * are not FX_MATH_DEF, so they are no part of the library's symbols. */
+ * are not FX_MATH_API, so they are no part of the library's symbols. */
 #if defined(__GNUC__) || defined(__clang__) || defined(__Aro__)
 #  define FX_MATH_VECTORS 1
 typedef float fx__v4 __attribute__((vector_size(16)));
@@ -673,37 +676,37 @@ static inline fx__v4 fx__v4_splat(float s) { fx__v4 r = { s, s, s, s }; return r
 static inline fx_vec4 fx__v4_store(fx__v4 v) { fx_vec4 r = { v[0], v[1], v[2], v[3] }; return r; }
 #endif
 
-FX_MATH_DEF fx_mat4 fx_mat4_identity(void) {
+FX_MATH_API fx_mat4 fx_mat4_identity(void) {
     fx_mat4 m = { { { 1, 0, 0, 0 }, { 0, 1, 0, 0 }, { 0, 0, 1, 0 }, { 0, 0, 0, 1 } } };
     return m;
 }
-FX_MATH_DEF fx_mat4 fx_mat4_from_cols(fx_vec4 c0, fx_vec4 c1, fx_vec4 c2, fx_vec4 c3) {
+FX_MATH_API fx_mat4 fx_mat4_from_cols(fx_vec4 c0, fx_vec4 c1, fx_vec4 c2, fx_vec4 c3) {
     fx_mat4 m = { { c0, c1, c2, c3 } };
     return m;
 }
-FX_MATH_DEF fx_mat4 fx_mat4_from_rows(fx_vec4 r0, fx_vec4 r1, fx_vec4 r2, fx_vec4 r3) {
+FX_MATH_API fx_mat4 fx_mat4_from_rows(fx_vec4 r0, fx_vec4 r1, fx_vec4 r2, fx_vec4 r3) {
     return fx_mat4_from_cols(
         fx_vec4_make(r0.x, r1.x, r2.x, r3.x), fx_vec4_make(r0.y, r1.y, r2.y, r3.y),
         fx_vec4_make(r0.z, r1.z, r2.z, r3.z), fx_vec4_make(r0.w, r1.w, r2.w, r3.w));
 }
-FX_MATH_DEF float fx_mat4_at(fx_mat4 m, size_t row, size_t col) { return fx_vec4_at(m.cols[col], row); }
-FX_MATH_DEF fx_vec4 fx_mat4_row(fx_mat4 m, size_t i) {
+FX_MATH_API float fx_mat4_at(fx_mat4 m, size_t row, size_t col) { return fx_vec4_at(m.cols[col], row); }
+FX_MATH_API fx_vec4 fx_mat4_row(fx_mat4 m, size_t i) {
     return fx_vec4_make(fx_mat4_at(m, i, 0), fx_mat4_at(m, i, 1), fx_mat4_at(m, i, 2), fx_mat4_at(m, i, 3));
 }
-FX_MATH_DEF fx_mat4 fx_mat4_from_translation(fx_vec3 t) {
+FX_MATH_API fx_mat4 fx_mat4_from_translation(fx_vec3 t) {
     fx_mat4 m = fx_mat4_identity();
     m.cols[3] = fx_vec4_from_vec3(t, 1);
     return m;
 }
-FX_MATH_DEF fx_mat4 fx_mat4_from_scale(fx_vec3 s) {
+FX_MATH_API fx_mat4 fx_mat4_from_scale(fx_vec3 s) {
     return fx_mat4_from_cols(fx_vec4_make(s.x, 0, 0, 0), fx_vec4_make(0, s.y, 0, 0), fx_vec4_make(0, 0, s.z, 0), fx_vec4_make(0, 0, 0, 1));
 }
-FX_MATH_DEF fx_mat4 fx_mat4_from_quat(fx_quat q) { return fx_mat3_to_mat4(fx_mat3_from_quat(q)); }
-FX_MATH_DEF fx_mat4 fx_mat4_from_axis_angle(fx_vec3 axis, float radians) {
+FX_MATH_API fx_mat4 fx_mat4_from_quat(fx_quat q) { return fx_mat3_to_mat4(fx_mat3_from_quat(q)); }
+FX_MATH_API fx_mat4 fx_mat4_from_axis_angle(fx_vec3 axis, float radians) {
     return fx_mat4_from_quat(fx_quat_from_axis_angle(axis, radians));
 }
 /* Translation, rotation, scale: scale applied first. */
-FX_MATH_DEF fx_mat4 fx_mat4_from_trs(fx_vec3 position, fx_quat rotation, fx_vec3 s) {
+FX_MATH_API fx_mat4 fx_mat4_from_trs(fx_vec3 position, fx_quat rotation, fx_vec3 s) {
     fx_mat3 r = fx_mat3_from_quat(rotation);
     return fx_mat4_from_cols(
         fx_vec4_from_vec3(fx_vec3_scale(r.cols[0], s.x), 0),
@@ -715,7 +718,7 @@ FX_MATH_DEF fx_mat4 fx_mat4_from_trs(fx_vec3 position, fx_quat rotation, fx_vec3
  * on four lanes at once where the compiler has vector types (GCC, Clang, and
  * Zig's translation of this header, which makes them @Vector), field by field
  * elsewhere. The same sums in the same order, so the same bits either way. */
-FX_MATH_DEF fx_vec4 fx_mat4_mul_vec4(fx_mat4 m, fx_vec4 v) {
+FX_MATH_API fx_vec4 fx_mat4_mul_vec4(fx_mat4 m, fx_vec4 v) {
 #if defined(FX_MATH_VECTORS)
     fx__v4 r = fx__v4_load(m.cols[0]) * fx__v4_splat(v.x) + fx__v4_load(m.cols[1]) * fx__v4_splat(v.y);
     r = r + fx__v4_load(m.cols[2]) * fx__v4_splat(v.z);
@@ -726,37 +729,37 @@ FX_MATH_DEF fx_vec4 fx_mat4_mul_vec4(fx_mat4 m, fx_vec4 v) {
         fx_vec4_scale(m.cols[2], v.z)), fx_vec4_scale(m.cols[3], v.w));
 #endif
 }
-FX_MATH_DEF fx_mat4 fx_mat4_mul(fx_mat4 a, fx_mat4 b) {
+FX_MATH_API fx_mat4 fx_mat4_mul(fx_mat4 a, fx_mat4 b) {
     return fx_mat4_from_cols(fx_mat4_mul_vec4(a, b.cols[0]), fx_mat4_mul_vec4(a, b.cols[1]),
         fx_mat4_mul_vec4(a, b.cols[2]), fx_mat4_mul_vec4(a, b.cols[3]));
 }
 /* A point: w of one, so the translation applies. */
-FX_MATH_DEF fx_vec3 fx_mat4_mul_point(fx_mat4 m, fx_vec3 v) { return fx_vec4_xyz(fx_mat4_mul_vec4(m, fx_vec4_from_vec3(v, 1))); }
+FX_MATH_API fx_vec3 fx_mat4_mul_point(fx_mat4 m, fx_vec3 v) { return fx_vec4_xyz(fx_mat4_mul_vec4(m, fx_vec4_from_vec3(v, 1))); }
 /* A direction: w of zero, so the translation does not. */
-FX_MATH_DEF fx_vec3 fx_mat4_mul_dir(fx_mat4 m, fx_vec3 v) { return fx_vec4_xyz(fx_mat4_mul_vec4(m, fx_vec4_from_vec3(v, 0))); }
+FX_MATH_API fx_vec3 fx_mat4_mul_dir(fx_mat4 m, fx_vec3 v) { return fx_vec4_xyz(fx_mat4_mul_vec4(m, fx_vec4_from_vec3(v, 0))); }
 /* The point through m and the perspective divide; false where w is zero. */
-FX_MATH_DEF bool fx_mat4_project(fx_mat4 m, fx_vec3 v, fx_vec3 *out) {
+FX_MATH_API bool fx_mat4_project(fx_mat4 m, fx_vec3 v, fx_vec3 *out) {
     return fx_vec4_perspective_divide(fx_mat4_mul_vec4(m, fx_vec4_from_vec3(v, 1)), out);
 }
-FX_MATH_DEF fx_mat4 fx_mat4_scale_by(fx_mat4 m, float s) {
+FX_MATH_API fx_mat4 fx_mat4_scale_by(fx_mat4 m, float s) {
     return fx_mat4_from_cols(fx_vec4_scale(m.cols[0], s), fx_vec4_scale(m.cols[1], s), fx_vec4_scale(m.cols[2], s), fx_vec4_scale(m.cols[3], s));
 }
-FX_MATH_DEF fx_mat4 fx_mat4_add(fx_mat4 a, fx_mat4 b) {
+FX_MATH_API fx_mat4 fx_mat4_add(fx_mat4 a, fx_mat4 b) {
     return fx_mat4_from_cols(fx_vec4_add(a.cols[0], b.cols[0]), fx_vec4_add(a.cols[1], b.cols[1]),
         fx_vec4_add(a.cols[2], b.cols[2]), fx_vec4_add(a.cols[3], b.cols[3]));
 }
-FX_MATH_DEF fx_mat4 fx_mat4_transpose(fx_mat4 m) { return fx_mat4_from_rows(m.cols[0], m.cols[1], m.cols[2], m.cols[3]); }
-FX_MATH_DEF fx_mat3 fx_mat4_to_mat3(fx_mat4 m) {
+FX_MATH_API fx_mat4 fx_mat4_transpose(fx_mat4 m) { return fx_mat4_from_rows(m.cols[0], m.cols[1], m.cols[2], m.cols[3]); }
+FX_MATH_API fx_mat3 fx_mat4_to_mat3(fx_mat4 m) {
     return fx_mat3_from_cols(fx_vec4_xyz(m.cols[0]), fx_vec4_xyz(m.cols[1]), fx_vec4_xyz(m.cols[2]));
 }
-FX_MATH_DEF fx_vec3 fx_mat4_translation(fx_mat4 m) { return fx_vec4_xyz(m.cols[3]); }
+FX_MATH_API fx_vec3 fx_mat4_translation(fx_mat4 m) { return fx_vec4_xyz(m.cols[3]); }
 /* The length of each basis column: the scale, for a matrix without shear. */
-FX_MATH_DEF fx_vec3 fx_mat4_scale_of(fx_mat4 m) {
+FX_MATH_API fx_vec3 fx_mat4_scale_of(fx_mat4 m) {
     return fx_vec3_make(fx_vec3_len(fx_vec4_xyz(m.cols[0])), fx_vec3_len(fx_vec4_xyz(m.cols[1])), fx_vec3_len(fx_vec4_xyz(m.cols[2])));
 }
-FX_MATH_DEF bool fx_mat4_normal_matrix(fx_mat4 m, fx_mat3 *out) { return fx_mat3_normal_matrix(fx_mat4_to_mat3(m), out); }
+FX_MATH_API bool fx_mat4_normal_matrix(fx_mat4 m, fx_mat3 *out) { return fx_mat3_normal_matrix(fx_mat4_to_mat3(m), out); }
 /* The determinant of m without one row and one column. */
-FX_MATH_DEF float fx_mat4_minor_det(fx_mat4 m, size_t skip_row, size_t skip_col) {
+FX_MATH_API float fx_mat4_minor_det(fx_mat4 m, size_t skip_row, size_t skip_col) {
     float sub[3][3];
     size_t r = 0;
     for (size_t row = 0; row < 4; row++) {
@@ -774,11 +777,11 @@ FX_MATH_DEF float fx_mat4_minor_det(fx_mat4 m, size_t skip_row, size_t skip_col)
         sub[0][2] * (sub[1][0] * sub[2][1] - sub[1][1] * sub[2][0]);
 }
 /* The determinant of a 3x3 given by rows: fx_mat4_minor_det's sum, term for
- * term. Not FX_MATH_DEF, so no part of the library's symbols. */
+ * term. Not FX_MATH_API, so no part of the library's symbols. */
 static inline float fx__det3(float a00, float a01, float a02, float a10, float a11, float a12, float a20, float a21, float a22) {
     return a00 * (a11 * a22 - a12 * a21) - a01 * (a10 * a22 - a12 * a20) + a02 * (a10 * a21 - a11 * a20);
 }
-FX_MATH_DEF float fx_mat4_det(fx_mat4 m) {
+FX_MATH_API float fx_mat4_det(fx_mat4 m) {
     float result = 0;
     float sign = 1;
     for (size_t col = 0; col < 4; col++) {
@@ -790,7 +793,7 @@ FX_MATH_DEF float fx_mat4_det(fx_mat4 m) {
 /* The general inverse; false for a singular matrix. Each of the sixteen
  * minors once, by constant indices: the determinant's four are the
  * adjugate's first column. */
-FX_MATH_DEF bool fx_mat4_inverse(fx_mat4 m, fx_mat4 *out) {
+FX_MATH_API bool fx_mat4_inverse(fx_mat4 m, fx_mat4 *out) {
     /* The elements by row and column, as fx_mat4_at reads them. */
     const float e00 = m.cols[0].x, e01 = m.cols[1].x, e02 = m.cols[2].x, e03 = m.cols[3].x;
     const float e10 = m.cols[0].y, e11 = m.cols[1].y, e12 = m.cols[2].y, e13 = m.cols[3].y;
@@ -852,7 +855,7 @@ FX_MATH_DEF bool fx_mat4_inverse(fx_mat4 m, fx_mat4 *out) {
     return true;
 }
 /* For a matrix whose last row is 0 0 0 1. */
-FX_MATH_DEF bool fx_mat4_inverse_affine(fx_mat4 m, fx_mat4 *out) {
+FX_MATH_API bool fx_mat4_inverse_affine(fx_mat4 m, fx_mat4 *out) {
     fx_mat3 inv3;
     if (!fx_mat3_inverse(fx_mat4_to_mat3(m), &inv3)) return false;
     fx_vec3 t = fx_vec3_neg(fx_mat3_mul_vec3(inv3, fx_mat4_translation(m)));
@@ -861,21 +864,21 @@ FX_MATH_DEF bool fx_mat4_inverse_affine(fx_mat4 m, fx_mat4 *out) {
     return true;
 }
 /* For rotation and translation only: the transpose does the rotation. */
-FX_MATH_DEF fx_mat4 fx_mat4_inverse_rigid(fx_mat4 m) {
+FX_MATH_API fx_mat4 fx_mat4_inverse_rigid(fx_mat4 m) {
     fx_mat3 r = fx_mat3_transpose(fx_mat4_to_mat3(m));
     fx_vec3 t = fx_vec3_neg(fx_mat3_mul_vec3(r, fx_mat4_translation(m)));
     return fx_mat4_from_cols(fx_vec4_from_vec3(r.cols[0], 0), fx_vec4_from_vec3(r.cols[1], 0),
         fx_vec4_from_vec3(r.cols[2], 0), fx_vec4_from_vec3(t, 1));
 }
-FX_MATH_DEF bool fx_mat4_eql(fx_mat4 a, fx_mat4 b) {
+FX_MATH_API bool fx_mat4_eql(fx_mat4 a, fx_mat4 b) {
     for (size_t i = 0; i < 4; i++) if (!fx_vec4_eql(a.cols[i], b.cols[i])) return false;
     return true;
 }
-FX_MATH_DEF bool fx_mat4_approx_eql(fx_mat4 a, fx_mat4 b) {
+FX_MATH_API bool fx_mat4_approx_eql(fx_mat4 a, fx_mat4 b) {
     for (size_t i = 0; i < 4; i++) if (!fx_vec4_approx_eql(a.cols[i], b.cols[i])) return false;
     return true;
 }
-FX_MATH_DEF bool fx_mat4_is_finite(fx_mat4 m) {
+FX_MATH_API bool fx_mat4_is_finite(fx_mat4 m) {
     for (size_t i = 0; i < 4; i++) if (!fx_vec4_is_finite(m.cols[i])) return false;
     return true;
 }
@@ -884,7 +887,7 @@ FX_MATH_DEF bool fx_mat4_is_finite(fx_mat4 m) {
  * Quat
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_quat fx_quat_mul(fx_quat a, fx_quat b) {
+FX_MATH_API fx_quat fx_quat_mul(fx_quat a, fx_quat b) {
     return fx_quat_make(
         a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
         a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
@@ -892,15 +895,15 @@ FX_MATH_DEF fx_quat fx_quat_mul(fx_quat a, fx_quat b) {
         a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z);
 }
 /* Yaw about y, then pitch about x, then roll about z. */
-FX_MATH_DEF fx_quat fx_quat_from_euler(float pitch, float yaw, float roll) {
+FX_MATH_API fx_quat fx_quat_from_euler(float pitch, float yaw, float roll) {
     fx_quat y = fx_quat_from_axis_angle(fx_vec3_make(0, 1, 0), yaw);
     fx_quat p = fx_quat_from_axis_angle(fx_vec3_make(1, 0, 0), pitch);
     fx_quat r = fx_quat_from_axis_angle(fx_vec3_make(0, 0, 1), roll);
     return fx_quat_mul(fx_quat_mul(y, p), r);
 }
-FX_MATH_DEF fx_mat3 fx_quat_to_mat3(fx_quat q) { return fx_mat3_from_quat(q); }
-FX_MATH_DEF fx_mat4 fx_quat_to_mat4(fx_quat q) { return fx_mat4_from_quat(q); }
-FX_MATH_DEF fx_euler fx_quat_to_euler(fx_quat q) {
+FX_MATH_API fx_mat3 fx_quat_to_mat3(fx_quat q) { return fx_mat3_from_quat(q); }
+FX_MATH_API fx_mat4 fx_quat_to_mat4(fx_quat q) { return fx_mat4_from_quat(q); }
+FX_MATH_API fx_euler fx_quat_to_euler(fx_quat q) {
     fx_mat3 m = fx_quat_to_mat3(q);
     float m12 = fx_mat3_at(m, 1, 2);
     float sin_pitch = fx_clampf(-m12, -1.0f, 1.0f);
@@ -917,7 +920,7 @@ FX_MATH_DEF fx_euler fx_quat_to_euler(fx_quat q) {
     return e;
 }
 /* The shortest rotation from one direction to the other. */
-FX_MATH_DEF fx_quat fx_quat_from_to(fx_vec3 from, fx_vec3 to) {
+FX_MATH_API fx_quat fx_quat_from_to(fx_vec3 from, fx_vec3 to) {
     fx_vec3 f, t;
     if (!fx_vec3_try_norm(from, &f)) return fx_quat_identity();
     if (!fx_vec3_try_norm(to, &t)) return fx_quat_identity();
@@ -928,7 +931,7 @@ FX_MATH_DEF fx_quat fx_quat_from_to(fx_vec3 from, fx_vec3 to) {
     return fx_quat_norm(fx_quat_make(c.x, c.y, c.z, 1 + d));
 }
 /* The rotation of a pure rotation matrix. */
-FX_MATH_DEF fx_quat fx_quat_from_mat3(fx_mat3 m) {
+FX_MATH_API fx_quat fx_quat_from_mat3(fx_mat3 m) {
     float m00 = fx_mat3_at(m, 0, 0), m11 = fx_mat3_at(m, 1, 1), m22 = fx_mat3_at(m, 2, 2);
     float trace = m00 + m11 + m22;
     if (trace > 0) {
@@ -950,30 +953,30 @@ FX_MATH_DEF fx_quat fx_quat_from_mat3(fx_mat3 m) {
     return fx_quat_make((fx_mat3_at(m, 0, 2) + fx_mat3_at(m, 2, 0)) / s, (fx_mat3_at(m, 1, 2) + fx_mat3_at(m, 2, 1)) / s,
         0.25f * s, (fx_mat3_at(m, 1, 0) - fx_mat3_at(m, 0, 1)) / s);
 }
-FX_MATH_DEF fx_quat fx_quat_from_mat4(fx_mat4 m) { return fx_quat_from_mat3(fx_mat4_to_mat3(m)); }
-FX_MATH_DEF fx_vec3 fx_quat_rotate(fx_quat q, fx_vec3 v) {
+FX_MATH_API fx_quat fx_quat_from_mat4(fx_mat4 m) { return fx_quat_from_mat3(fx_mat4_to_mat3(m)); }
+FX_MATH_API fx_vec3 fx_quat_rotate(fx_quat q, fx_vec3 v) {
     fx_vec3 u = fx_vec3_make(q.x, q.y, q.z);
     fx_vec3 t = fx_vec3_scale(fx_vec3_cross(u, v), 2.0f);
     return fx_vec3_add(fx_vec3_add(v, fx_vec3_scale(t, q.w)), fx_vec3_cross(u, t));
 }
-FX_MATH_DEF fx_quat fx_quat_conj(fx_quat q) { return fx_quat_make(-q.x, -q.y, -q.z, q.w); }
-FX_MATH_DEF fx_vec3 fx_quat_unrotate(fx_quat q, fx_vec3 v) { return fx_quat_rotate(fx_quat_conj(q), v); }
-FX_MATH_DEF fx_quat fx_quat_inverse(fx_quat q) {
+FX_MATH_API fx_quat fx_quat_conj(fx_quat q) { return fx_quat_make(-q.x, -q.y, -q.z, q.w); }
+FX_MATH_API fx_vec3 fx_quat_unrotate(fx_quat q, fx_vec3 v) { return fx_quat_rotate(fx_quat_conj(q), v); }
+FX_MATH_API fx_quat fx_quat_inverse(fx_quat q) {
     float d = fx_quat_len_sq(q);
     if (d == 0) return fx_quat_identity();
     float inv = 1.0f / d;
     return fx_quat_make(-q.x * inv, -q.y * inv, -q.z * inv, q.w * inv);
 }
 /* The rotation that takes from to to. */
-FX_MATH_DEF fx_quat fx_quat_delta(fx_quat from, fx_quat to) { return fx_quat_mul(to, fx_quat_inverse(from)); }
-FX_MATH_DEF fx_quat fx_quat_scale(fx_quat q, float s) { return fx_quat_make(q.x * s, q.y * s, q.z * s, q.w * s); }
-FX_MATH_DEF fx_quat fx_quat_add(fx_quat a, fx_quat b) { return fx_quat_make(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w); }
-FX_MATH_DEF fx_quat fx_quat_neg(fx_quat q) { return fx_quat_make(-q.x, -q.y, -q.z, -q.w); }
-FX_MATH_DEF fx_quat fx_quat_nlerp_raw(fx_quat a, fx_quat b, float t) {
+FX_MATH_API fx_quat fx_quat_delta(fx_quat from, fx_quat to) { return fx_quat_mul(to, fx_quat_inverse(from)); }
+FX_MATH_API fx_quat fx_quat_scale(fx_quat q, float s) { return fx_quat_make(q.x * s, q.y * s, q.z * s, q.w * s); }
+FX_MATH_API fx_quat fx_quat_add(fx_quat a, fx_quat b) { return fx_quat_make(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w); }
+FX_MATH_API fx_quat fx_quat_neg(fx_quat q) { return fx_quat_make(-q.x, -q.y, -q.z, -q.w); }
+FX_MATH_API fx_quat fx_quat_nlerp_raw(fx_quat a, fx_quat b, float t) {
     return fx_quat_norm(fx_quat_make(fx_lerpf(a.x, b.x, t), fx_lerpf(a.y, b.y, t), fx_lerpf(a.z, b.z, t), fx_lerpf(a.w, b.w, t)));
 }
 /* Along the shortest arc at an even speed. */
-FX_MATH_DEF fx_quat fx_quat_slerp(fx_quat a, fx_quat b, float t) {
+FX_MATH_API fx_quat fx_quat_slerp(fx_quat a, fx_quat b, float t) {
     fx_quat end = b;
     float cosine = fx_quat_dot(a, b);
     if (cosine < 0) {
@@ -988,31 +991,31 @@ FX_MATH_DEF fx_quat fx_quat_slerp(fx_quat a, fx_quat b, float t) {
     return fx_quat_norm(fx_quat_add(fx_quat_scale(a, wa), fx_quat_scale(end, wb)));
 }
 /* Along the shortest arc, cheaper, a little uneven in speed. */
-FX_MATH_DEF fx_quat fx_quat_nlerp(fx_quat a, fx_quat b, float t) {
+FX_MATH_API fx_quat fx_quat_nlerp(fx_quat a, fx_quat b, float t) {
     fx_quat end = fx_quat_dot(a, b) < 0 ? fx_quat_neg(b) : b;
     return fx_quat_nlerp_raw(a, end, t);
 }
 /* Between 0 and pi. */
-FX_MATH_DEF float fx_quat_angle(fx_quat q) {
+FX_MATH_API float fx_quat_angle(fx_quat q) {
     fx_vec3 v = fx_vec3_make(q.x, q.y, q.z);
     return 2.0f * atan2f(fx_vec3_len(v), fx_absf(q.w));
 }
 /* Unit x when there is no rotation to have an axis. */
-FX_MATH_DEF fx_vec3 fx_quat_axis(fx_quat q) {
+FX_MATH_API fx_vec3 fx_quat_axis(fx_quat q) {
     fx_vec3 unit;
     if (!fx_vec3_try_norm(fx_vec3_make(q.x, q.y, q.z), &unit)) return fx_vec3_make(1, 0, 0);
     return q.w < 0 ? fx_vec3_neg(unit) : unit;
 }
-FX_MATH_DEF float fx_quat_angle_between(fx_quat a, fx_quat b) { return fx_quat_angle(fx_quat_delta(a, b)); }
-FX_MATH_DEF bool fx_quat_eql(fx_quat a, fx_quat b) { return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w; }
-FX_MATH_DEF bool fx_quat_approx_eql(fx_quat a, fx_quat b) {
+FX_MATH_API float fx_quat_angle_between(fx_quat a, fx_quat b) { return fx_quat_angle(fx_quat_delta(a, b)); }
+FX_MATH_API bool fx_quat_eql(fx_quat a, fx_quat b) { return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w; }
+FX_MATH_API bool fx_quat_approx_eql(fx_quat a, fx_quat b) {
     return fx_approx(a.x, b.x) && fx_approx(a.y, b.y) && fx_approx(a.z, b.z) && fx_approx(a.w, b.w);
 }
 /* q and -q are the same rotation. */
-FX_MATH_DEF bool fx_quat_same_rotation(fx_quat a, fx_quat b) {
+FX_MATH_API bool fx_quat_same_rotation(fx_quat a, fx_quat b) {
     return fx_approx_eql(fx_absf(fx_quat_dot(a, b)), 1.0f, 1e-4f);
 }
-FX_MATH_DEF bool fx_quat_is_finite(fx_quat q) {
+FX_MATH_API bool fx_quat_is_finite(fx_quat q) {
     return fx_is_finite(q.x) && fx_is_finite(q.y) && fx_is_finite(q.z) && fx_is_finite(q.w);
 }
 
@@ -1020,17 +1023,17 @@ FX_MATH_DEF bool fx_quat_is_finite(fx_quat q) {
  * Transform
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_transform fx_transform_identity(void) {
+FX_MATH_API fx_transform fx_transform_identity(void) {
     fx_transform t = { { 0, 0, 0 }, { 0, 0, 0, 1 }, { 1, 1, 1 } };
     return t;
 }
-FX_MATH_DEF fx_transform fx_transform_make(fx_vec3 translation, fx_quat rotation, fx_vec3 scale) {
+FX_MATH_API fx_transform fx_transform_make(fx_vec3 translation, fx_quat rotation, fx_vec3 scale) {
     fx_transform t = { translation, rotation, scale };
     return t;
 }
 /* The translation, rotation and scale of a matrix without shear; a mirrored
  * one comes back with a negative x scale. */
-FX_MATH_DEF fx_transform fx_transform_from_mat4(fx_mat4 m) {
+FX_MATH_API fx_transform fx_transform_from_mat4(fx_mat4 m) {
     fx_mat3 basis = fx_mat4_to_mat3(m);
     fx_vec3 s = fx_vec3_make(fx_vec3_len(basis.cols[0]), fx_vec3_len(basis.cols[1]), fx_vec3_len(basis.cols[2]));
     if (fx_mat3_det(basis) < 0) {
@@ -1044,40 +1047,40 @@ FX_MATH_DEF fx_transform fx_transform_from_mat4(fx_mat4 m) {
     }
     return fx_transform_make(fx_mat4_translation(m), fx_quat_norm(fx_quat_from_mat3(basis)), s);
 }
-FX_MATH_DEF fx_mat4 fx_transform_to_mat4(fx_transform t) { return fx_mat4_from_trs(t.translation, t.rotation, t.scale); }
-FX_MATH_DEF fx_mat3 fx_transform_to_mat3(fx_transform t) {
+FX_MATH_API fx_mat4 fx_transform_to_mat4(fx_transform t) { return fx_mat4_from_trs(t.translation, t.rotation, t.scale); }
+FX_MATH_API fx_mat3 fx_transform_to_mat3(fx_transform t) {
     fx_mat3 r = fx_mat3_from_quat(t.rotation);
     return fx_mat3_from_cols(fx_vec3_scale(r.cols[0], t.scale.x), fx_vec3_scale(r.cols[1], t.scale.y), fx_vec3_scale(r.cols[2], t.scale.z));
 }
-FX_MATH_DEF fx_vec3 fx_transform_apply(fx_transform t, fx_vec3 p) {
+FX_MATH_API fx_vec3 fx_transform_apply(fx_transform t, fx_vec3 p) {
     return fx_vec3_add(fx_quat_rotate(t.rotation, fx_vec3_mul(p, t.scale)), t.translation);
 }
-FX_MATH_DEF fx_vec3 fx_transform_apply_dir(fx_transform t, fx_vec3 d) { return fx_quat_rotate(t.rotation, fx_vec3_mul(d, t.scale)); }
+FX_MATH_API fx_vec3 fx_transform_apply_dir(fx_transform t, fx_vec3 d) { return fx_quat_rotate(t.rotation, fx_vec3_mul(d, t.scale)); }
 /* A zero scale gives zero on its axis rather than infinity. */
-FX_MATH_DEF fx_vec3 fx_transform_apply_inverse(fx_transform t, fx_vec3 p) {
+FX_MATH_API fx_vec3 fx_transform_apply_inverse(fx_transform t, fx_vec3 p) {
     fx_vec3 local = fx_quat_unrotate(t.rotation, fx_vec3_sub(p, t.translation));
     return fx_vec3_make(t.scale.x == 0 ? 0.0f : local.x / t.scale.x, t.scale.y == 0 ? 0.0f : local.y / t.scale.y,
         t.scale.z == 0 ? 0.0f : local.z / t.scale.z);
 }
 /* b inside a: a child's local transform under its parent's. */
-FX_MATH_DEF fx_transform fx_transform_mul(fx_transform a, fx_transform b) {
+FX_MATH_API fx_transform fx_transform_mul(fx_transform a, fx_transform b) {
     return fx_transform_make(fx_transform_apply(a, b.translation), fx_quat_mul(a.rotation, b.rotation), fx_vec3_mul(a.scale, b.scale));
 }
-FX_MATH_DEF fx_transform fx_transform_inverse(fx_transform t) {
+FX_MATH_API fx_transform fx_transform_inverse(fx_transform t) {
     fx_quat inv_rotation = fx_quat_conj(t.rotation);
     fx_vec3 inv_scale = fx_vec3_make(t.scale.x == 0 ? 0.0f : 1.0f / t.scale.x, t.scale.y == 0 ? 0.0f : 1.0f / t.scale.y,
         t.scale.z == 0 ? 0.0f : 1.0f / t.scale.z);
     return fx_transform_make(fx_vec3_mul(fx_quat_rotate(inv_rotation, fx_vec3_neg(t.translation)), inv_scale), inv_rotation, inv_scale);
 }
-FX_MATH_DEF fx_transform fx_transform_relative_to(fx_transform t, fx_transform parent) {
+FX_MATH_API fx_transform fx_transform_relative_to(fx_transform t, fx_transform parent) {
     return fx_transform_mul(fx_transform_inverse(parent), t);
 }
-FX_MATH_DEF fx_transform fx_transform_moved_locally(fx_transform t, fx_vec3 delta) {
+FX_MATH_API fx_transform fx_transform_moved_locally(fx_transform t, fx_vec3 delta) {
     t.translation = fx_vec3_add(t.translation, fx_quat_rotate(t.rotation, fx_vec3_mul(delta, t.scale)));
     return t;
 }
 /* Turned to look at target, -z forward; unchanged when target is where it stands. */
-FX_MATH_DEF fx_transform fx_transform_facing(fx_transform t, fx_vec3 target, fx_vec3 up_hint) {
+FX_MATH_API fx_transform fx_transform_facing(fx_transform t, fx_vec3 target, fx_vec3 up_hint) {
     fx_vec3 dir;
     if (!fx_vec3_try_norm(fx_vec3_sub(target, t.translation), &dir)) return t;
     fx_vec3 f = fx_vec3_neg(dir);
@@ -1087,25 +1090,25 @@ FX_MATH_DEF fx_transform fx_transform_facing(fx_transform t, fx_vec3 target, fx_
     t.rotation = fx_quat_norm(fx_quat_from_mat3(fx_mat3_from_cols(s, u, f)));
     return t;
 }
-FX_MATH_DEF fx_transform fx_transform_lerp(fx_transform a, fx_transform b, float t) {
+FX_MATH_API fx_transform fx_transform_lerp(fx_transform a, fx_transform b, float t) {
     return fx_transform_make(fx_vec3_lerp(a.translation, b.translation, t), fx_quat_slerp(a.rotation, b.rotation, t),
         fx_vec3_lerp(a.scale, b.scale, t));
 }
-FX_MATH_DEF fx_transform fx_transform_lerp_fast(fx_transform a, fx_transform b, float t) {
+FX_MATH_API fx_transform fx_transform_lerp_fast(fx_transform a, fx_transform b, float t) {
     return fx_transform_make(fx_vec3_lerp(a.translation, b.translation, t), fx_quat_nlerp(a.rotation, b.rotation, t),
         fx_vec3_lerp(a.scale, b.scale, t));
 }
-FX_MATH_DEF bool fx_transform_eql(fx_transform a, fx_transform b) {
+FX_MATH_API bool fx_transform_eql(fx_transform a, fx_transform b) {
     return fx_vec3_eql(a.translation, b.translation) && fx_quat_eql(a.rotation, b.rotation) && fx_vec3_eql(a.scale, b.scale);
 }
-FX_MATH_DEF bool fx_transform_approx_eql(fx_transform a, fx_transform b) {
+FX_MATH_API bool fx_transform_approx_eql(fx_transform a, fx_transform b) {
     return fx_vec3_approx_eql(a.translation, b.translation) && fx_quat_same_rotation(a.rotation, b.rotation) &&
         fx_vec3_approx_eql(a.scale, b.scale);
 }
-FX_MATH_DEF bool fx_transform_is_finite(fx_transform t) {
+FX_MATH_API bool fx_transform_is_finite(fx_transform t) {
     return fx_vec3_is_finite(t.translation) && fx_quat_is_finite(t.rotation) && fx_vec3_is_finite(t.scale);
 }
-FX_MATH_DEF bool fx_transform_has_uniform_scale(fx_transform t) {
+FX_MATH_API bool fx_transform_has_uniform_scale(fx_transform t) {
     return fx_approx(t.scale.x, t.scale.y) && fx_approx(t.scale.y, t.scale.z);
 }
 
@@ -1113,11 +1116,11 @@ FX_MATH_DEF bool fx_transform_has_uniform_scale(fx_transform t) {
  * Projections
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_clip fx_clip_gl(void) { fx_clip c = { FX_DEPTH_NEG_ONE_TO_ONE, false, false }; return c; }
-FX_MATH_DEF fx_clip fx_clip_vulkan(void) { fx_clip c = { FX_DEPTH_ZERO_TO_ONE, true, false }; return c; }
-FX_MATH_DEF fx_clip fx_clip_d3d(void) { fx_clip c = { FX_DEPTH_ZERO_TO_ONE, false, false }; return c; }
+FX_MATH_API fx_clip fx_clip_gl(void) { fx_clip c = { FX_DEPTH_NEG_ONE_TO_ONE, false, false }; return c; }
+FX_MATH_API fx_clip fx_clip_vulkan(void) { fx_clip c = { FX_DEPTH_ZERO_TO_ONE, true, false }; return c; }
+FX_MATH_API fx_clip fx_clip_d3d(void) { fx_clip c = { FX_DEPTH_ZERO_TO_ONE, false, false }; return c; }
 /* The clip-space depths of the near and the far plane. */
-FX_MATH_DEF void fx_clip_depth_range(fx_clip clip, float *near_depth, float *far_depth) {
+FX_MATH_API void fx_clip_depth_range(fx_clip clip, float *near_depth, float *far_depth) {
     float lo = clip.depth == FX_DEPTH_NEG_ONE_TO_ONE ? -1.0f : 0.0f;
     if (clip.reverse_z) {
         *near_depth = 1;
@@ -1127,12 +1130,12 @@ FX_MATH_DEF void fx_clip_depth_range(fx_clip clip, float *near_depth, float *far
         *far_depth = 1;
     }
 }
-FX_MATH_DEF fx_mat4 fx_proj_flip_y(fx_mat4 m, fx_clip clip) {
+FX_MATH_API fx_mat4 fx_proj_flip_y(fx_mat4 m, fx_clip clip) {
     if (!clip.flip_y) return m;
     for (size_t i = 0; i < 4; i++) m.cols[i].y = -m.cols[i].y;
     return m;
 }
-FX_MATH_DEF fx_mat4 fx_perspective(fx_perspective_desc o) {
+FX_MATH_API fx_mat4 fx_perspective(fx_perspective_desc o) {
     float z_near = o.clip.reverse_z ? o.z_far : o.z_near;
     float z_far = o.clip.reverse_z ? o.z_near : o.z_far;
     float f = 1.0f / tanf(o.fov_y * 0.5f);
@@ -1153,7 +1156,7 @@ FX_MATH_DEF fx_mat4 fx_perspective(fx_perspective_desc o) {
     }
     return fx_proj_flip_y(fx_mat4_from_rows(fx_vec4_make(x, 0, 0, 0), fx_vec4_make(0, f, 0, 0), depth_row, w_row), o.clip);
 }
-FX_MATH_DEF fx_mat4 fx_infinite_perspective(fx_infinite_perspective_desc o) {
+FX_MATH_API fx_mat4 fx_infinite_perspective(fx_infinite_perspective_desc o) {
     float f = 1.0f / tanf(o.fov_y * 0.5f);
     float x = f / o.aspect;
     float n = o.z_near;
@@ -1167,7 +1170,7 @@ FX_MATH_DEF fx_mat4 fx_infinite_perspective(fx_infinite_perspective_desc o) {
         fx_vec4_make(0, 0, sign, 0)), o.clip);
 }
 /* An off-centre perspective, from the near plane's edges. */
-FX_MATH_DEF fx_mat4 fx_frustum_matrix(fx_box_projection o) {
+FX_MATH_API fx_mat4 fx_frustum_matrix(fx_box_projection o) {
     float z_near = o.clip.reverse_z ? o.z_far : o.z_near;
     float z_far = o.clip.reverse_z ? o.z_near : o.z_far;
     float rl = o.right - o.left;
@@ -1191,7 +1194,7 @@ FX_MATH_DEF fx_mat4 fx_frustum_matrix(fx_box_projection o) {
     }
     return fx_proj_flip_y(m, o.clip);
 }
-FX_MATH_DEF fx_mat4 fx_orthographic(fx_box_projection o) {
+FX_MATH_API fx_mat4 fx_orthographic(fx_box_projection o) {
     float z_near = o.clip.reverse_z ? o.z_far : o.z_near;
     float z_far = o.clip.reverse_z ? o.z_near : o.z_far;
     float rl = o.right - o.left;
@@ -1210,11 +1213,11 @@ FX_MATH_DEF fx_mat4 fx_orthographic(fx_box_projection o) {
         fx_vec4_make(0, 0, 0, 1)), o.clip);
 }
 /* Pixels, origin top left, y down. */
-FX_MATH_DEF fx_mat4 fx_screen(float width, float height, fx_clip clip) {
+FX_MATH_API fx_mat4 fx_screen(float width, float height, fx_clip clip) {
     fx_box_projection o = { 0, width, height, 0, -1, 1, clip, FX_RIGHT_HANDED };
     return fx_orthographic(o);
 }
-FX_MATH_DEF fx_mat4 fx_look_towards(fx_vec3 eye, fx_vec3 direction, fx_vec3 up, fx_handedness handedness) {
+FX_MATH_API fx_mat4 fx_look_towards(fx_vec3 eye, fx_vec3 direction, fx_vec3 up, fx_handedness handedness) {
     fx_vec3 f = fx_vec3_norm(direction);
     fx_vec3 s, u, fwd;
     if (handedness == FX_RIGHT_HANDED) {
@@ -1229,13 +1232,13 @@ FX_MATH_DEF fx_mat4 fx_look_towards(fx_vec3 eye, fx_vec3 direction, fx_vec3 up, 
     return fx_mat4_from_rows(fx_vec4_from_vec3(s, -fx_vec3_dot(s, eye)), fx_vec4_from_vec3(u, -fx_vec3_dot(u, eye)),
         fx_vec4_from_vec3(fwd, -fx_vec3_dot(fwd, eye)), fx_vec4_make(0, 0, 0, 1));
 }
-FX_MATH_DEF fx_mat4 fx_look_at(fx_vec3 eye, fx_vec3 target, fx_vec3 up, fx_handedness handedness) {
+FX_MATH_API fx_mat4 fx_look_at(fx_vec3 eye, fx_vec3 target, fx_vec3 up, fx_handedness handedness) {
     return fx_look_towards(eye, fx_vec3_sub(target, eye), up, handedness);
 }
-FX_MATH_DEF bool fx_unproject(fx_mat4 inverse_view_proj, fx_vec3 ndc, fx_vec3 *out) {
+FX_MATH_API bool fx_unproject(fx_mat4 inverse_view_proj, fx_vec3 ndc, fx_vec3 *out) {
     return fx_mat4_project(inverse_view_proj, ndc, out);
 }
-FX_MATH_DEF fx_vec2 fx_pixel_to_ndc(fx_vec2 pixel, float width, float height, fx_clip clip) {
+FX_MATH_API fx_vec2 fx_pixel_to_ndc(fx_vec2 pixel, float width, float height, fx_clip clip) {
     float x = (pixel.x / width) * 2 - 1;
     float y = 1 - (pixel.y / height) * 2;
     return fx_vec2_make(x, clip.flip_y ? -y : y);
@@ -1246,69 +1249,69 @@ FX_MATH_DEF fx_vec2 fx_pixel_to_ndc(fx_vec2 pixel, float width, float height, fx
  * --------------------------------------------------------------------- */
 
 /* Min at +infinity and max at -infinity: what any point expands. */
-FX_MATH_DEF fx_aabb fx_aabb_empty(void) {
+FX_MATH_API fx_aabb fx_aabb_empty(void) {
     fx_aabb b = { fx_vec3_splat(fx_inf()), fx_vec3_splat(-fx_inf()) };
     return b;
 }
-FX_MATH_DEF fx_aabb fx_aabb_infinite(void) {
+FX_MATH_API fx_aabb fx_aabb_infinite(void) {
     fx_aabb b = { fx_vec3_splat(-fx_inf()), fx_vec3_splat(fx_inf()) };
     return b;
 }
-FX_MATH_DEF fx_aabb fx_aabb_make(fx_vec3 min, fx_vec3 max) { fx_aabb b = { min, max }; return b; }
-FX_MATH_DEF fx_aabb fx_aabb_from_center_extents(fx_vec3 center, fx_vec3 half_size) {
+FX_MATH_API fx_aabb fx_aabb_make(fx_vec3 min, fx_vec3 max) { fx_aabb b = { min, max }; return b; }
+FX_MATH_API fx_aabb fx_aabb_from_center_extents(fx_vec3 center, fx_vec3 half_size) {
     return fx_aabb_make(fx_vec3_sub(center, half_size), fx_vec3_add(center, half_size));
 }
-FX_MATH_DEF fx_aabb fx_aabb_expand(fx_aabb b, fx_vec3 p) { return fx_aabb_make(fx_vec3_min(b.min, p), fx_vec3_max(b.max, p)); }
-FX_MATH_DEF fx_aabb fx_aabb_from_points(const fx_vec3 *points, size_t count) {
+FX_MATH_API fx_aabb fx_aabb_expand(fx_aabb b, fx_vec3 p) { return fx_aabb_make(fx_vec3_min(b.min, p), fx_vec3_max(b.max, p)); }
+FX_MATH_API fx_aabb fx_aabb_from_points(const fx_vec3 *points, size_t count) {
     fx_aabb b = fx_aabb_empty();
     for (size_t i = 0; i < count; i++) b = fx_aabb_expand(b, points[i]);
     return b;
 }
-FX_MATH_DEF fx_vec3 fx_aabb_center(fx_aabb b) { return fx_vec3_scale(fx_vec3_add(b.min, b.max), 0.5f); }
-FX_MATH_DEF fx_vec3 fx_aabb_extents(fx_aabb b) { return fx_vec3_scale(fx_vec3_sub(b.max, b.min), 0.5f); }
-FX_MATH_DEF fx_vec3 fx_aabb_size(fx_aabb b) { return fx_vec3_sub(b.max, b.min); }
-FX_MATH_DEF bool fx_aabb_is_empty(fx_aabb b) { return b.min.x > b.max.x || b.min.y > b.max.y || b.min.z > b.max.z; }
-FX_MATH_DEF float fx_aabb_volume(fx_aabb b) {
+FX_MATH_API fx_vec3 fx_aabb_center(fx_aabb b) { return fx_vec3_scale(fx_vec3_add(b.min, b.max), 0.5f); }
+FX_MATH_API fx_vec3 fx_aabb_extents(fx_aabb b) { return fx_vec3_scale(fx_vec3_sub(b.max, b.min), 0.5f); }
+FX_MATH_API fx_vec3 fx_aabb_size(fx_aabb b) { return fx_vec3_sub(b.max, b.min); }
+FX_MATH_API bool fx_aabb_is_empty(fx_aabb b) { return b.min.x > b.max.x || b.min.y > b.max.y || b.min.z > b.max.z; }
+FX_MATH_API float fx_aabb_volume(fx_aabb b) {
     if (fx_aabb_is_empty(b)) return 0.0f;
     fx_vec3 s = fx_aabb_size(b);
     return s.x * s.y * s.z;
 }
-FX_MATH_DEF float fx_aabb_surface_area(fx_aabb b) {
+FX_MATH_API float fx_aabb_surface_area(fx_aabb b) {
     if (fx_aabb_is_empty(b)) return 0.0f;
     fx_vec3 s = fx_aabb_size(b);
     return 2 * (s.x * s.y + s.y * s.z + s.z * s.x);
 }
 /* Corner i has max in x when bit 0 is set, in y bit 1, in z bit 2. */
-FX_MATH_DEF void fx_aabb_corners(fx_aabb b, fx_vec3 out[8]) {
+FX_MATH_API void fx_aabb_corners(fx_aabb b, fx_vec3 out[8]) {
     for (size_t i = 0; i < 8; i++) {
         out[i] = fx_vec3_make((i & 1) ? b.max.x : b.min.x, (i & 2) ? b.max.y : b.min.y, (i & 4) ? b.max.z : b.min.z);
     }
 }
-FX_MATH_DEF bool fx_aabb_contains(fx_aabb b, fx_vec3 p) {
+FX_MATH_API bool fx_aabb_contains(fx_aabb b, fx_vec3 p) {
     return p.x >= b.min.x && p.x <= b.max.x && p.y >= b.min.y && p.y <= b.max.y && p.z >= b.min.z && p.z <= b.max.z;
 }
-FX_MATH_DEF bool fx_aabb_contains_aabb(fx_aabb b, fx_aabb other) {
+FX_MATH_API bool fx_aabb_contains_aabb(fx_aabb b, fx_aabb other) {
     if (fx_aabb_is_empty(other)) return true;
     return fx_aabb_contains(b, other.min) && fx_aabb_contains(b, other.max);
 }
-FX_MATH_DEF bool fx_aabb_intersects(fx_aabb a, fx_aabb b) {
+FX_MATH_API bool fx_aabb_intersects(fx_aabb a, fx_aabb b) {
     if (fx_aabb_is_empty(a) || fx_aabb_is_empty(b)) return false;
     return a.min.x <= b.max.x && a.max.x >= b.min.x && a.min.y <= b.max.y && a.max.y >= b.min.y &&
         a.min.z <= b.max.z && a.max.z >= b.min.z;
 }
-FX_MATH_DEF fx_aabb fx_aabb_grow(fx_aabb b, float amount) {
+FX_MATH_API fx_aabb fx_aabb_grow(fx_aabb b, float amount) {
     fx_vec3 v = fx_vec3_splat(amount);
     return fx_aabb_make(fx_vec3_sub(b.min, v), fx_vec3_add(b.max, v));
 }
-FX_MATH_DEF fx_aabb fx_aabb_union(fx_aabb a, fx_aabb b) { return fx_aabb_make(fx_vec3_min(a.min, b.min), fx_vec3_max(a.max, b.max)); }
-FX_MATH_DEF fx_aabb fx_aabb_intersection(fx_aabb a, fx_aabb b) {
+FX_MATH_API fx_aabb fx_aabb_union(fx_aabb a, fx_aabb b) { return fx_aabb_make(fx_vec3_min(a.min, b.min), fx_vec3_max(a.max, b.max)); }
+FX_MATH_API fx_aabb fx_aabb_intersection(fx_aabb a, fx_aabb b) {
     return fx_aabb_make(fx_vec3_max(a.min, b.min), fx_vec3_min(a.max, b.max));
 }
-FX_MATH_DEF fx_vec3 fx_aabb_closest_point(fx_aabb b, fx_vec3 p) { return fx_vec3_clamp(p, b.min, b.max); }
-FX_MATH_DEF float fx_aabb_distance_sq(fx_aabb b, fx_vec3 p) { return fx_vec3_dist_sq(fx_aabb_closest_point(b, p), p); }
-FX_MATH_DEF float fx_aabb_distance(fx_aabb b, fx_vec3 p) { return fx_sqrtf(fx_aabb_distance_sq(b, p)); }
+FX_MATH_API fx_vec3 fx_aabb_closest_point(fx_aabb b, fx_vec3 p) { return fx_vec3_clamp(p, b.min, b.max); }
+FX_MATH_API float fx_aabb_distance_sq(fx_aabb b, fx_vec3 p) { return fx_vec3_dist_sq(fx_aabb_closest_point(b, p), p); }
+FX_MATH_API float fx_aabb_distance(fx_aabb b, fx_vec3 p) { return fx_sqrtf(fx_aabb_distance_sq(b, p)); }
 /* The box around the box through m: exact for the corners, from the columns. */
-FX_MATH_DEF fx_aabb fx_aabb_transformed(fx_aabb b, fx_mat4 m) {
+FX_MATH_API fx_aabb fx_aabb_transformed(fx_aabb b, fx_mat4 m) {
     if (fx_aabb_is_empty(b)) return fx_aabb_empty();
     fx_vec3 lo = fx_mat4_translation(m);
     fx_vec3 hi = lo;
@@ -1321,8 +1324,8 @@ FX_MATH_DEF fx_aabb fx_aabb_transformed(fx_aabb b, fx_mat4 m) {
     }
     return fx_aabb_make(lo, hi);
 }
-FX_MATH_DEF bool fx_aabb_eql(fx_aabb a, fx_aabb b) { return fx_vec3_eql(a.min, b.min) && fx_vec3_eql(a.max, b.max); }
-FX_MATH_DEF bool fx_aabb_approx_eql(fx_aabb a, fx_aabb b) {
+FX_MATH_API bool fx_aabb_eql(fx_aabb a, fx_aabb b) { return fx_vec3_eql(a.min, b.min) && fx_vec3_eql(a.max, b.max); }
+FX_MATH_API bool fx_aabb_approx_eql(fx_aabb a, fx_aabb b) {
     return fx_vec3_approx_eql(a.min, b.min) && fx_vec3_approx_eql(a.max, b.max);
 }
 
@@ -1330,56 +1333,56 @@ FX_MATH_DEF bool fx_aabb_approx_eql(fx_aabb a, fx_aabb b) {
  * Sphere
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_sphere fx_sphere_make(fx_vec3 center, float radius) { fx_sphere s = { center, radius }; return s; }
-FX_MATH_DEF fx_sphere fx_sphere_empty(void) { return fx_sphere_make(fx_vec3_make(0, 0, 0), -1); }
-FX_MATH_DEF bool fx_sphere_is_empty(fx_sphere s) { return s.radius < 0; }
+FX_MATH_API fx_sphere fx_sphere_make(fx_vec3 center, float radius) { fx_sphere s = { center, radius }; return s; }
+FX_MATH_API fx_sphere fx_sphere_empty(void) { return fx_sphere_make(fx_vec3_make(0, 0, 0), -1); }
+FX_MATH_API bool fx_sphere_is_empty(fx_sphere s) { return s.radius < 0; }
 /* Around the points' box centre: not the smallest, but quick and close. */
-FX_MATH_DEF fx_sphere fx_sphere_from_points(const fx_vec3 *points, size_t count) {
+FX_MATH_API fx_sphere fx_sphere_from_points(const fx_vec3 *points, size_t count) {
     if (count == 0) return fx_sphere_empty();
     fx_vec3 center = fx_aabb_center(fx_aabb_from_points(points, count));
     float r_sq = 0;
     for (size_t i = 0; i < count; i++) r_sq = fx_maxf(r_sq, fx_vec3_dist_sq(center, points[i]));
     return fx_sphere_make(center, fx_sqrtf(r_sq));
 }
-FX_MATH_DEF fx_sphere fx_sphere_from_aabb(fx_aabb b) {
+FX_MATH_API fx_sphere fx_sphere_from_aabb(fx_aabb b) {
     if (fx_aabb_is_empty(b)) return fx_sphere_empty();
     return fx_sphere_make(fx_aabb_center(b), fx_vec3_len(fx_aabb_extents(b)));
 }
-FX_MATH_DEF fx_aabb fx_sphere_aabb(fx_sphere s) {
+FX_MATH_API fx_aabb fx_sphere_aabb(fx_sphere s) {
     if (fx_sphere_is_empty(s)) return fx_aabb_empty();
     return fx_aabb_from_center_extents(s.center, fx_vec3_splat(s.radius));
 }
-FX_MATH_DEF bool fx_sphere_contains(fx_sphere s, fx_vec3 p) { return fx_vec3_dist_sq(s.center, p) <= s.radius * s.radius; }
-FX_MATH_DEF bool fx_sphere_contains_sphere(fx_sphere s, fx_sphere other) {
+FX_MATH_API bool fx_sphere_contains(fx_sphere s, fx_vec3 p) { return fx_vec3_dist_sq(s.center, p) <= s.radius * s.radius; }
+FX_MATH_API bool fx_sphere_contains_sphere(fx_sphere s, fx_sphere other) {
     if (fx_sphere_is_empty(other)) return true;
     if (fx_sphere_is_empty(s)) return false;
     float gap = s.radius - other.radius;
     if (gap < 0) return false;
     return fx_vec3_dist_sq(s.center, other.center) <= gap * gap;
 }
-FX_MATH_DEF bool fx_sphere_intersects(fx_sphere a, fx_sphere b) {
+FX_MATH_API bool fx_sphere_intersects(fx_sphere a, fx_sphere b) {
     if (fx_sphere_is_empty(a) || fx_sphere_is_empty(b)) return false;
     float reach = a.radius + b.radius;
     return fx_vec3_dist_sq(a.center, b.center) <= reach * reach;
 }
-FX_MATH_DEF bool fx_sphere_intersects_aabb(fx_sphere s, fx_aabb b) {
+FX_MATH_API bool fx_sphere_intersects_aabb(fx_sphere s, fx_aabb b) {
     if (fx_sphere_is_empty(s) || fx_aabb_is_empty(b)) return false;
     return fx_aabb_distance_sq(b, s.center) <= s.radius * s.radius;
 }
-FX_MATH_DEF fx_vec3 fx_sphere_closest_point(fx_sphere s, fx_vec3 p) {
+FX_MATH_API fx_vec3 fx_sphere_closest_point(fx_sphere s, fx_vec3 p) {
     fx_vec3 offset = fx_vec3_sub(p, s.center);
     float d = fx_vec3_len(offset);
     if (d <= s.radius || d == 0) return p;
     return fx_vec3_add(s.center, fx_vec3_scale(offset, s.radius / d));
 }
-FX_MATH_DEF float fx_sphere_distance(fx_sphere s, fx_vec3 p) { return fx_maxf(0.0f, fx_vec3_dist(s.center, p) - s.radius); }
+FX_MATH_API float fx_sphere_distance(fx_sphere s, fx_vec3 p) { return fx_maxf(0.0f, fx_vec3_dist(s.center, p) - s.radius); }
 /* Through m, the radius grown by the largest scale. */
-FX_MATH_DEF fx_sphere fx_sphere_transformed(fx_sphere s, fx_mat4 m) {
+FX_MATH_API fx_sphere fx_sphere_transformed(fx_sphere s, fx_mat4 m) {
     if (fx_sphere_is_empty(s)) return fx_sphere_empty();
     return fx_sphere_make(fx_mat4_mul_point(m, s.center), s.radius * fx_vec3_max_comp(fx_mat4_scale_of(m)));
 }
-FX_MATH_DEF bool fx_sphere_eql(fx_sphere a, fx_sphere b) { return fx_vec3_eql(a.center, b.center) && a.radius == b.radius; }
-FX_MATH_DEF bool fx_sphere_approx_eql(fx_sphere a, fx_sphere b) {
+FX_MATH_API bool fx_sphere_eql(fx_sphere a, fx_sphere b) { return fx_vec3_eql(a.center, b.center) && a.radius == b.radius; }
+FX_MATH_API bool fx_sphere_approx_eql(fx_sphere a, fx_sphere b) {
     return fx_vec3_approx_eql(a.center, b.center) && fx_approx(a.radius, b.radius);
 }
 
@@ -1387,37 +1390,37 @@ FX_MATH_DEF bool fx_sphere_approx_eql(fx_sphere a, fx_sphere b) {
  * Plane
  * --------------------------------------------------------------------- */
 
-FX_MATH_DEF fx_plane fx_plane_make(fx_vec3 unit_normal, float d) { fx_plane p = { unit_normal, d }; return p; }
-FX_MATH_DEF fx_plane fx_plane_from_point_normal(fx_vec3 point, fx_vec3 normal) {
+FX_MATH_API fx_plane fx_plane_make(fx_vec3 unit_normal, float d) { fx_plane p = { unit_normal, d }; return p; }
+FX_MATH_API fx_plane fx_plane_from_point_normal(fx_vec3 point, fx_vec3 normal) {
     fx_vec3 n = fx_vec3_norm(normal);
     return fx_plane_make(n, -fx_vec3_dot(n, point) + 0.0f);
 }
 /* Facing the side a, b, c go anticlockwise round. */
-FX_MATH_DEF fx_plane fx_plane_from_points(fx_vec3 a, fx_vec3 b, fx_vec3 c) {
+FX_MATH_API fx_plane fx_plane_from_points(fx_vec3 a, fx_vec3 b, fx_vec3 c) {
     return fx_plane_from_point_normal(a, fx_vec3_cross(fx_vec3_sub(b, a), fx_vec3_sub(c, a)));
 }
-FX_MATH_DEF fx_plane fx_plane_normalized(fx_plane p) {
+FX_MATH_API fx_plane fx_plane_normalized(fx_plane p) {
     float l = fx_vec3_len(p.normal);
     if (l == 0) return p;
     float inv = 1.0f / l;
     return fx_plane_make(fx_vec3_scale(p.normal, inv), p.d * inv);
 }
 /* Signed: positive on the side the normal points to. */
-FX_MATH_DEF float fx_plane_distance(fx_plane p, fx_vec3 point) { return fx_vec3_dot(p.normal, point) + p.d; }
-FX_MATH_DEF fx_plane_side fx_plane_classify(fx_plane p, fx_vec3 point, float tolerance) {
+FX_MATH_API float fx_plane_distance(fx_plane p, fx_vec3 point) { return fx_vec3_dot(p.normal, point) + p.d; }
+FX_MATH_API fx_plane_side fx_plane_classify(fx_plane p, fx_vec3 point, float tolerance) {
     float dist = fx_plane_distance(p, point);
     if (dist > tolerance) return FX_PLANE_FRONT;
     if (dist < -tolerance) return FX_PLANE_BACK;
     return FX_PLANE_ON;
 }
-FX_MATH_DEF fx_vec3 fx_plane_project(fx_plane p, fx_vec3 point) {
+FX_MATH_API fx_vec3 fx_plane_project(fx_plane p, fx_vec3 point) {
     return fx_vec3_sub(point, fx_vec3_scale(p.normal, fx_plane_distance(p, point)));
 }
-FX_MATH_DEF fx_vec3 fx_plane_reflect_point(fx_plane p, fx_vec3 point) {
+FX_MATH_API fx_vec3 fx_plane_reflect_point(fx_plane p, fx_vec3 point) {
     return fx_vec3_sub(point, fx_vec3_scale(p.normal, 2 * fx_plane_distance(p, point)));
 }
-FX_MATH_DEF fx_plane fx_plane_flipped(fx_plane p) { return fx_plane_make(fx_vec3_neg(p.normal), -p.d); }
-FX_MATH_DEF bool fx_plane_approx_eql(fx_plane a, fx_plane b) {
+FX_MATH_API fx_plane fx_plane_flipped(fx_plane p) { return fx_plane_make(fx_vec3_neg(p.normal), -p.d); }
+FX_MATH_API bool fx_plane_approx_eql(fx_plane a, fx_plane b) {
     return fx_vec3_approx_eql(a.normal, b.normal) && fx_approx(a.d, b.d);
 }
 
@@ -1428,18 +1431,18 @@ FX_MATH_DEF bool fx_plane_approx_eql(fx_plane a, fx_plane b) {
 #define FX_RAY_PARALLEL_EPSILON 1e-7f
 
 /* The direction normalised. */
-FX_MATH_DEF fx_ray fx_ray_make(fx_vec3 origin, fx_vec3 direction) {
+FX_MATH_API fx_ray fx_ray_make(fx_vec3 origin, fx_vec3 direction) {
     fx_ray r = { origin, fx_vec3_norm(direction) };
     return r;
 }
-FX_MATH_DEF fx_ray fx_ray_between(fx_vec3 from, fx_vec3 to) { return fx_ray_make(from, fx_vec3_sub(to, from)); }
-FX_MATH_DEF fx_vec3 fx_ray_at(fx_ray r, float t) { return fx_vec3_mul_add(r.origin, r.direction, t); }
-FX_MATH_DEF fx_vec3 fx_ray_closest_point(fx_ray r, fx_vec3 p) {
+FX_MATH_API fx_ray fx_ray_between(fx_vec3 from, fx_vec3 to) { return fx_ray_make(from, fx_vec3_sub(to, from)); }
+FX_MATH_API fx_vec3 fx_ray_at(fx_ray r, float t) { return fx_vec3_mul_add(r.origin, r.direction, t); }
+FX_MATH_API fx_vec3 fx_ray_closest_point(fx_ray r, fx_vec3 p) {
     return fx_ray_at(r, fx_maxf(0.0f, fx_vec3_dot(fx_vec3_sub(p, r.origin), r.direction)));
 }
-FX_MATH_DEF float fx_ray_distance(fx_ray r, fx_vec3 p) { return fx_vec3_dist(fx_ray_closest_point(r, p), p); }
+FX_MATH_API float fx_ray_distance(fx_ray r, fx_vec3 p) { return fx_vec3_dist(fx_ray_closest_point(r, p), p); }
 /* The distance along the ray to the hit; false for a miss or a parallel ray. */
-FX_MATH_DEF bool fx_ray_intersect_plane(fx_ray r, fx_plane p, float *t_out) {
+FX_MATH_API bool fx_ray_intersect_plane(fx_ray r, fx_plane p, float *t_out) {
     float denom = fx_vec3_dot(p.normal, r.direction);
     if (fx_absf(denom) < FX_RAY_PARALLEL_EPSILON) return false;
     float t = -fx_plane_distance(p, r.origin) / denom;
@@ -1448,7 +1451,7 @@ FX_MATH_DEF bool fx_ray_intersect_plane(fx_ray r, fx_plane p, float *t_out) {
     return true;
 }
 /* Zero when the origin is inside. */
-FX_MATH_DEF bool fx_ray_intersect_sphere(fx_ray r, fx_sphere s, float *t_out) {
+FX_MATH_API bool fx_ray_intersect_sphere(fx_ray r, fx_sphere s, float *t_out) {
     if (fx_sphere_is_empty(s)) return false;
     fx_vec3 oc = fx_vec3_sub(r.origin, s.center);
     float b = fx_vec3_dot(oc, r.direction);
@@ -1466,7 +1469,7 @@ FX_MATH_DEF bool fx_ray_intersect_sphere(fx_ray r, fx_sphere s, float *t_out) {
     return true;
 }
 /* The slab test; zero when the origin is inside. */
-FX_MATH_DEF bool fx_ray_intersect_aabb(fx_ray r, fx_aabb b, float *t_out) {
+FX_MATH_API bool fx_ray_intersect_aabb(fx_ray r, fx_aabb b, float *t_out) {
     if (fx_aabb_is_empty(b)) return false;
     fx_vec3 inv = fx_vec3_div(fx_vec3_make(1, 1, 1), r.direction);
     fx_vec3 t1 = fx_vec3_mul(fx_vec3_sub(b.min, r.origin), inv);
@@ -1480,7 +1483,7 @@ FX_MATH_DEF bool fx_ray_intersect_aabb(fx_ray r, fx_aabb b, float *t_out) {
     return true;
 }
 /* Moller-Trumbore, both faces. */
-FX_MATH_DEF bool fx_ray_intersect_triangle(fx_ray r, fx_vec3 a, fx_vec3 b, fx_vec3 c, fx_triangle_hit *out) {
+FX_MATH_API bool fx_ray_intersect_triangle(fx_ray r, fx_vec3 a, fx_vec3 b, fx_vec3 c, fx_triangle_hit *out) {
     fx_vec3 e1 = fx_vec3_sub(b, a);
     fx_vec3 e2 = fx_vec3_sub(c, a);
     fx_vec3 p = fx_vec3_cross(r.direction, e2);
@@ -1502,7 +1505,7 @@ FX_MATH_DEF bool fx_ray_intersect_triangle(fx_ray r, fx_vec3 a, fx_vec3 b, fx_ve
     return true;
 }
 /* The ray from the near plane through a pixel. */
-FX_MATH_DEF bool fx_ray_through_pixel(fx_mat4 inverse_view_proj, fx_vec2 pixel, float width, float height, fx_clip clip, fx_ray *out) {
+FX_MATH_API bool fx_ray_through_pixel(fx_mat4 inverse_view_proj, fx_vec2 pixel, float width, float height, fx_clip clip, fx_ray *out) {
     fx_vec2 ndc = fx_pixel_to_ndc(pixel, width, height, clip);
     float near_depth, far_depth;
     fx_clip_depth_range(clip, &near_depth, &far_depth);
@@ -1514,7 +1517,7 @@ FX_MATH_DEF bool fx_ray_through_pixel(fx_mat4 inverse_view_proj, fx_vec2 pixel, 
     out->direction = direction;
     return true;
 }
-FX_MATH_DEF bool fx_ray_approx_eql(fx_ray a, fx_ray b) {
+FX_MATH_API bool fx_ray_approx_eql(fx_ray a, fx_ray b) {
     return fx_vec3_approx_eql(a.origin, b.origin) && fx_vec3_approx_eql(a.direction, b.direction);
 }
 
@@ -1523,7 +1526,7 @@ FX_MATH_DEF bool fx_ray_approx_eql(fx_ray a, fx_ray b) {
  * --------------------------------------------------------------------- */
 
 /* Gribb-Hartmann: the planes are sums of the matrix's rows. */
-FX_MATH_DEF fx_frustum fx_frustum_from_view_projection(fx_mat4 m, fx_clip clip) {
+FX_MATH_API fx_frustum fx_frustum_from_view_projection(fx_mat4 m, fx_clip clip) {
     fx_vec4 r0 = fx_mat4_row(m, 0), r1 = fx_mat4_row(m, 1), r2 = fx_mat4_row(m, 2), r3 = fx_mat4_row(m, 3);
     fx_vec4 rows[6];
     rows[0] = fx_vec4_add(r3, r0);
@@ -1536,11 +1539,11 @@ FX_MATH_DEF fx_frustum fx_frustum_from_view_projection(fx_mat4 m, fx_clip clip) 
     for (size_t i = 0; i < 6; i++) out.planes[i] = fx_plane_normalized(fx_plane_make(fx_vec4_xyz(rows[i]), rows[i].w));
     return out;
 }
-FX_MATH_DEF bool fx_frustum_contains_point(const fx_frustum *f, fx_vec3 p) {
+FX_MATH_API bool fx_frustum_contains_point(const fx_frustum *f, fx_vec3 p) {
     for (size_t i = 0; i < 6; i++) if (fx_plane_distance(f->planes[i], p) < 0) return false;
     return true;
 }
-FX_MATH_DEF fx_containment fx_frustum_test_sphere(const fx_frustum *f, fx_sphere s) {
+FX_MATH_API fx_containment fx_frustum_test_sphere(const fx_frustum *f, fx_sphere s) {
     if (fx_sphere_is_empty(s)) return FX_OUTSIDE;
     fx_containment result = FX_INSIDE;
     for (size_t i = 0; i < 6; i++) {
@@ -1550,7 +1553,7 @@ FX_MATH_DEF fx_containment fx_frustum_test_sphere(const fx_frustum *f, fx_sphere
     }
     return result;
 }
-FX_MATH_DEF fx_containment fx_frustum_test_aabb(const fx_frustum *f, fx_aabb b) {
+FX_MATH_API fx_containment fx_frustum_test_aabb(const fx_frustum *f, fx_aabb b) {
     if (fx_aabb_is_empty(b)) return FX_OUTSIDE;
     fx_vec3 center = fx_aabb_center(b);
     fx_vec3 extent = fx_aabb_extents(b);
@@ -1572,62 +1575,62 @@ FX_MATH_DEF fx_containment fx_frustum_test_aabb(const fx_frustum *f, fx_aabb b) 
 #define FX_EASE_BOUNCE_N 7.5625f
 #define FX_EASE_BOUNCE_D 2.75f
 
-FX_MATH_DEF float fx_ease_linear(float t) { return fx_saturate(t); }
-FX_MATH_DEF float fx_ease_quad_in(float t) { float x = fx_saturate(t); return x * x; }
-FX_MATH_DEF float fx_ease_quad_out(float t) { float x = 1 - fx_saturate(t); return 1 - x * x; }
-FX_MATH_DEF float fx_ease_quad_in_out(float t) {
+FX_MATH_API float fx_ease_linear(float t) { return fx_saturate(t); }
+FX_MATH_API float fx_ease_quad_in(float t) { float x = fx_saturate(t); return x * x; }
+FX_MATH_API float fx_ease_quad_out(float t) { float x = 1 - fx_saturate(t); return 1 - x * x; }
+FX_MATH_API float fx_ease_quad_in_out(float t) {
     float x = fx_saturate(t);
     if (x < 0.5f) return 2 * x * x;
     float y = -2 * x + 2;
     return 1 - (y * y) / 2;
 }
-FX_MATH_DEF float fx_ease_cubic_in(float t) { float x = fx_saturate(t); return x * x * x; }
-FX_MATH_DEF float fx_ease_cubic_out(float t) { float x = 1 - fx_saturate(t); return 1 - x * x * x; }
-FX_MATH_DEF float fx_ease_cubic_in_out(float t) {
+FX_MATH_API float fx_ease_cubic_in(float t) { float x = fx_saturate(t); return x * x * x; }
+FX_MATH_API float fx_ease_cubic_out(float t) { float x = 1 - fx_saturate(t); return 1 - x * x * x; }
+FX_MATH_API float fx_ease_cubic_in_out(float t) {
     float x = fx_saturate(t);
     if (x < 0.5f) return 4 * x * x * x;
     float y = -2 * x + 2;
     return 1 - (y * y * y) / 2;
 }
-FX_MATH_DEF float fx_ease_quart_in(float t) { float x = fx_saturate(t); return x * x * x * x; }
-FX_MATH_DEF float fx_ease_quart_out(float t) { float x = 1 - fx_saturate(t); return 1 - x * x * x * x; }
-FX_MATH_DEF float fx_ease_quart_in_out(float t) {
+FX_MATH_API float fx_ease_quart_in(float t) { float x = fx_saturate(t); return x * x * x * x; }
+FX_MATH_API float fx_ease_quart_out(float t) { float x = 1 - fx_saturate(t); return 1 - x * x * x * x; }
+FX_MATH_API float fx_ease_quart_in_out(float t) {
     float x = fx_saturate(t);
     if (x < 0.5f) return 8 * x * x * x * x;
     float y = -2 * x + 2;
     return 1 - (y * y * y * y) / 2;
 }
-FX_MATH_DEF float fx_ease_quint_in(float t) { float x = fx_saturate(t); return x * x * x * x * x; }
-FX_MATH_DEF float fx_ease_quint_out(float t) { float x = 1 - fx_saturate(t); return 1 - x * x * x * x * x; }
-FX_MATH_DEF float fx_ease_quint_in_out(float t) {
+FX_MATH_API float fx_ease_quint_in(float t) { float x = fx_saturate(t); return x * x * x * x * x; }
+FX_MATH_API float fx_ease_quint_out(float t) { float x = 1 - fx_saturate(t); return 1 - x * x * x * x * x; }
+FX_MATH_API float fx_ease_quint_in_out(float t) {
     float x = fx_saturate(t);
     if (x < 0.5f) return 16 * x * x * x * x * x;
     float y = -2 * x + 2;
     return 1 - (y * y * y * y * y) / 2;
 }
-FX_MATH_DEF float fx_ease_sine_in(float t) { return 1 - __builtin_cosf(fx_saturate(t) * FX_PI / 2.0f); }
-FX_MATH_DEF float fx_ease_sine_out(float t) { return __builtin_sinf(fx_saturate(t) * FX_PI / 2.0f); }
-FX_MATH_DEF float fx_ease_sine_in_out(float t) { return -(__builtin_cosf(FX_PI * fx_saturate(t)) - 1) / 2; }
-FX_MATH_DEF float fx_ease_expo_in(float t) {
+FX_MATH_API float fx_ease_sine_in(float t) { return 1 - __builtin_cosf(fx_saturate(t) * FX_PI / 2.0f); }
+FX_MATH_API float fx_ease_sine_out(float t) { return __builtin_sinf(fx_saturate(t) * FX_PI / 2.0f); }
+FX_MATH_API float fx_ease_sine_in_out(float t) { return -(__builtin_cosf(FX_PI * fx_saturate(t)) - 1) / 2; }
+FX_MATH_API float fx_ease_expo_in(float t) {
     float x = fx_saturate(t);
     if (x == 0) return 0.0f;
     return __builtin_exp2f(10 * x - 10);
 }
-FX_MATH_DEF float fx_ease_expo_out(float t) {
+FX_MATH_API float fx_ease_expo_out(float t) {
     float x = fx_saturate(t);
     if (x == 1) return 1.0f;
     return 1 - __builtin_exp2f(-10 * x);
 }
-FX_MATH_DEF float fx_ease_expo_in_out(float t) {
+FX_MATH_API float fx_ease_expo_in_out(float t) {
     float x = fx_saturate(t);
     if (x == 0) return 0.0f;
     if (x == 1) return 1.0f;
     if (x < 0.5f) return __builtin_exp2f(20 * x - 10) / 2;
     return (2 - __builtin_exp2f(-20 * x + 10)) / 2;
 }
-FX_MATH_DEF float fx_ease_circ_in(float t) { float x = fx_saturate(t); return 1 - fx_sqrtf(fx_maxf(0.0f, 1 - x * x)); }
-FX_MATH_DEF float fx_ease_circ_out(float t) { float x = fx_saturate(t) - 1; return fx_sqrtf(fx_maxf(0.0f, 1 - x * x)); }
-FX_MATH_DEF float fx_ease_circ_in_out(float t) {
+FX_MATH_API float fx_ease_circ_in(float t) { float x = fx_saturate(t); return 1 - fx_sqrtf(fx_maxf(0.0f, 1 - x * x)); }
+FX_MATH_API float fx_ease_circ_out(float t) { float x = fx_saturate(t) - 1; return fx_sqrtf(fx_maxf(0.0f, 1 - x * x)); }
+FX_MATH_API float fx_ease_circ_in_out(float t) {
     float x = fx_saturate(t);
     if (x < 0.5f) {
         float y = 2 * x;
@@ -1636,17 +1639,17 @@ FX_MATH_DEF float fx_ease_circ_in_out(float t) {
     float y = -2 * x + 2;
     return (fx_sqrtf(fx_maxf(0.0f, 1 - y * y)) + 1) / 2;
 }
-FX_MATH_DEF float fx_ease_back_in(float t) {
+FX_MATH_API float fx_ease_back_in(float t) {
     float x = fx_saturate(t);
     float c3 = FX_EASE_BACK_OVERSHOOT + 1;
     return c3 * x * x * x - FX_EASE_BACK_OVERSHOOT * x * x;
 }
-FX_MATH_DEF float fx_ease_back_out(float t) {
+FX_MATH_API float fx_ease_back_out(float t) {
     float x = fx_saturate(t) - 1;
     float c3 = FX_EASE_BACK_OVERSHOOT + 1;
     return 1 + c3 * x * x * x + FX_EASE_BACK_OVERSHOOT * x * x;
 }
-FX_MATH_DEF float fx_ease_back_in_out(float t) {
+FX_MATH_API float fx_ease_back_in_out(float t) {
     float x = fx_saturate(t);
     float c2 = FX_EASE_BACK_OVERSHOOT * 1.525f;
     if (x < 0.5f) {
@@ -1656,26 +1659,26 @@ FX_MATH_DEF float fx_ease_back_in_out(float t) {
     float y = 2 * x - 2;
     return (y * y * ((c2 + 1) * y + c2) + 2) / 2;
 }
-FX_MATH_DEF float fx_ease_elastic_in(float t) {
+FX_MATH_API float fx_ease_elastic_in(float t) {
     float x = fx_saturate(t);
     if (x == 0) return 0.0f;
     if (x == 1) return 1.0f;
     return -__builtin_exp2f(10 * x - 10) * __builtin_sinf((10 * x - 10.75f) * (FX_TAU / 3.0f));
 }
-FX_MATH_DEF float fx_ease_elastic_out(float t) {
+FX_MATH_API float fx_ease_elastic_out(float t) {
     float x = fx_saturate(t);
     if (x == 0) return 0.0f;
     if (x == 1) return 1.0f;
     return __builtin_exp2f(-10 * x) * __builtin_sinf((10 * x - 0.75f) * (FX_TAU / 3.0f)) + 1;
 }
-FX_MATH_DEF float fx_ease_elastic_in_out(float t) {
+FX_MATH_API float fx_ease_elastic_in_out(float t) {
     float x = fx_saturate(t);
     if (x == 0) return 0.0f;
     if (x == 1) return 1.0f;
     if (x < 0.5f) return -(__builtin_exp2f(20 * x - 10) * __builtin_sinf((20 * x - 11.125f) * (FX_TAU / 4.5f))) / 2;
     return (__builtin_exp2f(-20 * x + 10) * __builtin_sinf((20 * x - 11.125f) * (FX_TAU / 4.5f))) / 2 + 1;
 }
-FX_MATH_DEF float fx_ease_bounce_out(float t) {
+FX_MATH_API float fx_ease_bounce_out(float t) {
     float x = fx_saturate(t);
     if (x < 1.0f / FX_EASE_BOUNCE_D) return FX_EASE_BOUNCE_N * x * x;
     if (x < 2.0f / FX_EASE_BOUNCE_D) {
@@ -1689,14 +1692,14 @@ FX_MATH_DEF float fx_ease_bounce_out(float t) {
     x -= 2.625f / FX_EASE_BOUNCE_D;
     return FX_EASE_BOUNCE_N * x * x + 0.984375f;
 }
-FX_MATH_DEF float fx_ease_bounce_in(float t) { return 1 - fx_ease_bounce_out(1 - fx_saturate(t)); }
-FX_MATH_DEF float fx_ease_bounce_in_out(float t) {
+FX_MATH_API float fx_ease_bounce_in(float t) { return 1 - fx_ease_bounce_out(1 - fx_saturate(t)); }
+FX_MATH_API float fx_ease_bounce_in_out(float t) {
     float x = fx_saturate(t);
     if (x < 0.5f) return (1 - fx_ease_bounce_out(1 - 2 * x)) / 2;
     return (1 + fx_ease_bounce_out(2 * x - 1)) / 2;
 }
 /* The curve by its number; a number past the last is linear. */
-FX_MATH_DEF float fx_ease_apply(fx_ease kind, float t) {
+FX_MATH_API float fx_ease_apply(fx_ease kind, float t) {
     switch (kind) {
     case FX_EASE_QUAD_IN: return fx_ease_quad_in(t);
     case FX_EASE_QUAD_OUT: return fx_ease_quad_out(t);
@@ -1732,11 +1735,11 @@ FX_MATH_DEF float fx_ease_apply(fx_ease kind, float t) {
     }
 }
 /* Back and elastic leave [0, 1] on the way. */
-FX_MATH_DEF bool fx_ease_overshoots(fx_ease kind) {
+FX_MATH_API bool fx_ease_overshoots(fx_ease kind) {
     return kind >= FX_EASE_BACK_IN && kind <= FX_EASE_ELASTIC_IN_OUT;
 }
 /* Back, elastic and bounce turn round on the way. */
-FX_MATH_DEF bool fx_ease_is_monotonic(fx_ease kind) {
+FX_MATH_API bool fx_ease_is_monotonic(fx_ease kind) {
     return !(kind >= FX_EASE_BACK_IN && kind <= FX_EASE_BOUNCE_IN_OUT);
 }
 

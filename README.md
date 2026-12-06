@@ -1,8 +1,8 @@
 # Fluxion Math
 
 The arithmetic a renderer and a scene graph are made of. Written in C
-(`include/fluxion_math.h`), with a Zig API over it for Zig 0.17 and a C# one for
-.NET 10. Eight pieces that fit together:
+(`Code/Foundation/Math/fluxion_math.h`), with a Zig API over it for Zig 0.17, a C# one for
+.NET 10 and a C3 one. Eight pieces that fit together:
 
 | Module | What it is |
 | --- | --- |
@@ -39,10 +39,20 @@ and on a Raspberry Pi.
 **Nothing here allocates.** There is no `Allocator` parameter in the whole
 library, because there is nothing in it that outlives a stack frame.
 
-## Three languages, one implementation
+## Four languages, one implementation
 
-Every function is written once, in C, in `include/fluxion_math.h`: `static
-inline`, so a C caller pays nothing a hand-written expression would not.
+Every function is written once, in C, in `Code/Foundation/Math/fluxion_math.h`:
+`static inline`, so a C caller pays nothing a hand-written expression would
+not. Everything that is not Zig sits where the engine keeps its foundation
+modules:
+
+| Path | What it is |
+| --- | --- |
+| `Code/Foundation/Math/fluxion_math.h` | The C API. |
+| `Code/Foundation/Math/Implementation/` | The translation unit that defines every function once more as a symbol (`FX_MATH_BUILD`, and `FX_MATH_SHARED` for the DLL). |
+| `Code/Foundation/Math/C3/` | The C3 module, `fluxion::foundation::math`. |
+| `Code/Foundation/Math/Managed/` | The C# binding, `Fluxion.Math`, and its generator. |
+| `UnitTests/FoundationTest/Math/` | The C, C3 and C# tests. |
 
 - **Zig** (`src/`) is that header translated (`addTranslateC`), with the
   methods, optionals and enums Zig code expects over it. The translation is Zig
@@ -51,22 +61,36 @@ inline`, so a C caller pays nothing a hand-written expression would not.
   vector, a point and a direction are written in Zig with `@Vector`, the C's
   sums in the C's order, so they keep the columns in registers and give the
   same bits.
-- **C** callers include the header. `native/fluxion_math.c` compiles every
-  function once more as an exported symbol: `zig build native` makes the
-  shared library.
-- **C#** (`managed/Fluxion.Math`) calls that library: `Native.cs` and
-  `Methods.g.cs` are generated from the header by `managed/gen/gen_cs.py`, the
+- **C** callers include the header. `Implementation/fluxion_math.c` compiles every
+  function once more as an exported symbol: `zig build native` makes a shared
+  and a static library.
+- **C#** (`Managed/Fluxion.Math`) calls that library: `Native.cs` and
+  `Methods.g.cs` are generated from the header by `Managed/gen/gen_cs.py`, the
   types (`Types.cs`) are the C structs field for field. A call into native
   code costs about 10 ns, ten times a `Vec3` add, so the 96 smallest functions
-  (`managed/gen/managed_ops.py`: vector arithmetic, dot and cross, length and
+  (`Managed/gen/managed_ops.py`: vector arithmetic, dot and cross, length and
   normalising, min and max, lerp, the quaternion product and rotation, a
   matrix times a vector or a point, `Transform.Apply`) are done in C#, the C's
   operations in the C's order. The tests run every one of them against the
   library on random inputs and fail on a single differing bit, so the two
   cannot drift apart.
+- **C3** (`C3/fluxion_math.c3`, `module fluxion::foundation::math`) links the static
+  library. Its types are the C structs field for field (the tests assert every
+  size and offset), every function the C's: a method where the first argument
+  is the type, a module function where it is not, `+ - * /` where the C#
+  has them, and an Optional where the C answers false and fills an
+  out-pointer (`math::DEGENERATE`, `math::MISS`). The tests check the bits
+  against the header's own.
 
-`zig build test` runs the Zig tests and `tests/c_test.c`; `zig build
-test-managed` builds the library and runs the C# tests.
+```c3
+Mat4 model = math::mat4_from_trs({ 1, 2, 3 }, math::quat_from_euler(0.3, -1.1, 0.7), { 2, 2, 2 });
+Mat4 inverse = model.inverse()!;
+float t = math::ray_make(eye, forward).intersect_aabb(box)!;
+```
+
+`zig build test` runs the Zig tests and `c_test.c`; `zig build
+test-managed` builds the library and runs the C# tests, and `zig build
+test-c3` the C3 module's.
 
 ## Install
 
@@ -351,8 +375,9 @@ ASCII.
 
 ```bash
 zig build test          # the Zig tests and the C header test
-zig build native        # the C library, shared (for C and .NET)
+zig build native        # the C library, shared (for C and .NET) and static (for C3)
 zig build test-managed  # the C# binding's tests (.NET 10 SDK)
+zig build test-c3       # the C3 module's tests (-Dc3c=<path> if c3c is not on PATH)
 zig build example       # build and run the demo tour
 zig build docs        # generate API docs into zig-out/docs
 zig build bench         # time the bulk work (-- --out math.json writes fluxion-bench-v1)
