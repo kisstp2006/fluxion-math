@@ -10,30 +10,30 @@ static unsafe partial class Checks
         {
             var a0 = R.Aabb();
             var mr = a0.Center();
-            var nr = Native.fx_aabb_center(a0);
-            check("fx_aabb_center", Same(mr, nr));
+            var nr = Native.fx_math_aabb_center(a0);
+            check("fx_math_aabb_center", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Aabb();
             var a1 = R.Vec3();
             var mr = a0.Expand(a1);
-            var nr = Native.fx_aabb_expand(a0, a1);
-            check("fx_aabb_expand", Same(mr, nr));
+            var nr = Native.fx_math_aabb_expand(a0, a1);
+            check("fx_math_aabb_expand", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Aabb();
             var mr = a0.Extents();
-            var nr = Native.fx_aabb_extents(a0);
-            check("fx_aabb_extents", Same(mr, nr));
+            var nr = Native.fx_math_aabb_extents(a0);
+            check("fx_math_aabb_extents", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var mr = FxMath.Absf(a0);
-            var nr = Native.fx_absf(a0);
-            check("fx_absf", Same(mr, nr));
+            var nr = Native.fx_math_absf(a0);
+            check("fx_math_absf", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -41,8 +41,8 @@ static unsafe partial class Checks
             var a1 = R.F();
             var a2 = R.F();
             var mr = FxMath.Clampf(a0, a1, a2);
-            var nr = Native.fx_clampf(a0, a1, a2);
-            check("fx_clampf", Same(mr, nr));
+            var nr = Native.fx_math_clampf(a0, a1, a2);
+            check("fx_math_clampf", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -50,90 +50,90 @@ static unsafe partial class Checks
             var a1 = R.F();
             var a2 = R.F();
             var mr = FxMath.Lerpf(a0, a1, a2);
-            var nr = Native.fx_lerpf(a0, a1, a2);
-            check("fx_lerpf", Same(mr, nr));
+            var nr = Native.fx_math_lerpf(a0, a1, a2);
+            check("fx_math_lerpf", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Mat3();
             var a1 = R.Vec3();
             var mr = a0.MulVec3(a1);
-            var nr = Native.fx_mat3_mul_vec3(a0, a1);
-            check("fx_mat3_mul_vec3", Same(mr, nr));
+            var nr = Native.fx_math_mat3_mul_vec3(a0, a1);
+            check("fx_math_mat3_mul_vec3", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var mr = Mat4.Identity();
-            var nr = Native.fx_mat4_identity();
-            check("fx_mat4_identity", Same(mr, nr));
+            var nr = Native.fx_math_mat4_identity();
+            check("fx_math_mat4_identity", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Mat4();
             var a1 = R.Vec3();
             var mr = a0.MulDir(a1);
-            var nr = Native.fx_mat4_mul_dir(a0, a1);
-            check("fx_mat4_mul_dir", Same(mr, nr));
+            var nr = Native.fx_math_mat4_mul_dir(a0, a1);
+            check("fx_math_mat4_mul_dir", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Mat4();
             var a1 = R.Vec3();
             var mr = a0.MulPoint(a1);
-            var nr = Native.fx_mat4_mul_point(a0, a1);
-            check("fx_mat4_mul_point", Same(mr, nr));
+            var nr = Native.fx_math_mat4_mul_point(a0, a1);
+            check("fx_math_mat4_mul_point", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Mat4();
             var a1 = R.Vec4();
             var mr = a0.MulVec4(a1);
-            var nr = Native.fx_mat4_mul_vec4(a0, a1);
-            check("fx_mat4_mul_vec4", Same(mr, nr));
+            var nr = Native.fx_math_mat4_mul_vec4(a0, a1);
+            check("fx_math_mat4_mul_vec4", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Mat4();
             var mr = a0.Translation();
-            var nr = Native.fx_mat4_translation(a0);
-            check("fx_mat4_translation", Same(mr, nr));
+            var nr = Native.fx_math_mat4_translation(a0);
+            check("fx_math_mat4_translation", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var a1 = R.F();
             var mr = FxMath.Maxf(a0, a1);
-            var nr = Native.fx_maxf(a0, a1);
-            check("fx_maxf", Same(mr, nr));
+            var nr = Native.fx_math_maxf(a0, a1);
+            check("fx_math_maxf", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var a1 = R.F();
             var mr = FxMath.Minf(a0, a1);
-            var nr = Native.fx_minf(a0, a1);
-            check("fx_minf", Same(mr, nr));
+            var nr = Native.fx_math_minf(a0, a1);
+            check("fx_math_minf", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Quat();
             var mr = a0.Conj();
-            var nr = Native.fx_quat_conj(a0);
-            check("fx_quat_conj", Same(mr, nr));
+            var nr = Native.fx_math_quat_conj(a0);
+            check("fx_math_quat_conj", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Quat();
             var a1 = R.Quat();
             var mr = a0.Dot(a1);
-            var nr = Native.fx_quat_dot(a0, a1);
-            check("fx_quat_dot", Same(mr, nr));
+            var nr = Native.fx_math_quat_dot(a0, a1);
+            check("fx_math_quat_dot", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var mr = Quat.Identity();
-            var nr = Native.fx_quat_identity();
-            check("fx_quat_identity", Same(mr, nr));
+            var nr = Native.fx_math_quat_identity();
+            check("fx_math_quat_identity", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -142,77 +142,77 @@ static unsafe partial class Checks
             var a2 = R.F();
             var a3 = R.F();
             var mr = Quat.Make(a0, a1, a2, a3);
-            var nr = Native.fx_quat_make(a0, a1, a2, a3);
-            check("fx_quat_make", Same(mr, nr));
+            var nr = Native.fx_math_quat_make(a0, a1, a2, a3);
+            check("fx_math_quat_make", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Quat();
             var a1 = R.Quat();
             var mr = a0.Mul(a1);
-            var nr = Native.fx_quat_mul(a0, a1);
-            check("fx_quat_mul", Same(mr, nr));
+            var nr = Native.fx_math_quat_mul(a0, a1);
+            check("fx_math_quat_mul", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Quat();
             var a1 = R.Vec3();
             var mr = a0.Rotate(a1);
-            var nr = Native.fx_quat_rotate(a0, a1);
-            check("fx_quat_rotate", Same(mr, nr));
+            var nr = Native.fx_math_quat_rotate(a0, a1);
+            check("fx_math_quat_rotate", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Quat();
             var a1 = R.Vec3();
             var mr = a0.Unrotate(a1);
-            var nr = Native.fx_quat_unrotate(a0, a1);
-            check("fx_quat_unrotate", Same(mr, nr));
+            var nr = Native.fx_math_quat_unrotate(a0, a1);
+            check("fx_math_quat_unrotate", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var mr = FxMath.Saturate(a0);
-            var nr = Native.fx_saturate(a0);
-            check("fx_saturate", Same(mr, nr));
+            var nr = Native.fx_math_saturate(a0);
+            check("fx_math_saturate", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var mr = FxMath.Sqrtf(a0);
-            var nr = Native.fx_sqrtf(a0);
-            check("fx_sqrtf", Same(mr, nr));
+            var nr = Native.fx_math_sqrtf(a0);
+            check("fx_math_sqrtf", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Transform();
             var a1 = R.Vec3();
             var mr = a0.Apply(a1);
-            var nr = Native.fx_transform_apply(a0, a1);
-            check("fx_transform_apply", Same(mr, nr));
+            var nr = Native.fx_math_transform_apply(a0, a1);
+            check("fx_math_transform_apply", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Transform();
             var a1 = R.Vec3();
             var mr = a0.ApplyDir(a1);
-            var nr = Native.fx_transform_apply_dir(a0, a1);
-            check("fx_transform_apply_dir", Same(mr, nr));
+            var nr = Native.fx_math_transform_apply_dir(a0, a1);
+            check("fx_math_transform_apply_dir", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var mr = a0.Abs();
-            var nr = Native.fx_vec2_abs(a0);
-            check("fx_vec2_abs", Same(mr, nr));
+            var nr = Native.fx_math_vec2_abs(a0);
+            check("fx_math_vec2_abs", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Add(a1);
-            var nr = Native.fx_vec2_add(a0, a1);
-            check("fx_vec2_add", Same(mr, nr));
+            var nr = Native.fx_math_vec2_add(a0, a1);
+            check("fx_math_vec2_add", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -220,70 +220,70 @@ static unsafe partial class Checks
             var a1 = R.Vec2();
             var a2 = R.Vec2();
             var mr = a0.Clamp(a1, a2);
-            var nr = Native.fx_vec2_clamp(a0, a1, a2);
-            check("fx_vec2_clamp", Same(mr, nr));
+            var nr = Native.fx_math_vec2_clamp(a0, a1, a2);
+            check("fx_math_vec2_clamp", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.CrossZ(a1);
-            var nr = Native.fx_vec2_cross_z(a0, a1);
-            check("fx_vec2_cross_z", Same(mr, nr));
+            var nr = Native.fx_math_vec2_cross_z(a0, a1);
+            check("fx_math_vec2_cross_z", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Dist(a1);
-            var nr = Native.fx_vec2_dist(a0, a1);
-            check("fx_vec2_dist", Same(mr, nr));
+            var nr = Native.fx_math_vec2_dist(a0, a1);
+            check("fx_math_vec2_dist", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.DistSq(a1);
-            var nr = Native.fx_vec2_dist_sq(a0, a1);
-            check("fx_vec2_dist_sq", Same(mr, nr));
+            var nr = Native.fx_math_vec2_dist_sq(a0, a1);
+            check("fx_math_vec2_dist_sq", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Div(a1);
-            var nr = Native.fx_vec2_div(a0, a1);
-            check("fx_vec2_div", Same(mr, nr));
+            var nr = Native.fx_math_vec2_div(a0, a1);
+            check("fx_math_vec2_div", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Dot(a1);
-            var nr = Native.fx_vec2_dot(a0, a1);
-            check("fx_vec2_dot", Same(mr, nr));
+            var nr = Native.fx_math_vec2_dot(a0, a1);
+            check("fx_math_vec2_dot", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Eql(a1);
-            var nr = Native.fx_vec2_eql(a0, a1) != 0;
-            check("fx_vec2_eql", mr == nr);
+            var nr = Native.fx_math_vec2_eql(a0, a1) != 0;
+            check("fx_math_vec2_eql", mr == nr);
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var mr = a0.Len();
-            var nr = Native.fx_vec2_len(a0);
-            check("fx_vec2_len", Same(mr, nr));
+            var nr = Native.fx_math_vec2_len(a0);
+            check("fx_math_vec2_len", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var mr = a0.LenSq();
-            var nr = Native.fx_vec2_len_sq(a0);
-            check("fx_vec2_len_sq", Same(mr, nr));
+            var nr = Native.fx_math_vec2_len_sq(a0);
+            check("fx_math_vec2_len_sq", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -291,40 +291,40 @@ static unsafe partial class Checks
             var a1 = R.Vec2();
             var a2 = R.F();
             var mr = a0.Lerp(a1, a2);
-            var nr = Native.fx_vec2_lerp(a0, a1, a2);
-            check("fx_vec2_lerp", Same(mr, nr));
+            var nr = Native.fx_math_vec2_lerp(a0, a1, a2);
+            check("fx_math_vec2_lerp", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var a1 = R.F();
             var mr = Vec2.Make(a0, a1);
-            var nr = Native.fx_vec2_make(a0, a1);
-            check("fx_vec2_make", Same(mr, nr));
+            var nr = Native.fx_math_vec2_make(a0, a1);
+            check("fx_math_vec2_make", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Max(a1);
-            var nr = Native.fx_vec2_max(a0, a1);
-            check("fx_vec2_max", Same(mr, nr));
+            var nr = Native.fx_math_vec2_max(a0, a1);
+            check("fx_math_vec2_max", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Min(a1);
-            var nr = Native.fx_vec2_min(a0, a1);
-            check("fx_vec2_min", Same(mr, nr));
+            var nr = Native.fx_math_vec2_min(a0, a1);
+            check("fx_math_vec2_min", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Mul(a1);
-            var nr = Native.fx_vec2_mul(a0, a1);
-            check("fx_vec2_mul", Same(mr, nr));
+            var nr = Native.fx_math_vec2_mul(a0, a1);
+            check("fx_math_vec2_mul", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -332,75 +332,75 @@ static unsafe partial class Checks
             var a1 = R.Vec2();
             var a2 = R.F();
             var mr = a0.MulAdd(a1, a2);
-            var nr = Native.fx_vec2_mul_add(a0, a1, a2);
-            check("fx_vec2_mul_add", Same(mr, nr));
+            var nr = Native.fx_math_vec2_mul_add(a0, a1, a2);
+            check("fx_math_vec2_mul_add", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var mr = a0.Neg();
-            var nr = Native.fx_vec2_neg(a0);
-            check("fx_vec2_neg", Same(mr, nr));
+            var nr = Native.fx_math_vec2_neg(a0);
+            check("fx_math_vec2_neg", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var mr = a0.Norm();
-            var nr = Native.fx_vec2_norm(a0);
-            check("fx_vec2_norm", Same(mr, nr));
+            var nr = Native.fx_math_vec2_norm(a0);
+            check("fx_math_vec2_norm", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var mr = a0.Perp();
-            var nr = Native.fx_vec2_perp(a0);
-            check("fx_vec2_perp", Same(mr, nr));
+            var nr = Native.fx_math_vec2_perp(a0);
+            check("fx_math_vec2_perp", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.F();
             var mr = a0.Scale(a1);
-            var nr = Native.fx_vec2_scale(a0, a1);
-            check("fx_vec2_scale", Same(mr, nr));
+            var nr = Native.fx_math_vec2_scale(a0, a1);
+            check("fx_math_vec2_scale", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var mr = Vec2.Splat(a0);
-            var nr = Native.fx_vec2_splat(a0);
-            check("fx_vec2_splat", Same(mr, nr));
+            var nr = Native.fx_math_vec2_splat(a0);
+            check("fx_math_vec2_splat", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             var a1 = R.Vec2();
             var mr = a0.Sub(a1);
-            var nr = Native.fx_vec2_sub(a0, a1);
-            check("fx_vec2_sub", Same(mr, nr));
+            var nr = Native.fx_math_vec2_sub(a0, a1);
+            check("fx_math_vec2_sub", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec2();
             Vec2 n1;
             var mr = a0.TryNorm(out var m1);
-            var nr = Native.fx_vec2_try_norm(a0, &n1) != 0;
-            check("fx_vec2_try_norm", mr == nr && (mr is bool okr && !okr || Same(m1, n1)));
+            var nr = Native.fx_math_vec2_try_norm(a0, &n1) != 0;
+            check("fx_math_vec2_try_norm", mr == nr && (mr is bool okr && !okr || Same(m1, n1)));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var mr = a0.Abs();
-            var nr = Native.fx_vec3_abs(a0);
-            check("fx_vec3_abs", Same(mr, nr));
+            var nr = Native.fx_math_vec3_abs(a0);
+            check("fx_math_vec3_abs", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Add(a1);
-            var nr = Native.fx_vec3_add(a0, a1);
-            check("fx_vec3_add", Same(mr, nr));
+            var nr = Native.fx_math_vec3_add(a0, a1);
+            check("fx_math_vec3_add", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -408,70 +408,70 @@ static unsafe partial class Checks
             var a1 = R.Vec3();
             var a2 = R.Vec3();
             var mr = a0.Clamp(a1, a2);
-            var nr = Native.fx_vec3_clamp(a0, a1, a2);
-            check("fx_vec3_clamp", Same(mr, nr));
+            var nr = Native.fx_math_vec3_clamp(a0, a1, a2);
+            check("fx_math_vec3_clamp", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Cross(a1);
-            var nr = Native.fx_vec3_cross(a0, a1);
-            check("fx_vec3_cross", Same(mr, nr));
+            var nr = Native.fx_math_vec3_cross(a0, a1);
+            check("fx_math_vec3_cross", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Dist(a1);
-            var nr = Native.fx_vec3_dist(a0, a1);
-            check("fx_vec3_dist", Same(mr, nr));
+            var nr = Native.fx_math_vec3_dist(a0, a1);
+            check("fx_math_vec3_dist", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.DistSq(a1);
-            var nr = Native.fx_vec3_dist_sq(a0, a1);
-            check("fx_vec3_dist_sq", Same(mr, nr));
+            var nr = Native.fx_math_vec3_dist_sq(a0, a1);
+            check("fx_math_vec3_dist_sq", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Div(a1);
-            var nr = Native.fx_vec3_div(a0, a1);
-            check("fx_vec3_div", Same(mr, nr));
+            var nr = Native.fx_math_vec3_div(a0, a1);
+            check("fx_math_vec3_div", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Dot(a1);
-            var nr = Native.fx_vec3_dot(a0, a1);
-            check("fx_vec3_dot", Same(mr, nr));
+            var nr = Native.fx_math_vec3_dot(a0, a1);
+            check("fx_math_vec3_dot", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Eql(a1);
-            var nr = Native.fx_vec3_eql(a0, a1) != 0;
-            check("fx_vec3_eql", mr == nr);
+            var nr = Native.fx_math_vec3_eql(a0, a1) != 0;
+            check("fx_math_vec3_eql", mr == nr);
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var mr = a0.Len();
-            var nr = Native.fx_vec3_len(a0);
-            check("fx_vec3_len", Same(mr, nr));
+            var nr = Native.fx_math_vec3_len(a0);
+            check("fx_math_vec3_len", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var mr = a0.LenSq();
-            var nr = Native.fx_vec3_len_sq(a0);
-            check("fx_vec3_len_sq", Same(mr, nr));
+            var nr = Native.fx_math_vec3_len_sq(a0);
+            check("fx_math_vec3_len_sq", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -479,8 +479,8 @@ static unsafe partial class Checks
             var a1 = R.Vec3();
             var a2 = R.F();
             var mr = a0.Lerp(a1, a2);
-            var nr = Native.fx_vec3_lerp(a0, a1, a2);
-            check("fx_vec3_lerp", Same(mr, nr));
+            var nr = Native.fx_math_vec3_lerp(a0, a1, a2);
+            check("fx_math_vec3_lerp", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -488,32 +488,32 @@ static unsafe partial class Checks
             var a1 = R.F();
             var a2 = R.F();
             var mr = Vec3.Make(a0, a1, a2);
-            var nr = Native.fx_vec3_make(a0, a1, a2);
-            check("fx_vec3_make", Same(mr, nr));
+            var nr = Native.fx_math_vec3_make(a0, a1, a2);
+            check("fx_math_vec3_make", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Max(a1);
-            var nr = Native.fx_vec3_max(a0, a1);
-            check("fx_vec3_max", Same(mr, nr));
+            var nr = Native.fx_math_vec3_max(a0, a1);
+            check("fx_math_vec3_max", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Min(a1);
-            var nr = Native.fx_vec3_min(a0, a1);
-            check("fx_vec3_min", Same(mr, nr));
+            var nr = Native.fx_math_vec3_min(a0, a1);
+            check("fx_math_vec3_min", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Mul(a1);
-            var nr = Native.fx_vec3_mul(a0, a1);
-            check("fx_vec3_mul", Same(mr, nr));
+            var nr = Native.fx_math_vec3_mul(a0, a1);
+            check("fx_math_vec3_mul", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -521,68 +521,68 @@ static unsafe partial class Checks
             var a1 = R.Vec3();
             var a2 = R.F();
             var mr = a0.MulAdd(a1, a2);
-            var nr = Native.fx_vec3_mul_add(a0, a1, a2);
-            check("fx_vec3_mul_add", Same(mr, nr));
+            var nr = Native.fx_math_vec3_mul_add(a0, a1, a2);
+            check("fx_math_vec3_mul_add", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var mr = a0.Neg();
-            var nr = Native.fx_vec3_neg(a0);
-            check("fx_vec3_neg", Same(mr, nr));
+            var nr = Native.fx_math_vec3_neg(a0);
+            check("fx_math_vec3_neg", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var mr = a0.Norm();
-            var nr = Native.fx_vec3_norm(a0);
-            check("fx_vec3_norm", Same(mr, nr));
+            var nr = Native.fx_math_vec3_norm(a0);
+            check("fx_math_vec3_norm", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.F();
             var mr = a0.Scale(a1);
-            var nr = Native.fx_vec3_scale(a0, a1);
-            check("fx_vec3_scale", Same(mr, nr));
+            var nr = Native.fx_math_vec3_scale(a0, a1);
+            check("fx_math_vec3_scale", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var mr = Vec3.Splat(a0);
-            var nr = Native.fx_vec3_splat(a0);
-            check("fx_vec3_splat", Same(mr, nr));
+            var nr = Native.fx_math_vec3_splat(a0);
+            check("fx_math_vec3_splat", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.Vec3();
             var mr = a0.Sub(a1);
-            var nr = Native.fx_vec3_sub(a0, a1);
-            check("fx_vec3_sub", Same(mr, nr));
+            var nr = Native.fx_math_vec3_sub(a0, a1);
+            check("fx_math_vec3_sub", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             Vec3 n1;
             var mr = a0.TryNorm(out var m1);
-            var nr = Native.fx_vec3_try_norm(a0, &n1) != 0;
-            check("fx_vec3_try_norm", mr == nr && (mr is bool okr && !okr || Same(m1, n1)));
+            var nr = Native.fx_math_vec3_try_norm(a0, &n1) != 0;
+            check("fx_math_vec3_try_norm", mr == nr && (mr is bool okr && !okr || Same(m1, n1)));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var mr = a0.Abs();
-            var nr = Native.fx_vec4_abs(a0);
-            check("fx_vec4_abs", Same(mr, nr));
+            var nr = Native.fx_math_vec4_abs(a0);
+            check("fx_math_vec4_abs", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Add(a1);
-            var nr = Native.fx_vec4_add(a0, a1);
-            check("fx_vec4_add", Same(mr, nr));
+            var nr = Native.fx_math_vec4_add(a0, a1);
+            check("fx_math_vec4_add", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -590,70 +590,70 @@ static unsafe partial class Checks
             var a1 = R.Vec4();
             var a2 = R.Vec4();
             var mr = a0.Clamp(a1, a2);
-            var nr = Native.fx_vec4_clamp(a0, a1, a2);
-            check("fx_vec4_clamp", Same(mr, nr));
+            var nr = Native.fx_math_vec4_clamp(a0, a1, a2);
+            check("fx_math_vec4_clamp", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Dist(a1);
-            var nr = Native.fx_vec4_dist(a0, a1);
-            check("fx_vec4_dist", Same(mr, nr));
+            var nr = Native.fx_math_vec4_dist(a0, a1);
+            check("fx_math_vec4_dist", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.DistSq(a1);
-            var nr = Native.fx_vec4_dist_sq(a0, a1);
-            check("fx_vec4_dist_sq", Same(mr, nr));
+            var nr = Native.fx_math_vec4_dist_sq(a0, a1);
+            check("fx_math_vec4_dist_sq", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Div(a1);
-            var nr = Native.fx_vec4_div(a0, a1);
-            check("fx_vec4_div", Same(mr, nr));
+            var nr = Native.fx_math_vec4_div(a0, a1);
+            check("fx_math_vec4_div", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Dot(a1);
-            var nr = Native.fx_vec4_dot(a0, a1);
-            check("fx_vec4_dot", Same(mr, nr));
+            var nr = Native.fx_math_vec4_dot(a0, a1);
+            check("fx_math_vec4_dot", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Eql(a1);
-            var nr = Native.fx_vec4_eql(a0, a1) != 0;
-            check("fx_vec4_eql", mr == nr);
+            var nr = Native.fx_math_vec4_eql(a0, a1) != 0;
+            check("fx_math_vec4_eql", mr == nr);
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec3();
             var a1 = R.F();
             var mr = Vec4.FromVec3(a0, a1);
-            var nr = Native.fx_vec4_from_vec3(a0, a1);
-            check("fx_vec4_from_vec3", Same(mr, nr));
+            var nr = Native.fx_math_vec4_from_vec3(a0, a1);
+            check("fx_math_vec4_from_vec3", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var mr = a0.Len();
-            var nr = Native.fx_vec4_len(a0);
-            check("fx_vec4_len", Same(mr, nr));
+            var nr = Native.fx_math_vec4_len(a0);
+            check("fx_math_vec4_len", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var mr = a0.LenSq();
-            var nr = Native.fx_vec4_len_sq(a0);
-            check("fx_vec4_len_sq", Same(mr, nr));
+            var nr = Native.fx_math_vec4_len_sq(a0);
+            check("fx_math_vec4_len_sq", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -661,8 +661,8 @@ static unsafe partial class Checks
             var a1 = R.Vec4();
             var a2 = R.F();
             var mr = a0.Lerp(a1, a2);
-            var nr = Native.fx_vec4_lerp(a0, a1, a2);
-            check("fx_vec4_lerp", Same(mr, nr));
+            var nr = Native.fx_math_vec4_lerp(a0, a1, a2);
+            check("fx_math_vec4_lerp", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -671,32 +671,32 @@ static unsafe partial class Checks
             var a2 = R.F();
             var a3 = R.F();
             var mr = Vec4.Make(a0, a1, a2, a3);
-            var nr = Native.fx_vec4_make(a0, a1, a2, a3);
-            check("fx_vec4_make", Same(mr, nr));
+            var nr = Native.fx_math_vec4_make(a0, a1, a2, a3);
+            check("fx_math_vec4_make", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Max(a1);
-            var nr = Native.fx_vec4_max(a0, a1);
-            check("fx_vec4_max", Same(mr, nr));
+            var nr = Native.fx_math_vec4_max(a0, a1);
+            check("fx_math_vec4_max", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Min(a1);
-            var nr = Native.fx_vec4_min(a0, a1);
-            check("fx_vec4_min", Same(mr, nr));
+            var nr = Native.fx_math_vec4_min(a0, a1);
+            check("fx_math_vec4_min", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Mul(a1);
-            var nr = Native.fx_vec4_mul(a0, a1);
-            check("fx_vec4_mul", Same(mr, nr));
+            var nr = Native.fx_math_vec4_mul(a0, a1);
+            check("fx_math_vec4_mul", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
@@ -704,60 +704,60 @@ static unsafe partial class Checks
             var a1 = R.Vec4();
             var a2 = R.F();
             var mr = a0.MulAdd(a1, a2);
-            var nr = Native.fx_vec4_mul_add(a0, a1, a2);
-            check("fx_vec4_mul_add", Same(mr, nr));
+            var nr = Native.fx_math_vec4_mul_add(a0, a1, a2);
+            check("fx_math_vec4_mul_add", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var mr = a0.Neg();
-            var nr = Native.fx_vec4_neg(a0);
-            check("fx_vec4_neg", Same(mr, nr));
+            var nr = Native.fx_math_vec4_neg(a0);
+            check("fx_math_vec4_neg", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var mr = a0.Norm();
-            var nr = Native.fx_vec4_norm(a0);
-            check("fx_vec4_norm", Same(mr, nr));
+            var nr = Native.fx_math_vec4_norm(a0);
+            check("fx_math_vec4_norm", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.F();
             var mr = a0.Scale(a1);
-            var nr = Native.fx_vec4_scale(a0, a1);
-            check("fx_vec4_scale", Same(mr, nr));
+            var nr = Native.fx_math_vec4_scale(a0, a1);
+            check("fx_math_vec4_scale", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.F();
             var mr = Vec4.Splat(a0);
-            var nr = Native.fx_vec4_splat(a0);
-            check("fx_vec4_splat", Same(mr, nr));
+            var nr = Native.fx_math_vec4_splat(a0);
+            check("fx_math_vec4_splat", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var a1 = R.Vec4();
             var mr = a0.Sub(a1);
-            var nr = Native.fx_vec4_sub(a0, a1);
-            check("fx_vec4_sub", Same(mr, nr));
+            var nr = Native.fx_math_vec4_sub(a0, a1);
+            check("fx_math_vec4_sub", Same(mr, nr));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             Vec4 n1;
             var mr = a0.TryNorm(out var m1);
-            var nr = Native.fx_vec4_try_norm(a0, &n1) != 0;
-            check("fx_vec4_try_norm", mr == nr && (mr is bool okr && !okr || Same(m1, n1)));
+            var nr = Native.fx_math_vec4_try_norm(a0, &n1) != 0;
+            check("fx_math_vec4_try_norm", mr == nr && (mr is bool okr && !okr || Same(m1, n1)));
         }
         for (var k = 0; k < 2000; k++)
         {
             var a0 = R.Vec4();
             var mr = a0.Xyz();
-            var nr = Native.fx_vec4_xyz(a0);
-            check("fx_vec4_xyz", Same(mr, nr));
+            var nr = Native.fx_math_vec4_xyz(a0);
+            check("fx_math_vec4_xyz", Same(mr, nr));
         }
     }
 }

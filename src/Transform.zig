@@ -85,7 +85,7 @@ pub inline fn fromUniformScale(s: f32) Transform {
 /// any one of the three axes would do, and there is no way to tell from the
 /// matrix which one was meant.
 pub fn fromMat4(m: Mat4) Transform {
-    return fxAs(Transform, fxCall(fxc.fx_transform_from_mat4, .{m}));
+    return fxAs(Transform, fxCall(fxc.fx_math_transform_from_mat4, .{m}));
 }
 
 // -------------------------------------------------------------------------
@@ -94,30 +94,30 @@ pub fn fromMat4(m: Mat4) Transform {
 
 /// Scale, then rotate, then translate - as one matrix.
 pub fn toMat4(self: Transform) Mat4 {
-    return fxAs(Mat4, fxCall(fxc.fx_transform_to_mat4, .{self}));
+    return fxAs(Mat4, fxCall(fxc.fx_math_transform_to_mat4, .{self}));
 }
 
 /// The rotation and scale without the translation.
 pub fn toMat3(self: Transform) Mat3 {
-    return fxAs(Mat3, fxCall(fxc.fx_transform_to_mat3, .{self}));
+    return fxAs(Mat3, fxCall(fxc.fx_math_transform_to_mat3, .{self}));
 }
 
 /// A point, moved into this transform's space. The same as
 /// `toMat4().mulPoint(p)`, without building the matrix.
 pub inline fn apply(self: Transform, p: Vec3) Vec3 {
-    return fxAs(Vec3, fxCall(fxc.fx_transform_apply, .{ self, p }));
+    return fxAs(Vec3, fxCall(fxc.fx_math_transform_apply, .{ self, p }));
 }
 
 /// A direction: scaled and turned, but not moved.
 pub inline fn applyDir(self: Transform, d: Vec3) Vec3 {
-    return fxAs(Vec3, fxCall(fxc.fx_transform_apply_dir, .{ self, d }));
+    return fxAs(Vec3, fxCall(fxc.fx_math_transform_apply_dir, .{ self, d }));
 }
 
 /// The other way: a point in this transform's space, back out into the one
 /// it sits in. Exact for any scale, including a non-uniform one, because it
 /// undoes the three steps in turn rather than composing a transform.
 pub fn applyInverse(self: Transform, p: Vec3) Vec3 {
-    return fxAs(Vec3, fxCall(fxc.fx_transform_apply_inverse, .{ self, p }));
+    return fxAs(Vec3, fxCall(fxc.fx_math_transform_apply_inverse, .{ self, p }));
 }
 
 // -------------------------------------------------------------------------
@@ -131,7 +131,7 @@ pub fn applyInverse(self: Transform, p: Vec3) Vec3 {
 /// carries a shear that a `Transform` has nowhere to keep, and this is the
 /// nearest transform to it. For the general answer, multiply the matrices.
 pub fn mul(a: Transform, b: Transform) Transform {
-    return fxAs(Transform, fxCall(fxc.fx_transform_mul, .{ a, b }));
+    return fxAs(Transform, fxCall(fxc.fx_math_transform_mul, .{ a, b }));
 }
 
 /// The transform that undoes this one.
@@ -141,14 +141,14 @@ pub fn mul(a: Transform, b: Transform) Transform {
 /// `applyInverse` is exact whatever the scale, and is what to use to move one
 /// point back.
 pub fn inverse(self: Transform) Transform {
-    return fxAs(Transform, fxCall(fxc.fx_transform_inverse, .{self}));
+    return fxAs(Transform, fxCall(fxc.fx_math_transform_inverse, .{self}));
 }
 
 /// This transform expressed relative to another: the transform which, applied
 /// after `parent`, gives this one back. What a scene graph does when a thing
 /// changes parent and must not appear to move.
 pub fn relativeTo(self: Transform, parent: Transform) Transform {
-    return fxAs(Transform, fxCall(fxc.fx_transform_relative_to, .{ self, parent }));
+    return fxAs(Transform, fxCall(fxc.fx_math_transform_relative_to, .{ self, parent }));
 }
 
 // -------------------------------------------------------------------------
@@ -165,7 +165,7 @@ pub inline fn translated(self: Transform, delta: Vec3) Transform {
 /// Moved by `delta`, in its own space - so "forward" means the way it is
 /// actually facing.
 pub fn movedLocally(self: Transform, delta: Vec3) Transform {
-    return fxAs(Transform, fxCall(fxc.fx_transform_moved_locally, .{ self, delta }));
+    return fxAs(Transform, fxCall(fxc.fx_math_transform_moved_locally, .{ self, delta }));
 }
 
 /// Turned by `q`, about its own origin.
@@ -214,7 +214,7 @@ pub inline fn back(self: Transform) Vec3 {
 /// target in the same place as the transform leaves the rotation alone,
 /// because there is no direction to face.
 pub fn facing(self: Transform, target: Vec3, up_hint: Vec3) Transform {
-    return fxAs(Transform, fxCall(fxc.fx_transform_facing, .{ self, target, up_hint }));
+    return fxAs(Transform, fxCall(fxc.fx_math_transform_facing, .{ self, target, up_hint }));
 }
 
 // -------------------------------------------------------------------------
@@ -227,14 +227,14 @@ pub fn facing(self: Transform, target: Vec3, up_hint: Vec3) Transform {
 /// This is the whole reason not to store a matrix. Halfway between two
 /// matrices is a shear; halfway between two transforms is a pose.
 pub fn lerp(a: Transform, b: Transform, t: f32) Transform {
-    return fxAs(Transform, fxCall(fxc.fx_transform_lerp, .{ a, b, t }));
+    return fxAs(Transform, fxCall(fxc.fx_math_transform_lerp, .{ a, b, t }));
 }
 
 /// The cheaper interpolation: `nlerp` for the rotation rather than `slerp`.
 /// For two poses one animation frame apart, which is every pose an animation
 /// system blends, the difference cannot be seen.
 pub fn lerpFast(a: Transform, b: Transform, t: f32) Transform {
-    return fxAs(Transform, fxCall(fxc.fx_transform_lerp_fast, .{ a, b, t }));
+    return fxAs(Transform, fxCall(fxc.fx_math_transform_lerp_fast, .{ a, b, t }));
 }
 
 // -------------------------------------------------------------------------
@@ -242,21 +242,21 @@ pub fn lerpFast(a: Transform, b: Transform, t: f32) Transform {
 // -------------------------------------------------------------------------
 
 pub fn eql(a: Transform, b: Transform) bool {
-    return fxCall(fxc.fx_transform_eql, .{ a, b });
+    return fxCall(fxc.fx_math_transform_eql, .{ a, b });
 }
 
 pub fn approxEql(a: Transform, b: Transform) bool {
-    return fxCall(fxc.fx_transform_approx_eql, .{ a, b });
+    return fxCall(fxc.fx_math_transform_approx_eql, .{ a, b });
 }
 
 pub fn isFinite(self: Transform) bool {
-    return fxCall(fxc.fx_transform_is_finite, .{self});
+    return fxCall(fxc.fx_math_transform_is_finite, .{self});
 }
 
 /// Is the scale the same on all three axes? The question `mul` and `inverse`
 /// are exact under.
 pub fn hasUniformScale(self: Transform) bool {
-    return fxCall(fxc.fx_transform_has_uniform_scale, .{self});
+    return fxCall(fxc.fx_math_transform_has_uniform_scale, .{self});
 }
 
 pub fn format(self: Transform, w: *std.Io.Writer) std.Io.Writer.Error!void {

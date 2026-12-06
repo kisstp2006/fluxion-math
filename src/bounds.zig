@@ -88,97 +88,97 @@ pub const Aabb = extern struct {
     /// From the middle and the half-width on each axis - which is how a box
     /// is usually described, and never how it is stored.
     pub inline fn fromCenterExtents(centre: Vec3, half_size: Vec3) Aabb {
-        return fxAs(Aabb, fxCall(fxc.fx_aabb_from_center_extents, .{ centre, half_size }));
+        return fxAs(Aabb, fxCall(fxc.fx_math_aabb_from_center_extents, .{ centre, half_size }));
     }
 
     /// The smallest box holding all of them. An empty slice gives `empty`.
     pub fn fromPoints(points: []const Vec3) Aabb {
-        return fxAs(Aabb, fxc.fx_aabb_from_points(@ptrCast(points.ptr), points.len));
+        return fxAs(Aabb, fxc.fx_math_aabb_from_points(@ptrCast(points.ptr), points.len));
     }
 
     pub inline fn center(self: Aabb) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_aabb_center, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_aabb_center, .{self}));
     }
 
     /// Half the width on each axis.
     pub inline fn extents(self: Aabb) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_aabb_extents, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_aabb_extents, .{self}));
     }
 
     /// The full width on each axis.
     pub inline fn size(self: Aabb) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_aabb_size, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_aabb_size, .{self}));
     }
 
     /// Nothing in it: `empty`, or any box whose corners have crossed over.
     pub fn isEmpty(self: Aabb) bool {
-        return fxCall(fxc.fx_aabb_is_empty, .{self});
+        return fxCall(fxc.fx_math_aabb_is_empty, .{self});
     }
 
     pub fn volume(self: Aabb) f32 {
-        return fxCall(fxc.fx_aabb_volume, .{self});
+        return fxCall(fxc.fx_math_aabb_volume, .{self});
     }
 
     /// The area of the six faces - what a bounding volume hierarchy is built
     /// to make small, because it is proportional to the chance a ray hits it.
     pub fn surfaceArea(self: Aabb) f32 {
-        return fxCall(fxc.fx_aabb_surface_area, .{self});
+        return fxCall(fxc.fx_math_aabb_surface_area, .{self});
     }
 
     /// The eight corners, in the order the bits of the index give: bit 0 is
     /// x, bit 1 is y, bit 2 is z, set meaning `max`.
     pub fn corners(self: Aabb) [8]Vec3 {
         var out: [8]Vec3 = undefined;
-        fxCall(fxc.fx_aabb_corners, .{ self, &out });
+        fxCall(fxc.fx_math_aabb_corners, .{ self, &out });
         return out;
     }
 
     pub fn contains(self: Aabb, p: Vec3) bool {
-        return fxCall(fxc.fx_aabb_contains, .{ self, p });
+        return fxCall(fxc.fx_math_aabb_contains, .{ self, p });
     }
 
     pub fn containsAabb(self: Aabb, other: Aabb) bool {
-        return fxCall(fxc.fx_aabb_contains_aabb, .{ self, other });
+        return fxCall(fxc.fx_math_aabb_contains_aabb, .{ self, other });
     }
 
     /// Do they overlap? Touching exactly counts.
     pub fn intersects(a: Aabb, b: Aabb) bool {
-        return fxCall(fxc.fx_aabb_intersects, .{ a, b });
+        return fxCall(fxc.fx_math_aabb_intersects, .{ a, b });
     }
 
     /// The smallest box holding this one and that point.
     pub inline fn expand(self: Aabb, p: Vec3) Aabb {
-        return fxAs(Aabb, fxCall(fxc.fx_aabb_expand, .{ self, p }));
+        return fxAs(Aabb, fxCall(fxc.fx_math_aabb_expand, .{ self, p }));
     }
 
     /// Grown by `amount` on every side.
     pub inline fn grow(self: Aabb, amount: f32) Aabb {
-        return fxAs(Aabb, fxCall(fxc.fx_aabb_grow, .{ self, amount }));
+        return fxAs(Aabb, fxCall(fxc.fx_math_aabb_grow, .{ self, amount }));
     }
 
     /// The smallest box holding both.
     pub inline fn unionWith(a: Aabb, b: Aabb) Aabb {
-        return fxAs(Aabb, fxCall(fxc.fx_aabb_union, .{ a, b }));
+        return fxAs(Aabb, fxCall(fxc.fx_math_aabb_union, .{ a, b }));
     }
 
     /// The part they share, which is `isEmpty` where they do not meet.
     pub inline fn intersection(a: Aabb, b: Aabb) Aabb {
-        return fxAs(Aabb, fxCall(fxc.fx_aabb_intersection, .{ a, b }));
+        return fxAs(Aabb, fxCall(fxc.fx_math_aabb_intersection, .{ a, b }));
     }
 
     /// The point of the box nearest `p` - which is `p` itself when `p` is
     /// inside.
     pub inline fn closestPoint(self: Aabb, p: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_aabb_closest_point, .{ self, p }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_aabb_closest_point, .{ self, p }));
     }
 
     /// How far `p` is from the box, and zero when it is inside.
     pub inline fn distance(self: Aabb, p: Vec3) f32 {
-        return fxCall(fxc.fx_aabb_distance, .{ self, p });
+        return fxCall(fxc.fx_math_aabb_distance, .{ self, p });
     }
 
     pub inline fn distanceSq(self: Aabb, p: Vec3) f32 {
-        return fxCall(fxc.fx_aabb_distance_sq, .{ self, p });
+        return fxCall(fxc.fx_math_aabb_distance_sq, .{ self, p });
     }
 
     /// The box around the transformed box.
@@ -189,15 +189,15 @@ pub const Aabb = extern struct {
     /// repeatedly through a chain inflates. Transform the points and rebuild
     /// where that matters.
     pub fn transformed(self: Aabb, m: Mat4) Aabb {
-        return fxAs(Aabb, fxCall(fxc.fx_aabb_transformed, .{ self, m }));
+        return fxAs(Aabb, fxCall(fxc.fx_math_aabb_transformed, .{ self, m }));
     }
 
     pub fn eql(a: Aabb, b: Aabb) bool {
-        return fxCall(fxc.fx_aabb_eql, .{ a, b });
+        return fxCall(fxc.fx_math_aabb_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Aabb, b: Aabb) bool {
-        return fxCall(fxc.fx_aabb_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_aabb_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Aabb, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -235,33 +235,33 @@ pub const Sphere = extern struct {
     /// the distance to the furthest point, which is within a few per cent and
     /// is one pass.
     pub fn fromPoints(points: []const Vec3) Sphere {
-        return fxAs(Sphere, fxc.fx_sphere_from_points(@ptrCast(points.ptr), points.len));
+        return fxAs(Sphere, fxc.fx_math_sphere_from_points(@ptrCast(points.ptr), points.len));
     }
 
     /// The sphere around a box.
     pub fn fromAabb(box: Aabb) Sphere {
-        return fxAs(Sphere, fxCall(fxc.fx_sphere_from_aabb, .{box}));
+        return fxAs(Sphere, fxCall(fxc.fx_math_sphere_from_aabb, .{box}));
     }
 
     /// The box around this sphere.
     pub fn aabb(self: Sphere) Aabb {
-        return fxAs(Aabb, fxCall(fxc.fx_sphere_aabb, .{self}));
+        return fxAs(Aabb, fxCall(fxc.fx_math_sphere_aabb, .{self}));
     }
 
     pub inline fn isEmpty(self: Sphere) bool {
-        return fxCall(fxc.fx_sphere_is_empty, .{self});
+        return fxCall(fxc.fx_math_sphere_is_empty, .{self});
     }
 
     pub inline fn contains(self: Sphere, p: Vec3) bool {
-        return fxCall(fxc.fx_sphere_contains, .{ self, p });
+        return fxCall(fxc.fx_math_sphere_contains, .{ self, p });
     }
 
     pub fn containsSphere(self: Sphere, other: Sphere) bool {
-        return fxCall(fxc.fx_sphere_contains_sphere, .{ self, other });
+        return fxCall(fxc.fx_math_sphere_contains_sphere, .{ self, other });
     }
 
     pub fn intersects(a: Sphere, b: Sphere) bool {
-        return fxCall(fxc.fx_sphere_intersects, .{ a, b });
+        return fxCall(fxc.fx_math_sphere_intersects, .{ a, b });
     }
 
     /// Sphere against box, which is a distance to the box's nearest point.
@@ -272,11 +272,11 @@ pub const Sphere = extern struct {
 
     /// The point on or in the sphere nearest `p`.
     pub fn closestPoint(self: Sphere, p: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_sphere_closest_point, .{ self, p }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_sphere_closest_point, .{ self, p }));
     }
 
     pub inline fn distance(self: Sphere, p: Vec3) f32 {
-        return fxCall(fxc.fx_sphere_distance, .{ self, p });
+        return fxCall(fxc.fx_math_sphere_distance, .{ self, p });
     }
 
     /// Moved and scaled by a matrix.
@@ -285,15 +285,15 @@ pub const Sphere = extern struct {
     /// cannot hold, so the radius takes the largest of the three scales - a
     /// sphere that still contains the shape, and is loose on the other axes.
     pub fn transformed(self: Sphere, m: Mat4) Sphere {
-        return fxAs(Sphere, fxCall(fxc.fx_sphere_transformed, .{ self, m }));
+        return fxAs(Sphere, fxCall(fxc.fx_math_sphere_transformed, .{ self, m }));
     }
 
     pub fn eql(a: Sphere, b: Sphere) bool {
-        return fxCall(fxc.fx_sphere_eql, .{ a, b });
+        return fxCall(fxc.fx_math_sphere_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Sphere, b: Sphere) bool {
-        return fxCall(fxc.fx_sphere_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_sphere_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Sphere, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -320,51 +320,51 @@ pub const Plane = extern struct {
 
     /// Through `point`, facing along `normal`.
     pub fn fromPointNormal(point: Vec3, normal: Vec3) Plane {
-        return fxAs(Plane, fxCall(fxc.fx_plane_from_point_normal, .{ point, normal }));
+        return fxAs(Plane, fxCall(fxc.fx_math_plane_from_point_normal, .{ point, normal }));
     }
 
     /// Through three points, facing the side they are wound anticlockwise
     /// from - the same winding as a front face. Three points on a line name
     /// no plane, and give a normal of zero.
     pub fn fromPoints(a: Vec3, b: Vec3, c: Vec3) Plane {
-        return fxAs(Plane, fxCall(fxc.fx_plane_from_points, .{ a, b, c }));
+        return fxAs(Plane, fxCall(fxc.fx_math_plane_from_points, .{ a, b, c }));
     }
 
     /// The same plane with a unit normal, which is what `distance` needs to
     /// be a distance rather than a number that is merely the right sign.
     pub fn normalized(self: Plane) Plane {
-        return fxAs(Plane, fxCall(fxc.fx_plane_normalized, .{self}));
+        return fxAs(Plane, fxCall(fxc.fx_math_plane_normalized, .{self}));
     }
 
     /// How far `p` is in front of the plane: positive in front, negative
     /// behind, zero on it.
     pub inline fn distance(self: Plane, p: Vec3) f32 {
-        return fxCall(fxc.fx_plane_distance, .{ self, p });
+        return fxCall(fxc.fx_math_plane_distance, .{ self, p });
     }
 
     /// Which side `p` is on, with a tolerance so that a point which should be
     /// on the plane is not reported as being a hair in front of it.
     pub fn classify(self: Plane, p: Vec3, tolerance: f32) enum { front, back, on } {
-        return @fromBackingInt(@intCast(fxCall(fxc.fx_plane_classify, .{ self, p, tolerance })));
+        return @fromBackingInt(@intCast(fxCall(fxc.fx_math_plane_classify, .{ self, p, tolerance })));
     }
 
     /// `p` moved onto the plane, along the normal.
     pub inline fn project(self: Plane, p: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_plane_project, .{ self, p }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_plane_project, .{ self, p }));
     }
 
     /// `p` mirrored through the plane.
     pub inline fn reflectPoint(self: Plane, p: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_plane_reflect_point, .{ self, p }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_plane_reflect_point, .{ self, p }));
     }
 
     /// Facing the other way, describing the same flat surface.
     pub inline fn flipped(self: Plane) Plane {
-        return fxAs(Plane, fxCall(fxc.fx_plane_flipped, .{self}));
+        return fxAs(Plane, fxCall(fxc.fx_math_plane_flipped, .{self}));
     }
 
     pub fn approxEql(a: Plane, b: Plane) bool {
-        return fxCall(fxc.fx_plane_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_plane_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Plane, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -404,12 +404,12 @@ pub const Ray = extern struct {
     /// Normalises the direction, which is what every distance here is
     /// measured in.
     pub fn init(origin: Vec3, direction: Vec3) Ray {
-        return fxAs(Ray, fxCall(fxc.fx_ray_make, .{ origin, direction }));
+        return fxAs(Ray, fxCall(fxc.fx_math_ray_make, .{ origin, direction }));
     }
 
     /// From one place towards another.
     pub fn between(from: Vec3, to: Vec3) Ray {
-        return fxAs(Ray, fxCall(fxc.fx_ray_between, .{ from, to }));
+        return fxAs(Ray, fxCall(fxc.fx_math_ray_between, .{ from, to }));
     }
 
     /// The point `t` along the ray.
@@ -419,25 +419,25 @@ pub const Ray = extern struct {
 
     /// The point on the ray nearest `p`. Never behind the origin.
     pub fn closestPoint(self: Ray, p: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_ray_closest_point, .{ self, p }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_ray_closest_point, .{ self, p }));
     }
 
     pub inline fn distance(self: Ray, p: Vec3) f32 {
-        return fxCall(fxc.fx_ray_distance, .{ self, p });
+        return fxCall(fxc.fx_math_ray_distance, .{ self, p });
     }
 
     /// Where the ray meets the plane, or nothing where it runs parallel to it
     /// or points away.
     pub fn intersectPlane(self: Ray, plane: Plane) ?f32 {
         var out: f32 = undefined;
-        if (!fxCall(fxc.fx_ray_intersect_plane, .{ self, plane, &out })) return null;
+        if (!fxCall(fxc.fx_math_ray_intersect_plane, .{ self, plane, &out })) return null;
         return out;
     }
 
     /// Where the ray enters the sphere, or zero if it starts inside one.
     pub fn intersectSphere(self: Ray, sphere: Sphere) ?f32 {
         var out: f32 = undefined;
-        if (!fxCall(fxc.fx_ray_intersect_sphere, .{ self, sphere, &out })) return null;
+        if (!fxCall(fxc.fx_math_ray_intersect_sphere, .{ self, sphere, &out })) return null;
         return out;
     }
 
@@ -445,15 +445,15 @@ pub const Ray = extern struct {
     /// inside one.
     pub fn intersectAabb(self: Ray, box: Aabb) ?f32 {
         var out: f32 = undefined;
-        if (!fxCall(fxc.fx_ray_intersect_aabb, .{ self, box, &out })) return null;
+        if (!fxCall(fxc.fx_math_ray_intersect_aabb, .{ self, box, &out })) return null;
         return out;
     }
 
     /// Where the ray meets the triangle, by Moller-Trumbore - which finds the
     /// barycentric coordinates on the way, and so never builds the plane.
     pub fn intersectTriangle(self: Ray, a: Vec3, b: Vec3, c: Vec3) ?TriangleHit {
-        var hit: fxc.fx_triangle_hit = undefined;
-        if (!fxCall(fxc.fx_ray_intersect_triangle, .{ self, a, b, c, &hit })) return null;
+        var hit: fxc.fx_math_triangle_hit = undefined;
+        if (!fxCall(fxc.fx_math_ray_intersect_triangle, .{ self, a, b, c, &hit })) return null;
         return .{ .t = hit.t, .u = hit.u, .v = hit.v, .front_facing = hit.front_facing };
     }
 
@@ -474,12 +474,12 @@ pub const Ray = extern struct {
         clip: proj.Clip,
     ) ?Ray {
         var out: Ray = undefined;
-        if (!fxCall(fxc.fx_ray_through_pixel, .{ inverse_view_proj, pixel, width, height, clip.toC(), &out })) return null;
+        if (!fxCall(fxc.fx_math_ray_through_pixel, .{ inverse_view_proj, pixel, width, height, clip.toC(), &out })) return null;
         return out;
     }
 
     pub fn approxEql(a: Ray, b: Ray) bool {
-        return fxCall(fxc.fx_ray_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_ray_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Ray, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -523,7 +523,7 @@ pub const Frustum = extern struct {
     /// about. The six planes still bound the same volume and every test here
     /// is unaffected; it matters only if you read one out by name.
     pub fn fromViewProjection(m: Mat4, clip: proj.Clip) Frustum {
-        return fxAs(Frustum, fxc.fx_frustum_from_view_projection(fxAs(fxc.fx_mat4, m), clip.toC()));
+        return fxAs(Frustum, fxc.fx_math_frustum_from_view_projection(fxAs(fxc.fx_math_mat4, m), clip.toC()));
     }
 
     pub inline fn plane(self: Frustum, side: Side) Plane {
@@ -531,12 +531,12 @@ pub const Frustum = extern struct {
     }
 
     pub fn containsPoint(self: Frustum, p: Vec3) bool {
-        return fxCall(fxc.fx_frustum_contains_point, .{ &self, p });
+        return fxCall(fxc.fx_math_frustum_contains_point, .{ &self, p });
     }
 
     /// Where a sphere sits. One dot product per plane and nothing else.
     pub fn testSphere(self: Frustum, sphere: Sphere) Containment {
-        return @fromBackingInt(@intCast(fxCall(fxc.fx_frustum_test_sphere, .{ &self, sphere })));
+        return @fromBackingInt(@intCast(fxCall(fxc.fx_math_frustum_test_sphere, .{ &self, sphere })));
     }
 
     /// Where a box sits.
@@ -550,7 +550,7 @@ pub const Frustum = extern struct {
     /// of this test, it is rare, and the price of being wrong is drawing
     /// something that turns out not to be visible.
     pub fn testAabb(self: Frustum, box: Aabb) Containment {
-        return @fromBackingInt(@intCast(fxCall(fxc.fx_frustum_test_aabb, .{ &self, box })));
+        return @fromBackingInt(@intCast(fxCall(fxc.fx_math_frustum_test_aabb, .{ &self, box })));
     }
 
     /// The quick form of `testAabb`, for a caller that only wants to know

@@ -35,19 +35,19 @@ pub const epsilon: f32 = std.math.floatEps(f32);
 /// Degrees in, radians out. Every angle this library takes is in radians, and
 /// this is how a number a person typed becomes one.
 pub inline fn radians(degrees_value: f32) f32 {
-    return fxCall(fxc.fx_radians, .{degrees_value});
+    return fxCall(fxc.fx_math_radians, .{degrees_value});
 }
 
 /// Radians in, degrees out - for a log line or a debug field, which is the
 /// only place degrees belong.
 pub inline fn degrees(radians_value: f32) f32 {
-    return fxCall(fxc.fx_degrees, .{radians_value});
+    return fxCall(fxc.fx_math_degrees, .{radians_value});
 }
 
 /// Turns in, radians out. One turn is a full circle, which makes `0.25` a
 /// right angle and spares everyone the factor of pi.
 pub inline fn turns(turns_value: f32) f32 {
-    return fxCall(fxc.fx_turns, .{turns_value});
+    return fxCall(fxc.fx_math_turns, .{turns_value});
 }
 
 /// An angle folded into `[-pi, pi]`, which is the range a difference of two
@@ -56,18 +56,18 @@ pub inline fn turns(turns_value: f32) f32 {
 /// Without this, turning from `+3.1` to `-3.1` radians reads as most of a
 /// circle the long way round rather than the hair's breadth it is.
 pub fn wrapAngle(value: f32) f32 {
-    return fxCall(fxc.fx_wrap_angle, .{value});
+    return fxCall(fxc.fx_math_wrap_angle, .{value});
 }
 
 /// The shortest way from `from` to `to`, signed. Always in `[-pi, pi]`.
 pub fn angleDelta(from: f32, to: f32) f32 {
-    return fxCall(fxc.fx_angle_delta, .{ from, to });
+    return fxCall(fxc.fx_math_angle_delta, .{ from, to });
 }
 
 /// Interpolate between two angles the short way round, so a heading crossing
 /// the seam at pi does not spin the long way to get there.
 pub fn lerpAngle(from: f32, to: f32, t: f32) f32 {
-    return fxCall(fxc.fx_lerp_angle, .{ from, to, t });
+    return fxCall(fxc.fx_math_lerp_angle, .{ from, to, t });
 }
 
 // -------------------------------------------------------------------------
@@ -76,54 +76,54 @@ pub fn lerpAngle(from: f32, to: f32, t: f32) f32 {
 
 /// `value`, held between `low` and `high`.
 pub inline fn clamp(value: f32, low: f32, high: f32) f32 {
-    return fxCall(fxc.fx_clampf, .{ value, low, high });
+    return fxCall(fxc.fx_math_clampf, .{ value, low, high });
 }
 
 /// `value`, held between zero and one.
 pub inline fn saturate(value: f32) f32 {
-    return fxCall(fxc.fx_saturate, .{value});
+    return fxCall(fxc.fx_math_saturate, .{value});
 }
 
 /// Straight-line interpolation. `t` is not clamped: pass one outside `[0, 1]`
 /// and it extrapolates, which is occasionally what you want.
 pub inline fn lerp(a: f32, b: f32, t: f32) f32 {
-    return fxCall(fxc.fx_lerpf, .{ a, b, t });
+    return fxCall(fxc.fx_math_lerpf, .{ a, b, t });
 }
 
 /// Where `value` sits between `a` and `b`, as the `t` that `lerp` would want.
 /// The inverse of `lerp`, and zero where the interval is empty.
 pub inline fn unlerp(a: f32, b: f32, value: f32) f32 {
-    return fxCall(fxc.fx_unlerp, .{ a, b, value });
+    return fxCall(fxc.fx_math_unlerp, .{ a, b, value });
 }
 
 /// `value` moved from one interval onto another, keeping its position within.
 pub inline fn remap(value: f32, in_low: f32, in_high: f32, out_low: f32, out_high: f32) f32 {
-    return fxCall(fxc.fx_remap, .{ value, in_low, in_high, out_low, out_high });
+    return fxCall(fxc.fx_math_remap, .{ value, in_low, in_high, out_low, out_high });
 }
 
 /// Zero below `edge`, one at or above it. The discontinuity a shader calls
 /// `step`.
 pub inline fn step(edge: f32, value: f32) f32 {
-    return fxCall(fxc.fx_step, .{ edge, value });
+    return fxCall(fxc.fx_math_step, .{ edge, value });
 }
 
 /// The same, rounded off: zero below `low`, one above `high`, and a curve
 /// between them that leaves and arrives with no slope.
 pub fn smoothstep(low: f32, high: f32, value: f32) f32 {
-    return fxCall(fxc.fx_smoothstep, .{ low, high, value });
+    return fxCall(fxc.fx_math_smoothstep, .{ low, high, value });
 }
 
 /// Smoother again: the second derivative is zero at both ends too, so a camera
 /// driven by this does not visibly change its mind at the start.
 pub fn smootherstep(low: f32, high: f32, value: f32) f32 {
-    return fxCall(fxc.fx_smootherstep, .{ low, high, value });
+    return fxCall(fxc.fx_math_smootherstep, .{ low, high, value });
 }
 
 /// `value` moved towards `target` by at most `max_delta`. What a frame of
 /// "follow, but not instantly" looks like when the rate is in units a designer
 /// set rather than a half-life.
 pub fn moveTowards(value: f32, target: f32, max_delta: f32) f32 {
-    return fxCall(fxc.fx_move_towards, .{ value, target, max_delta });
+    return fxCall(fxc.fx_math_move_towards, .{ value, target, max_delta });
 }
 
 /// Exponential smoothing that does not change with the frame rate.
@@ -133,7 +133,7 @@ pub fn moveTowards(value: f32, target: f32, max_delta: f32) f32 {
 /// 60 and 144 Hz. This takes the time the gap should halve in instead, which
 /// is a number that means something on its own.
 pub fn damp(current: f32, target: f32, half_life: f32, dt: f32) f32 {
-    return fxCall(fxc.fx_damp, .{ current, target, half_life, dt });
+    return fxCall(fxc.fx_math_damp, .{ current, target, half_life, dt });
 }
 
 // -------------------------------------------------------------------------
@@ -147,17 +147,17 @@ pub fn damp(current: f32, target: f32, half_life: f32, dt: f32) f32 {
 /// matrix multiply and back will not be bit-identical to where it started, and
 /// this is the comparison that says so anyway.
 pub fn approxEql(a: f32, b: f32, tolerance: f32) bool {
-    return fxCall(fxc.fx_approx_eql, .{ a, b, tolerance });
+    return fxCall(fxc.fx_math_approx_eql, .{ a, b, tolerance });
 }
 
 /// `approxEql` with the tolerance most call sites want: a few ulps of room.
 pub inline fn approx(a: f32, b: f32) bool {
-    return fxCall(fxc.fx_approx, .{ a, b });
+    return fxCall(fxc.fx_math_approx, .{ a, b });
 }
 
 /// -1, 0 or +1. Zero for zero, and for NaN, which has no sign worth acting on.
 pub inline fn sign(value: f32) f32 {
-    return fxCall(fxc.fx_signf, .{value});
+    return fxCall(fxc.fx_math_signf, .{value});
 }
 
 // -------------------------------------------------------------------------

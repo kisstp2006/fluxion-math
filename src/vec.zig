@@ -70,186 +70,186 @@ pub const Vec2 = extern struct {
     // -- arithmetic --
 
     pub inline fn add(a: Vec2, b: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_add, .{ a, b }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_add, .{ a, b }));
     }
 
     pub inline fn sub(a: Vec2, b: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_sub, .{ a, b }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_sub, .{ a, b }));
     }
 
     /// Component-wise. For the scalar kind, see `scale`.
     pub inline fn mul(a: Vec2, b: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_mul, .{ a, b }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_mul, .{ a, b }));
     }
 
     pub inline fn div(a: Vec2, b: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_div, .{ a, b }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_div, .{ a, b }));
     }
 
     pub inline fn scale(self: Vec2, s: f32) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_scale, .{ self, s }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_scale, .{ self, s }));
     }
 
     pub inline fn neg(self: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_neg, .{self}));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_neg, .{self}));
     }
 
     /// `a + b * s`, in one call because it is the shape every integrator has.
     pub inline fn mulAdd(a: Vec2, b: Vec2, s: f32) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_mul_add, .{ a, b, s }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_mul_add, .{ a, b, s }));
     }
 
     // -- reductions --
 
     pub inline fn dot(a: Vec2, b: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_dot, .{ a, b });
+        return fxCall(fxc.fx_math_vec2_dot, .{ a, b });
     }
 
     /// The z of the 3D cross product these two would have. Positive when `b`
     /// is anticlockwise of `a`, which is how a 2D game decides which way to
     /// turn.
     pub inline fn crossZ(a: Vec2, b: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_cross_z, .{ a, b });
+        return fxCall(fxc.fx_math_vec2_cross_z, .{ a, b });
     }
 
     /// Rotated a quarter turn anticlockwise. The 2D stand-in for a normal.
     pub inline fn perp(self: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_perp, .{self}));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_perp, .{self}));
     }
 
     pub inline fn lenSq(self: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_len_sq, .{self});
+        return fxCall(fxc.fx_math_vec2_len_sq, .{self});
     }
 
     pub inline fn len(self: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_len, .{self});
+        return fxCall(fxc.fx_math_vec2_len, .{self});
     }
 
     pub inline fn distSq(a: Vec2, b: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_dist_sq, .{ a, b });
+        return fxCall(fxc.fx_math_vec2_dist_sq, .{ a, b });
     }
 
     pub inline fn dist(a: Vec2, b: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_dist, .{ a, b });
+        return fxCall(fxc.fx_math_vec2_dist, .{ a, b });
     }
 
     /// Length one, in the same direction. A zero-length vector has no
     /// direction to keep, and comes back as `zero` rather than as NaN.
     pub inline fn norm(self: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_norm, .{self}));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_norm, .{self}));
     }
 
     /// The same, but says so instead of choosing for you.
     pub inline fn tryNorm(self: Vec2) ?Vec2 {
         var out: Vec2 = undefined;
-        if (!fxCall(fxc.fx_vec2_try_norm, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_vec2_try_norm, .{ self, &out })) return null;
         return out;
     }
 
     /// Length one where it has a direction, and shortened where it is longer
     /// than `max_len`. A velocity cap, in one call.
     pub fn clampLen(self: Vec2, max_len: f32) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_clamp_len, .{ self, max_len }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_clamp_len, .{ self, max_len }));
     }
 
     // -- component-wise --
 
     pub inline fn min(a: Vec2, b: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_min, .{ a, b }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_min, .{ a, b }));
     }
 
     pub inline fn max(a: Vec2, b: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_max, .{ a, b }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_max, .{ a, b }));
     }
 
     pub inline fn clamp(self: Vec2, low: Vec2, high: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_clamp, .{ self, low, high }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_clamp, .{ self, low, high }));
     }
 
     pub inline fn abs(self: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_abs, .{self}));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_abs, .{self}));
     }
 
     pub inline fn floor(self: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_floor, .{self}));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_floor, .{self}));
     }
 
     pub inline fn ceil(self: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_ceil, .{self}));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_ceil, .{self}));
     }
 
     pub inline fn round(self: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_round, .{self}));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_round, .{self}));
     }
 
     /// The largest component. `minComp` is its mirror.
     pub inline fn maxComp(self: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_max_comp, .{self});
+        return fxCall(fxc.fx_math_vec2_max_comp, .{self});
     }
 
     pub inline fn minComp(self: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_min_comp, .{self});
+        return fxCall(fxc.fx_math_vec2_min_comp, .{self});
     }
 
     pub inline fn lerp(a: Vec2, b: Vec2, t: f32) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_lerp, .{ a, b, t }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_lerp, .{ a, b, t }));
     }
 
     // -- geometry --
 
     /// `self` bounced off a surface with the given unit normal.
     pub inline fn reflect(self: Vec2, normal: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_reflect, .{ self, normal }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_reflect, .{ self, normal }));
     }
 
     /// The part of `self` that lies along `onto`.
     pub fn project(self: Vec2, onto: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_project, .{ self, onto }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_project, .{ self, onto }));
     }
 
     /// The rest of it: `self - project(self, from)`, perpendicular to `from`.
     pub inline fn reject(self: Vec2, from: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_reject, .{ self, from }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_reject, .{ self, from }));
     }
 
     /// The angle from `self` to `b`, in radians, always in `[0, pi]`.
     pub fn angleBetween(self: Vec2, b: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_angle_between, .{ self, b });
+        return fxCall(fxc.fx_math_vec2_angle_between, .{ self, b });
     }
 
     /// The direction `self` points, in radians, measured from +x
     /// anticlockwise. The inverse of `fromAngle`.
     pub inline fn angle(self: Vec2) f32 {
-        return fxCall(fxc.fx_vec2_angle, .{self});
+        return fxCall(fxc.fx_math_vec2_angle, .{self});
     }
 
     /// A unit vector pointing `radians` anticlockwise from +x.
     pub inline fn fromAngle(radians: f32) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_from_angle, .{radians}));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_from_angle, .{radians}));
     }
 
     /// Turned anticlockwise about the origin.
     pub fn rotate(self: Vec2, radians: f32) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_rotate, .{ self, radians }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_rotate, .{ self, radians }));
     }
 
     /// `self` moved towards `target` by at most `max_delta`, arriving exactly.
     pub fn moveTowards(self: Vec2, target: Vec2, max_delta: f32) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_vec2_move_towards, .{ self, target, max_delta }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_vec2_move_towards, .{ self, target, max_delta }));
     }
 
     // -- comparison --
 
     pub inline fn eql(a: Vec2, b: Vec2) bool {
-        return fxCall(fxc.fx_vec2_eql, .{ a, b });
+        return fxCall(fxc.fx_math_vec2_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Vec2, b: Vec2) bool {
-        return fxCall(fxc.fx_vec2_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_vec2_approx_eql, .{ a, b });
     }
 
     pub fn isFinite(self: Vec2) bool {
-        return fxCall(fxc.fx_vec2_is_finite, .{self});
+        return fxCall(fxc.fx_math_vec2_is_finite, .{self});
     }
 
     // -- widening --
@@ -311,144 +311,144 @@ pub const Vec3 = extern struct {
     // -- arithmetic --
 
     pub inline fn add(a: Vec3, b: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_add, .{ a, b }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_add, .{ a, b }));
     }
 
     pub inline fn sub(a: Vec3, b: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_sub, .{ a, b }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_sub, .{ a, b }));
     }
 
     /// Component-wise. For the scalar kind, see `scale`.
     pub inline fn mul(a: Vec3, b: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_mul, .{ a, b }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_mul, .{ a, b }));
     }
 
     pub inline fn div(a: Vec3, b: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_div, .{ a, b }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_div, .{ a, b }));
     }
 
     pub inline fn scale(self: Vec3, s: f32) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_scale, .{ self, s }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_scale, .{ self, s }));
     }
 
     pub inline fn neg(self: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_neg, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_neg, .{self}));
     }
 
     /// `a + b * s`, in one call because it is the shape every integrator has.
     pub inline fn mulAdd(a: Vec3, b: Vec3, s: f32) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_mul_add, .{ a, b, s }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_mul_add, .{ a, b, s }));
     }
 
     // -- reductions --
 
     pub inline fn dot(a: Vec3, b: Vec3) f32 {
-        return fxCall(fxc.fx_vec3_dot, .{ a, b });
+        return fxCall(fxc.fx_math_vec3_dot, .{ a, b });
     }
 
     /// The vector perpendicular to both, by the right-hand rule.
     pub inline fn cross(a: Vec3, b: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_cross, .{ a, b }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_cross, .{ a, b }));
     }
 
     pub inline fn lenSq(self: Vec3) f32 {
-        return fxCall(fxc.fx_vec3_len_sq, .{self});
+        return fxCall(fxc.fx_math_vec3_len_sq, .{self});
     }
 
     pub inline fn len(self: Vec3) f32 {
-        return fxCall(fxc.fx_vec3_len, .{self});
+        return fxCall(fxc.fx_math_vec3_len, .{self});
     }
 
     pub inline fn distSq(a: Vec3, b: Vec3) f32 {
-        return fxCall(fxc.fx_vec3_dist_sq, .{ a, b });
+        return fxCall(fxc.fx_math_vec3_dist_sq, .{ a, b });
     }
 
     pub inline fn dist(a: Vec3, b: Vec3) f32 {
-        return fxCall(fxc.fx_vec3_dist, .{ a, b });
+        return fxCall(fxc.fx_math_vec3_dist, .{ a, b });
     }
 
     /// Length one, in the same direction. A zero-length vector has no
     /// direction to keep, and comes back as `zero` rather than as NaN.
     pub inline fn norm(self: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_norm, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_norm, .{self}));
     }
 
     /// The same, but says so instead of choosing for you.
     pub inline fn tryNorm(self: Vec3) ?Vec3 {
         var out: Vec3 = undefined;
-        if (!fxCall(fxc.fx_vec3_try_norm, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_vec3_try_norm, .{ self, &out })) return null;
         return out;
     }
 
     pub fn clampLen(self: Vec3, max_len: f32) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_clamp_len, .{ self, max_len }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_clamp_len, .{ self, max_len }));
     }
 
     // -- component-wise --
 
     pub inline fn min(a: Vec3, b: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_min, .{ a, b }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_min, .{ a, b }));
     }
 
     pub inline fn max(a: Vec3, b: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_max, .{ a, b }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_max, .{ a, b }));
     }
 
     pub inline fn clamp(self: Vec3, low: Vec3, high: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_clamp, .{ self, low, high }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_clamp, .{ self, low, high }));
     }
 
     pub inline fn abs(self: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_abs, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_abs, .{self}));
     }
 
     pub inline fn floor(self: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_floor, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_floor, .{self}));
     }
 
     pub inline fn ceil(self: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_ceil, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_ceil, .{self}));
     }
 
     pub inline fn round(self: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_round, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_round, .{self}));
     }
 
     pub inline fn maxComp(self: Vec3) f32 {
-        return fxCall(fxc.fx_vec3_max_comp, .{self});
+        return fxCall(fxc.fx_math_vec3_max_comp, .{self});
     }
 
     pub inline fn minComp(self: Vec3) f32 {
-        return fxCall(fxc.fx_vec3_min_comp, .{self});
+        return fxCall(fxc.fx_math_vec3_min_comp, .{self});
     }
 
     pub inline fn lerp(a: Vec3, b: Vec3, t: f32) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_lerp, .{ a, b, t }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_lerp, .{ a, b, t }));
     }
 
     // -- geometry --
 
     /// `self` bounced off a surface with the given unit normal.
     pub inline fn reflect(self: Vec3, normal: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_reflect, .{ self, normal }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_reflect, .{ self, normal }));
     }
 
     /// The part of `self` that lies along `onto`.
     pub fn project(self: Vec3, onto: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_project, .{ self, onto }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_project, .{ self, onto }));
     }
 
     /// The rest of it: perpendicular to `from`.
     pub inline fn reject(self: Vec3, from: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_reject, .{ self, from }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_reject, .{ self, from }));
     }
 
     pub fn angleBetween(self: Vec3, b: Vec3) f32 {
-        return fxCall(fxc.fx_vec3_angle_between, .{ self, b });
+        return fxCall(fxc.fx_math_vec3_angle_between, .{ self, b });
     }
 
     pub fn moveTowards(self: Vec3, target: Vec3, max_delta: f32) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_move_towards, .{ self, target, max_delta }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_move_towards, .{ self, target, max_delta }));
     }
 
     /// Any unit vector at right angles to this one.
@@ -458,21 +458,21 @@ pub const Vec3 = extern struct {
     /// never the zero vector, which is what the obvious `cross(self, up)`
     /// gives when `self` happens to be `up`.
     pub fn anyPerp(self: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_vec3_any_perp, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_vec3_any_perp, .{self}));
     }
 
     // -- comparison --
 
     pub inline fn eql(a: Vec3, b: Vec3) bool {
-        return fxCall(fxc.fx_vec3_eql, .{ a, b });
+        return fxCall(fxc.fx_math_vec3_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Vec3, b: Vec3) bool {
-        return fxCall(fxc.fx_vec3_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_vec3_approx_eql, .{ a, b });
     }
 
     pub fn isFinite(self: Vec3) bool {
-        return fxCall(fxc.fx_vec3_is_finite, .{self});
+        return fxCall(fxc.fx_math_vec3_is_finite, .{self});
     }
 
     // -- narrowing and widening --
@@ -548,119 +548,119 @@ pub const Vec4 = extern struct {
     // -- arithmetic --
 
     pub inline fn add(a: Vec4, b: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_add, .{ a, b }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_add, .{ a, b }));
     }
 
     pub inline fn sub(a: Vec4, b: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_sub, .{ a, b }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_sub, .{ a, b }));
     }
 
     pub inline fn mul(a: Vec4, b: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_mul, .{ a, b }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_mul, .{ a, b }));
     }
 
     pub inline fn div(a: Vec4, b: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_div, .{ a, b }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_div, .{ a, b }));
     }
 
     pub inline fn scale(self: Vec4, s: f32) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_scale, .{ self, s }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_scale, .{ self, s }));
     }
 
     pub inline fn neg(self: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_neg, .{self}));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_neg, .{self}));
     }
 
     pub inline fn mulAdd(a: Vec4, b: Vec4, s: f32) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_mul_add, .{ a, b, s }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_mul_add, .{ a, b, s }));
     }
 
     // -- reductions --
 
     pub inline fn dot(a: Vec4, b: Vec4) f32 {
-        return fxCall(fxc.fx_vec4_dot, .{ a, b });
+        return fxCall(fxc.fx_math_vec4_dot, .{ a, b });
     }
 
     pub inline fn lenSq(self: Vec4) f32 {
-        return fxCall(fxc.fx_vec4_len_sq, .{self});
+        return fxCall(fxc.fx_math_vec4_len_sq, .{self});
     }
 
     pub inline fn len(self: Vec4) f32 {
-        return fxCall(fxc.fx_vec4_len, .{self});
+        return fxCall(fxc.fx_math_vec4_len, .{self});
     }
 
     pub inline fn distSq(a: Vec4, b: Vec4) f32 {
-        return fxCall(fxc.fx_vec4_dist_sq, .{ a, b });
+        return fxCall(fxc.fx_math_vec4_dist_sq, .{ a, b });
     }
 
     pub inline fn dist(a: Vec4, b: Vec4) f32 {
-        return fxCall(fxc.fx_vec4_dist, .{ a, b });
+        return fxCall(fxc.fx_math_vec4_dist, .{ a, b });
     }
 
     pub inline fn norm(self: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_norm, .{self}));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_norm, .{self}));
     }
 
     pub inline fn tryNorm(self: Vec4) ?Vec4 {
         var out: Vec4 = undefined;
-        if (!fxCall(fxc.fx_vec4_try_norm, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_vec4_try_norm, .{ self, &out })) return null;
         return out;
     }
 
     // -- component-wise --
 
     pub inline fn min(a: Vec4, b: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_min, .{ a, b }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_min, .{ a, b }));
     }
 
     pub inline fn max(a: Vec4, b: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_max, .{ a, b }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_max, .{ a, b }));
     }
 
     pub inline fn clamp(self: Vec4, low: Vec4, high: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_clamp, .{ self, low, high }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_clamp, .{ self, low, high }));
     }
 
     pub inline fn abs(self: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_abs, .{self}));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_abs, .{self}));
     }
 
     pub inline fn floor(self: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_floor, .{self}));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_floor, .{self}));
     }
 
     pub inline fn ceil(self: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_ceil, .{self}));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_ceil, .{self}));
     }
 
     pub inline fn round(self: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_round, .{self}));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_round, .{self}));
     }
 
     pub inline fn maxComp(self: Vec4) f32 {
-        return fxCall(fxc.fx_vec4_max_comp, .{self});
+        return fxCall(fxc.fx_math_vec4_max_comp, .{self});
     }
 
     pub inline fn minComp(self: Vec4) f32 {
-        return fxCall(fxc.fx_vec4_min_comp, .{self});
+        return fxCall(fxc.fx_math_vec4_min_comp, .{self});
     }
 
     pub inline fn lerp(a: Vec4, b: Vec4, t: f32) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_vec4_lerp, .{ a, b, t }));
+        return fxAs(Vec4, fxCall(fxc.fx_math_vec4_lerp, .{ a, b, t }));
     }
 
     // -- comparison --
 
     pub inline fn eql(a: Vec4, b: Vec4) bool {
-        return fxCall(fxc.fx_vec4_eql, .{ a, b });
+        return fxCall(fxc.fx_math_vec4_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Vec4, b: Vec4) bool {
-        return fxCall(fxc.fx_vec4_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_vec4_approx_eql, .{ a, b });
     }
 
     pub fn isFinite(self: Vec4) bool {
-        return fxCall(fxc.fx_vec4_is_finite, .{self});
+        return fxCall(fxc.fx_math_vec4_is_finite, .{self});
     }
 
     // -- narrowing --
@@ -680,7 +680,7 @@ pub const Vec4 = extern struct {
     /// point at infinity - a direction - and has no position to divide to.
     pub fn perspectiveDivide(self: Vec4) ?Vec3 {
         var out: Vec3 = undefined;
-        if (!fxCall(fxc.fx_vec4_perspective_divide, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_vec4_perspective_divide, .{ self, &out })) return null;
         return out;
     }
 

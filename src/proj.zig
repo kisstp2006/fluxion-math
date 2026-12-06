@@ -125,15 +125,15 @@ pub const Clip = struct {
 
     /// The clip-space `z` of the near and far planes, in that order - which
     /// is what to clear a depth buffer to, and which way round to compare.
-    /// The C header's `fx_clip`, which is this.
-    pub fn toC(self: Clip) fxc.fx_clip {
+    /// The C header's `fx_math_clip`, which is this.
+    pub fn toC(self: Clip) fxc.fx_math_clip {
         return .{ .depth = @backingInt(self.depth), .flip_y = self.flip_y, .reverse_z = self.reverse_z };
     }
 
     pub fn depthRange(self: Clip) struct { near: f32, far: f32 } {
         var near: f32 = undefined;
         var far: f32 = undefined;
-        fxc.fx_clip_depth_range(self.toC(), &near, &far);
+        fxc.fx_math_clip_depth_range(self.toC(), &near, &far);
         return .{ .near = near, .far = far };
     }
 };
@@ -163,7 +163,7 @@ pub const Perspective = struct {
 
 /// The usual camera projection: things further away are smaller.
 pub fn perspective(opts: Perspective) Mat4 {
-    return fxAs(Mat4, fxc.fx_perspective(.{
+    return fxAs(Mat4, fxc.fx_math_perspective(.{
         .fov_y = opts.fov_y,
         .aspect = opts.aspect,
         .z_near = opts.near,
@@ -189,7 +189,7 @@ pub const InfinitePerspective = struct {
 /// horizon to zero, and the float depth buffer's resolution sits where the
 /// geometry is.
 pub fn infinitePerspective(opts: InfinitePerspective) Mat4 {
-    return fxAs(Mat4, fxc.fx_infinite_perspective(.{
+    return fxAs(Mat4, fxc.fx_math_infinite_perspective(.{
         .fov_y = opts.fov_y,
         .aspect = opts.aspect,
         .z_near = opts.near,
@@ -215,7 +215,7 @@ pub const Frustum = struct {
 /// a stereo pair needs - each eye's frustum is off to one side - and what a
 /// portal or a mirror renders through.
 pub fn frustum(opts: Frustum) Mat4 {
-    return fxAs(Mat4, fxc.fx_frustum_matrix(.{
+    return fxAs(Mat4, fxc.fx_math_frustum_matrix(.{
         .left = opts.left,
         .right = opts.right,
         .bottom = opts.bottom,
@@ -248,7 +248,7 @@ pub const Orthographic = struct {
 /// map all project through. Unlike `perspective`, `near` may be negative -
 /// there is no divide, so there is no plane the maths falls apart on.
 pub fn orthographic(opts: Orthographic) Mat4 {
-    return fxAs(Mat4, fxc.fx_orthographic(.{
+    return fxAs(Mat4, fxc.fx_math_orthographic(.{
         .left = opts.left,
         .right = opts.right,
         .bottom = opts.bottom,
@@ -264,7 +264,7 @@ pub fn orthographic(opts: Orthographic) Mat4 {
 /// origin at the top left and `+y` downwards - the coordinate system a UI is
 /// laid out in.
 pub fn screen(width: f32, height: f32, clip: Clip) Mat4 {
-    return fxAs(Mat4, fxc.fx_screen(width, height, clip.toC()));
+    return fxAs(Mat4, fxc.fx_math_screen(width, height, clip.toC()));
 }
 
 // -------------------------------------------------------------------------
@@ -279,12 +279,12 @@ pub fn screen(width: f32, height: f32, clip: Clip) Mat4 {
 /// straight down with `up` of `+y` has no way to know which way is left, and
 /// the result is the degenerate matrix that says so.
 pub fn lookAt(eye: Vec3, target: Vec3, up: Vec3, handedness: Handedness) Mat4 {
-    return fxAs(Mat4, fxCall(fxc.fx_look_at, .{ eye, target, up, handedness }));
+    return fxAs(Mat4, fxCall(fxc.fx_math_look_at, .{ eye, target, up, handedness }));
 }
 
 /// The same, given a direction rather than a place to look at.
 pub fn lookTowards(eye: Vec3, direction: Vec3, up: Vec3, handedness: Handedness) Mat4 {
-    return fxAs(Mat4, fxCall(fxc.fx_look_towards, .{ eye, direction, up, handedness }));
+    return fxAs(Mat4, fxCall(fxc.fx_math_look_towards, .{ eye, direction, up, handedness }));
 }
 
 // -------------------------------------------------------------------------
@@ -306,7 +306,7 @@ pub fn lookTowards(eye: Vec3, direction: Vec3, up: Vec3, handedness: Handedness)
 /// a larger near plane is the fix, and it is the same fix as for z-fighting.
 pub fn unproject(inverse_view_proj: Mat4, ndc: Vec3) ?Vec3 {
     var out: Vec3 = undefined;
-    if (!fxCall(fxc.fx_unproject, .{ inverse_view_proj, ndc, &out })) return null;
+    if (!fxCall(fxc.fx_math_unproject, .{ inverse_view_proj, ndc, &out })) return null;
     return out;
 }
 
@@ -318,7 +318,7 @@ pub fn unproject(inverse_view_proj: Mat4, ndc: Vec3) ?Vec3 {
 /// getting it wrong gives a picture that is subtly upside down rather than an
 /// error.
 pub fn pixelToNdc(pixel: vec.Vec2, width: f32, height: f32, clip: Clip) vec.Vec2 {
-    return fxAs(vec.Vec2, fxCall(fxc.fx_pixel_to_ndc, .{ pixel, width, height, clip.toC() }));
+    return fxAs(vec.Vec2, fxCall(fxc.fx_math_pixel_to_ndc, .{ pixel, width, height, clip.toC() }));
 }
 
 // -------------------------------------------------------------------------

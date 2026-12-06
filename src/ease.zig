@@ -53,7 +53,7 @@ const bounce_d: f32 = 2.75;
 
 /// No easing at all: `t`, held between zero and one.
 pub inline fn linear(t: f32) f32 {
-    return fxCall(fxc.fx_ease_linear, .{t});
+    return fxCall(fxc.fx_math_ease_linear, .{t});
 }
 
 // -------------------------------------------------------------------------
@@ -65,51 +65,51 @@ pub inline fn linear(t: f32) f32 {
 // barely there, `quint` is emphatic.
 
 pub fn quadIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quad_in, .{t});
+    return fxCall(fxc.fx_math_ease_quad_in, .{t});
 }
 
 pub fn quadOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quad_out, .{t});
+    return fxCall(fxc.fx_math_ease_quad_out, .{t});
 }
 
 pub fn quadInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quad_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_quad_in_out, .{t});
 }
 
 pub fn cubicIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_cubic_in, .{t});
+    return fxCall(fxc.fx_math_ease_cubic_in, .{t});
 }
 
 pub fn cubicOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_cubic_out, .{t});
+    return fxCall(fxc.fx_math_ease_cubic_out, .{t});
 }
 
 pub fn cubicInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_cubic_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_cubic_in_out, .{t});
 }
 
 pub fn quartIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quart_in, .{t});
+    return fxCall(fxc.fx_math_ease_quart_in, .{t});
 }
 
 pub fn quartOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quart_out, .{t});
+    return fxCall(fxc.fx_math_ease_quart_out, .{t});
 }
 
 pub fn quartInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quart_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_quart_in_out, .{t});
 }
 
 pub fn quintIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quint_in, .{t});
+    return fxCall(fxc.fx_math_ease_quint_in, .{t});
 }
 
 pub fn quintOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quint_out, .{t});
+    return fxCall(fxc.fx_math_ease_quint_out, .{t});
 }
 
 pub fn quintInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_quint_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_quint_in_out, .{t});
 }
 
 // -------------------------------------------------------------------------
@@ -120,15 +120,15 @@ pub fn quintInOut(t: f32) f32 {
 // reach for when something should move without drawing attention to how.
 
 pub fn sineIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_sine_in, .{t});
+    return fxCall(fxc.fx_math_ease_sine_in, .{t});
 }
 
 pub fn sineOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_sine_out, .{t});
+    return fxCall(fxc.fx_math_ease_sine_out, .{t});
 }
 
 pub fn sineInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_sine_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_sine_in_out, .{t});
 }
 
 // -------------------------------------------------------------------------
@@ -137,28 +137,28 @@ pub fn sineInOut(t: f32) f32 {
 
 /// Nearly still, then all at once. The most dramatic of the ordinary curves.
 pub fn expoIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_expo_in, .{t});
+    return fxCall(fxc.fx_math_ease_expo_in, .{t});
 }
 
 pub fn expoOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_expo_out, .{t});
+    return fxCall(fxc.fx_math_ease_expo_out, .{t});
 }
 
 pub fn expoInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_expo_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_expo_in_out, .{t});
 }
 
 /// A quarter circle: it arrives at the end travelling straight up.
 pub fn circIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_circ_in, .{t});
+    return fxCall(fxc.fx_math_ease_circ_in, .{t});
 }
 
 pub fn circOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_circ_out, .{t});
+    return fxCall(fxc.fx_math_ease_circ_out, .{t});
 }
 
 pub fn circInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_circ_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_circ_in_out, .{t});
 }
 
 // -------------------------------------------------------------------------
@@ -168,42 +168,42 @@ pub fn circInOut(t: f32) f32 {
 /// Pulls back before it starts, or runs past before it settles. Reads as
 /// anticipation - a thing gathering itself before it moves.
 pub fn backIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_back_in, .{t});
+    return fxCall(fxc.fx_math_ease_back_in, .{t});
 }
 
 pub fn backOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_back_out, .{t});
+    return fxCall(fxc.fx_math_ease_back_out, .{t});
 }
 
 pub fn backInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_back_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_back_in_out, .{t});
 }
 
 /// Overshoots and wobbles to a stop, like something on a spring.
 pub fn elasticIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_elastic_in, .{t});
+    return fxCall(fxc.fx_math_ease_elastic_in, .{t});
 }
 
 pub fn elasticOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_elastic_out, .{t});
+    return fxCall(fxc.fx_math_ease_elastic_out, .{t});
 }
 
 pub fn elasticInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_elastic_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_elastic_in_out, .{t});
 }
 
 /// Lands, and lands again, and again - each time less far. Never leaves
 /// `[0, 1]`, unlike the other two here.
 pub fn bounceOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_bounce_out, .{t});
+    return fxCall(fxc.fx_math_ease_bounce_out, .{t});
 }
 
 pub fn bounceIn(t: f32) f32 {
-    return fxCall(fxc.fx_ease_bounce_in, .{t});
+    return fxCall(fxc.fx_math_ease_bounce_in, .{t});
 }
 
 pub fn bounceInOut(t: f32) f32 {
-    return fxCall(fxc.fx_ease_bounce_in_out, .{t});
+    return fxCall(fxc.fx_math_ease_bounce_in_out, .{t});
 }
 
 // -------------------------------------------------------------------------
@@ -253,14 +253,14 @@ pub const Kind = enum {
     bounce_in_out,
 
     pub fn apply(self: Kind, t: f32) f32 {
-        return fxc.fx_ease_apply(@backingInt(self), t);
+        return fxc.fx_math_ease_apply(@backingInt(self), t);
     }
 
     /// Does this curve leave `[0, 1]` on its way? True for `back` and
     /// `elastic`, which is worth asking before easing a colour or an opacity
     /// through one.
     pub fn overshoots(self: Kind) bool {
-        return fxc.fx_ease_overshoots(@backingInt(self));
+        return fxc.fx_math_ease_overshoots(@backingInt(self));
     }
 
     /// Does it only ever move forwards?
@@ -271,7 +271,7 @@ pub const Kind = enum {
     /// backwards - a progress bar, a loading counter - wants this rather than
     /// `overshoots`.
     pub fn isMonotonic(self: Kind) bool {
-        return fxc.fx_ease_is_monotonic(@backingInt(self));
+        return fxc.fx_math_ease_is_monotonic(@backingInt(self));
     }
 };
 

@@ -15,16 +15,16 @@ header, out_dir = sys.argv[1], sys.argv[2]
 src = open(header, encoding="utf-8").read()
 
 TYPES = {
-    "fx_vec2": "Vec2", "fx_vec3": "Vec3", "fx_vec4": "Vec4",
-    "fx_mat2": "Mat2", "fx_mat3": "Mat3", "fx_mat4": "Mat4",
-    "fx_quat": "Quat", "fx_transform": "Transform", "fx_euler": "Euler",
-    "fx_aabb": "Aabb", "fx_sphere": "Sphere", "fx_plane": "Plane", "fx_ray": "Ray",
-    "fx_frustum": "Frustum", "fx_triangle_hit": "TriangleHit", "fx_clip": "Clip",
-    "fx_perspective_desc": "PerspectiveDesc",
-    "fx_infinite_perspective_desc": "InfinitePerspectiveDesc",
-    "fx_box_projection": "BoxProjection",
-    "fx_containment": "Containment", "fx_plane_side": "PlaneSide",
-    "fx_handedness": "Handedness", "fx_depth": "Depth", "fx_ease": "Ease",
+    "fx_math_vec2": "Vec2", "fx_math_vec3": "Vec3", "fx_math_vec4": "Vec4",
+    "fx_math_mat2": "Mat2", "fx_math_mat3": "Mat3", "fx_math_mat4": "Mat4",
+    "fx_math_quat": "Quat", "fx_math_transform": "Transform", "fx_math_euler": "Euler",
+    "fx_math_aabb": "Aabb", "fx_math_sphere": "Sphere", "fx_math_plane": "Plane", "fx_math_ray": "Ray",
+    "fx_math_frustum": "Frustum", "fx_math_triangle_hit": "TriangleHit", "fx_math_clip": "Clip",
+    "fx_math_perspective_desc": "PerspectiveDesc",
+    "fx_math_infinite_perspective_desc": "InfinitePerspectiveDesc",
+    "fx_math_box_projection": "BoxProjection",
+    "fx_math_containment": "Containment", "fx_math_plane_side": "PlaneSide",
+    "fx_math_handedness": "Handedness", "fx_math_depth": "Depth", "fx_math_ease": "Ease",
 }
 SCALARS = {"float": "float", "bool": "byte", "size_t": "nuint", "uint32_t": "uint", "void": "void"}
 # The types whose functions become their methods, by the prefix of the name.
@@ -101,7 +101,8 @@ open(os.path.join(out_dir, "Native.cs"), "w", encoding="utf-8", newline="\n").wr
 by_owner = {}
 free = []
 for f in funcs:
-    rest = f["name"][3:]
+    # MathAbiVersion, beside the AbiVersion constant it is checked against
+    rest = "math_abi_version" if f["name"] == "fx_math_abi_version" else f["name"][len("fx_math_"):]
     owner = None
     for prefix, o in sorted(OWNERS.items(), key=lambda kv: -len(kv[0])):
         if rest.startswith(prefix + "_"):
@@ -143,7 +144,7 @@ def wrapper(f, owner_type):
             sig.append(f"in {t} {n}")
             pre.append(f"var {n}_ = {n};")
             call.append(f"&{n}_")
-        elif p["ptr"] and p["name"] == "out" and f["name"] == "fx_aabb_corners":
+        elif p["ptr"] and p["name"] == "out" and f["name"] == "fx_math_aabb_corners":
             sig.append(f"Span<{t}> {n}")
             pre.append(f"if ({n}.Length < 8) throw new ArgumentException(\"eight corners\", nameof({n}));")
             pre.append(f"fixed ({t}* {n}_ = {n})")

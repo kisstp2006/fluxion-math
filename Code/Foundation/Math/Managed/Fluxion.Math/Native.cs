@@ -16,1818 +16,1818 @@ public static unsafe partial class Native
     [SuppressGCTransition]
     public static partial uint fx_math_abi_version();
 
-    [LibraryImport(Library, EntryPoint = "fx_minf")]
+    [LibraryImport(Library, EntryPoint = "fx_math_minf")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_minf(float a, float b);
+    public static partial float fx_math_minf(float a, float b);
 
-    [LibraryImport(Library, EntryPoint = "fx_maxf")]
+    [LibraryImport(Library, EntryPoint = "fx_math_maxf")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_maxf(float a, float b);
+    public static partial float fx_math_maxf(float a, float b);
 
-    [LibraryImport(Library, EntryPoint = "fx_absf")]
+    [LibraryImport(Library, EntryPoint = "fx_math_absf")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_absf(float a);
+    public static partial float fx_math_absf(float a);
 
-    [LibraryImport(Library, EntryPoint = "fx_sqrtf")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sqrtf")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_sqrtf(float a);
+    public static partial float fx_math_sqrtf(float a);
 
-    [LibraryImport(Library, EntryPoint = "fx_is_finite")]
+    [LibraryImport(Library, EntryPoint = "fx_math_is_finite")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_is_finite(float a);
+    public static partial byte fx_math_is_finite(float a);
 
-    [LibraryImport(Library, EntryPoint = "fx_inf")]
+    [LibraryImport(Library, EntryPoint = "fx_math_inf")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_inf();
+    public static partial float fx_math_inf();
 
-    [LibraryImport(Library, EntryPoint = "fx_radians")]
+    [LibraryImport(Library, EntryPoint = "fx_math_radians")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_radians(float degrees);
+    public static partial float fx_math_radians(float degrees);
 
-    [LibraryImport(Library, EntryPoint = "fx_degrees")]
+    [LibraryImport(Library, EntryPoint = "fx_math_degrees")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_degrees(float radians);
+    public static partial float fx_math_degrees(float radians);
 
-    [LibraryImport(Library, EntryPoint = "fx_turns")]
+    [LibraryImport(Library, EntryPoint = "fx_math_turns")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_turns(float turns);
+    public static partial float fx_math_turns(float turns);
 
-    [LibraryImport(Library, EntryPoint = "fx_wrap_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_wrap_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_wrap_angle(float value);
+    public static partial float fx_math_wrap_angle(float value);
 
-    [LibraryImport(Library, EntryPoint = "fx_angle_delta")]
+    [LibraryImport(Library, EntryPoint = "fx_math_angle_delta")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_angle_delta(float from, float to);
+    public static partial float fx_math_angle_delta(float from, float to);
 
-    [LibraryImport(Library, EntryPoint = "fx_lerp_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_lerp_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_lerp_angle(float from, float to, float t);
+    public static partial float fx_math_lerp_angle(float from, float to, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_clampf")]
+    [LibraryImport(Library, EntryPoint = "fx_math_clampf")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_clampf(float value, float low, float high);
+    public static partial float fx_math_clampf(float value, float low, float high);
 
-    [LibraryImport(Library, EntryPoint = "fx_saturate")]
+    [LibraryImport(Library, EntryPoint = "fx_math_saturate")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_saturate(float value);
+    public static partial float fx_math_saturate(float value);
 
-    [LibraryImport(Library, EntryPoint = "fx_lerpf")]
+    [LibraryImport(Library, EntryPoint = "fx_math_lerpf")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_lerpf(float a, float b, float t);
+    public static partial float fx_math_lerpf(float a, float b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_unlerp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_unlerp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_unlerp(float a, float b, float value);
+    public static partial float fx_math_unlerp(float a, float b, float value);
 
-    [LibraryImport(Library, EntryPoint = "fx_remap")]
+    [LibraryImport(Library, EntryPoint = "fx_math_remap")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_remap(float value, float in_low, float in_high, float out_low, float out_high);
+    public static partial float fx_math_remap(float value, float in_low, float in_high, float out_low, float out_high);
 
-    [LibraryImport(Library, EntryPoint = "fx_step")]
+    [LibraryImport(Library, EntryPoint = "fx_math_step")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_step(float edge, float value);
+    public static partial float fx_math_step(float edge, float value);
 
-    [LibraryImport(Library, EntryPoint = "fx_smoothstep")]
+    [LibraryImport(Library, EntryPoint = "fx_math_smoothstep")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_smoothstep(float low, float high, float value);
+    public static partial float fx_math_smoothstep(float low, float high, float value);
 
-    [LibraryImport(Library, EntryPoint = "fx_smootherstep")]
+    [LibraryImport(Library, EntryPoint = "fx_math_smootherstep")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_smootherstep(float low, float high, float value);
+    public static partial float fx_math_smootherstep(float low, float high, float value);
 
-    [LibraryImport(Library, EntryPoint = "fx_signf")]
+    [LibraryImport(Library, EntryPoint = "fx_math_signf")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_signf(float value);
+    public static partial float fx_math_signf(float value);
 
-    [LibraryImport(Library, EntryPoint = "fx_move_towards")]
+    [LibraryImport(Library, EntryPoint = "fx_math_move_towards")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_move_towards(float value, float target, float max_delta);
+    public static partial float fx_math_move_towards(float value, float target, float max_delta);
 
-    [LibraryImport(Library, EntryPoint = "fx_damp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_damp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_damp(float current, float target, float half_life, float dt);
+    public static partial float fx_math_damp(float current, float target, float half_life, float dt);
 
-    [LibraryImport(Library, EntryPoint = "fx_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_approx_eql(float a, float b, float tolerance);
+    public static partial byte fx_math_approx_eql(float a, float b, float tolerance);
 
-    [LibraryImport(Library, EntryPoint = "fx_approx")]
+    [LibraryImport(Library, EntryPoint = "fx_math_approx")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_approx(float a, float b);
+    public static partial byte fx_math_approx(float a, float b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_make(float x, float y);
+    public static partial Vec2 fx_math_vec2_make(float x, float y);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_splat")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_splat")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_splat(float v);
+    public static partial Vec2 fx_math_vec2_splat(float v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_add")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_add")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_add(Vec2 a, Vec2 b);
+    public static partial Vec2 fx_math_vec2_add(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_sub")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_sub")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_sub(Vec2 a, Vec2 b);
+    public static partial Vec2 fx_math_vec2_sub(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_mul")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_mul")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_mul(Vec2 a, Vec2 b);
+    public static partial Vec2 fx_math_vec2_mul(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_div")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_div")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_div(Vec2 a, Vec2 b);
+    public static partial Vec2 fx_math_vec2_div(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_scale(Vec2 v, float s);
+    public static partial Vec2 fx_math_vec2_scale(Vec2 v, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_neg")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_neg")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_neg(Vec2 v);
+    public static partial Vec2 fx_math_vec2_neg(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_mul_add")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_mul_add")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_mul_add(Vec2 a, Vec2 b, float s);
+    public static partial Vec2 fx_math_vec2_mul_add(Vec2 a, Vec2 b, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_dot")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_dot")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_dot(Vec2 a, Vec2 b);
+    public static partial float fx_math_vec2_dot(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_cross_z")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_cross_z")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_cross_z(Vec2 a, Vec2 b);
+    public static partial float fx_math_vec2_cross_z(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_perp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_perp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_perp(Vec2 v);
+    public static partial Vec2 fx_math_vec2_perp(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_len_sq")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_len_sq")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_len_sq(Vec2 v);
+    public static partial float fx_math_vec2_len_sq(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_len")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_len")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_len(Vec2 v);
+    public static partial float fx_math_vec2_len(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_dist_sq")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_dist_sq")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_dist_sq(Vec2 a, Vec2 b);
+    public static partial float fx_math_vec2_dist_sq(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_dist")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_dist")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_dist(Vec2 a, Vec2 b);
+    public static partial float fx_math_vec2_dist(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_try_norm")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_try_norm")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec2_try_norm(Vec2 v, Vec2* @out);
+    public static partial byte fx_math_vec2_try_norm(Vec2 v, Vec2* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_norm")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_norm")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_norm(Vec2 v);
+    public static partial Vec2 fx_math_vec2_norm(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_clamp_len")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_clamp_len")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_clamp_len(Vec2 v, float max_len);
+    public static partial Vec2 fx_math_vec2_clamp_len(Vec2 v, float max_len);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_min")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_min")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_min(Vec2 a, Vec2 b);
+    public static partial Vec2 fx_math_vec2_min(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_max")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_max")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_max(Vec2 a, Vec2 b);
+    public static partial Vec2 fx_math_vec2_max(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_clamp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_clamp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_clamp(Vec2 v, Vec2 low, Vec2 high);
+    public static partial Vec2 fx_math_vec2_clamp(Vec2 v, Vec2 low, Vec2 high);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_abs")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_abs")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_abs(Vec2 v);
+    public static partial Vec2 fx_math_vec2_abs(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_floor")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_floor")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_floor(Vec2 v);
+    public static partial Vec2 fx_math_vec2_floor(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_ceil")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_ceil")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_ceil(Vec2 v);
+    public static partial Vec2 fx_math_vec2_ceil(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_round")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_round")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_round(Vec2 v);
+    public static partial Vec2 fx_math_vec2_round(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_max_comp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_max_comp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_max_comp(Vec2 v);
+    public static partial float fx_math_vec2_max_comp(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_min_comp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_min_comp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_min_comp(Vec2 v);
+    public static partial float fx_math_vec2_min_comp(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_lerp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_lerp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_lerp(Vec2 a, Vec2 b, float t);
+    public static partial Vec2 fx_math_vec2_lerp(Vec2 a, Vec2 b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_reflect")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_reflect")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_reflect(Vec2 v, Vec2 normal);
+    public static partial Vec2 fx_math_vec2_reflect(Vec2 v, Vec2 normal);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_project")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_project")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_project(Vec2 v, Vec2 onto);
+    public static partial Vec2 fx_math_vec2_project(Vec2 v, Vec2 onto);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_reject")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_reject")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_reject(Vec2 v, Vec2 from);
+    public static partial Vec2 fx_math_vec2_reject(Vec2 v, Vec2 from);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_angle_between")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_angle_between")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_angle_between(Vec2 a, Vec2 b);
+    public static partial float fx_math_vec2_angle_between(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_angle(Vec2 v);
+    public static partial float fx_math_vec2_angle(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_from_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_from_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_from_angle(float radians);
+    public static partial Vec2 fx_math_vec2_from_angle(float radians);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_rotate")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_rotate")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_rotate(Vec2 v, float radians);
+    public static partial Vec2 fx_math_vec2_rotate(Vec2 v, float radians);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_move_towards")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_move_towards")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_vec2_move_towards(Vec2 v, Vec2 target, float max_delta);
+    public static partial Vec2 fx_math_vec2_move_towards(Vec2 v, Vec2 target, float max_delta);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec2_eql(Vec2 a, Vec2 b);
+    public static partial byte fx_math_vec2_eql(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec2_approx_eql(Vec2 a, Vec2 b);
+    public static partial byte fx_math_vec2_approx_eql(Vec2 a, Vec2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_is_finite")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_is_finite")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec2_is_finite(Vec2 v);
+    public static partial byte fx_math_vec2_is_finite(Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_make(float x, float y, float z);
+    public static partial Vec3 fx_math_vec3_make(float x, float y, float z);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_splat")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_splat")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_splat(float v);
+    public static partial Vec3 fx_math_vec3_splat(float v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_add")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_add")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_add(Vec3 a, Vec3 b);
+    public static partial Vec3 fx_math_vec3_add(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_sub")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_sub")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_sub(Vec3 a, Vec3 b);
+    public static partial Vec3 fx_math_vec3_sub(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_mul")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_mul")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_mul(Vec3 a, Vec3 b);
+    public static partial Vec3 fx_math_vec3_mul(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_div")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_div")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_div(Vec3 a, Vec3 b);
+    public static partial Vec3 fx_math_vec3_div(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_scale(Vec3 v, float s);
+    public static partial Vec3 fx_math_vec3_scale(Vec3 v, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_neg")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_neg")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_neg(Vec3 v);
+    public static partial Vec3 fx_math_vec3_neg(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_mul_add")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_mul_add")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_mul_add(Vec3 a, Vec3 b, float s);
+    public static partial Vec3 fx_math_vec3_mul_add(Vec3 a, Vec3 b, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_dot")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_dot")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_dot(Vec3 a, Vec3 b);
+    public static partial float fx_math_vec3_dot(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_cross")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_cross")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_cross(Vec3 a, Vec3 b);
+    public static partial Vec3 fx_math_vec3_cross(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_len_sq")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_len_sq")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_len_sq(Vec3 v);
+    public static partial float fx_math_vec3_len_sq(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_len")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_len")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_len(Vec3 v);
+    public static partial float fx_math_vec3_len(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_dist_sq")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_dist_sq")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_dist_sq(Vec3 a, Vec3 b);
+    public static partial float fx_math_vec3_dist_sq(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_dist")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_dist")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_dist(Vec3 a, Vec3 b);
+    public static partial float fx_math_vec3_dist(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_try_norm")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_try_norm")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec3_try_norm(Vec3 v, Vec3* @out);
+    public static partial byte fx_math_vec3_try_norm(Vec3 v, Vec3* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_norm")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_norm")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_norm(Vec3 v);
+    public static partial Vec3 fx_math_vec3_norm(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_clamp_len")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_clamp_len")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_clamp_len(Vec3 v, float max_len);
+    public static partial Vec3 fx_math_vec3_clamp_len(Vec3 v, float max_len);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_min")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_min")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_min(Vec3 a, Vec3 b);
+    public static partial Vec3 fx_math_vec3_min(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_max")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_max")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_max(Vec3 a, Vec3 b);
+    public static partial Vec3 fx_math_vec3_max(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_clamp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_clamp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_clamp(Vec3 v, Vec3 low, Vec3 high);
+    public static partial Vec3 fx_math_vec3_clamp(Vec3 v, Vec3 low, Vec3 high);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_abs")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_abs")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_abs(Vec3 v);
+    public static partial Vec3 fx_math_vec3_abs(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_floor")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_floor")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_floor(Vec3 v);
+    public static partial Vec3 fx_math_vec3_floor(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_ceil")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_ceil")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_ceil(Vec3 v);
+    public static partial Vec3 fx_math_vec3_ceil(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_round")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_round")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_round(Vec3 v);
+    public static partial Vec3 fx_math_vec3_round(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_max_comp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_max_comp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_max_comp(Vec3 v);
+    public static partial float fx_math_vec3_max_comp(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_min_comp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_min_comp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_min_comp(Vec3 v);
+    public static partial float fx_math_vec3_min_comp(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_lerp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_lerp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_lerp(Vec3 a, Vec3 b, float t);
+    public static partial Vec3 fx_math_vec3_lerp(Vec3 a, Vec3 b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_reflect")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_reflect")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_reflect(Vec3 v, Vec3 normal);
+    public static partial Vec3 fx_math_vec3_reflect(Vec3 v, Vec3 normal);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_project")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_project")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_project(Vec3 v, Vec3 onto);
+    public static partial Vec3 fx_math_vec3_project(Vec3 v, Vec3 onto);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_reject")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_reject")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_reject(Vec3 v, Vec3 from);
+    public static partial Vec3 fx_math_vec3_reject(Vec3 v, Vec3 from);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_angle_between")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_angle_between")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_angle_between(Vec3 a, Vec3 b);
+    public static partial float fx_math_vec3_angle_between(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_move_towards")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_move_towards")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_move_towards(Vec3 v, Vec3 target, float max_delta);
+    public static partial Vec3 fx_math_vec3_move_towards(Vec3 v, Vec3 target, float max_delta);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_any_perp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_any_perp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec3_any_perp(Vec3 v);
+    public static partial Vec3 fx_math_vec3_any_perp(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec3_eql(Vec3 a, Vec3 b);
+    public static partial byte fx_math_vec3_eql(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec3_approx_eql(Vec3 a, Vec3 b);
+    public static partial byte fx_math_vec3_approx_eql(Vec3 a, Vec3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_is_finite")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_is_finite")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec3_is_finite(Vec3 v);
+    public static partial byte fx_math_vec3_is_finite(Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_make(float x, float y, float z, float w);
+    public static partial Vec4 fx_math_vec4_make(float x, float y, float z, float w);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_splat")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_splat")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_splat(float v);
+    public static partial Vec4 fx_math_vec4_splat(float v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_from_vec3")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_from_vec3")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_from_vec3(Vec3 v, float w);
+    public static partial Vec4 fx_math_vec4_from_vec3(Vec3 v, float w);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_xyz")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_xyz")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_vec4_xyz(Vec4 v);
+    public static partial Vec3 fx_math_vec4_xyz(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_add")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_add")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_add(Vec4 a, Vec4 b);
+    public static partial Vec4 fx_math_vec4_add(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_sub")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_sub")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_sub(Vec4 a, Vec4 b);
+    public static partial Vec4 fx_math_vec4_sub(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_mul")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_mul")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_mul(Vec4 a, Vec4 b);
+    public static partial Vec4 fx_math_vec4_mul(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_div")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_div")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_div(Vec4 a, Vec4 b);
+    public static partial Vec4 fx_math_vec4_div(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_scale(Vec4 v, float s);
+    public static partial Vec4 fx_math_vec4_scale(Vec4 v, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_neg")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_neg")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_neg(Vec4 v);
+    public static partial Vec4 fx_math_vec4_neg(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_mul_add")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_mul_add")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_mul_add(Vec4 a, Vec4 b, float s);
+    public static partial Vec4 fx_math_vec4_mul_add(Vec4 a, Vec4 b, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_dot")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_dot")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec4_dot(Vec4 a, Vec4 b);
+    public static partial float fx_math_vec4_dot(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_len_sq")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_len_sq")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec4_len_sq(Vec4 v);
+    public static partial float fx_math_vec4_len_sq(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_len")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_len")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec4_len(Vec4 v);
+    public static partial float fx_math_vec4_len(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_dist_sq")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_dist_sq")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec4_dist_sq(Vec4 a, Vec4 b);
+    public static partial float fx_math_vec4_dist_sq(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_dist")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_dist")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec4_dist(Vec4 a, Vec4 b);
+    public static partial float fx_math_vec4_dist(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_try_norm")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_try_norm")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec4_try_norm(Vec4 v, Vec4* @out);
+    public static partial byte fx_math_vec4_try_norm(Vec4 v, Vec4* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_norm")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_norm")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_norm(Vec4 v);
+    public static partial Vec4 fx_math_vec4_norm(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_min")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_min")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_min(Vec4 a, Vec4 b);
+    public static partial Vec4 fx_math_vec4_min(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_max")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_max")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_max(Vec4 a, Vec4 b);
+    public static partial Vec4 fx_math_vec4_max(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_clamp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_clamp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_clamp(Vec4 v, Vec4 low, Vec4 high);
+    public static partial Vec4 fx_math_vec4_clamp(Vec4 v, Vec4 low, Vec4 high);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_abs")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_abs")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_abs(Vec4 v);
+    public static partial Vec4 fx_math_vec4_abs(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_floor")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_floor")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_floor(Vec4 v);
+    public static partial Vec4 fx_math_vec4_floor(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_ceil")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_ceil")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_ceil(Vec4 v);
+    public static partial Vec4 fx_math_vec4_ceil(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_round")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_round")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_round(Vec4 v);
+    public static partial Vec4 fx_math_vec4_round(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_max_comp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_max_comp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec4_max_comp(Vec4 v);
+    public static partial float fx_math_vec4_max_comp(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_min_comp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_min_comp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec4_min_comp(Vec4 v);
+    public static partial float fx_math_vec4_min_comp(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_lerp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_lerp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_vec4_lerp(Vec4 a, Vec4 b, float t);
+    public static partial Vec4 fx_math_vec4_lerp(Vec4 a, Vec4 b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec4_eql(Vec4 a, Vec4 b);
+    public static partial byte fx_math_vec4_eql(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec4_approx_eql(Vec4 a, Vec4 b);
+    public static partial byte fx_math_vec4_approx_eql(Vec4 a, Vec4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_is_finite")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_is_finite")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec4_is_finite(Vec4 v);
+    public static partial byte fx_math_vec4_is_finite(Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_perspective_divide")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_perspective_divide")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_vec4_perspective_divide(Vec4 v, Vec3* @out);
+    public static partial byte fx_math_vec4_perspective_divide(Vec4 v, Vec3* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec2_at")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec2_at")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec2_at(Vec2 v, nuint i);
+    public static partial float fx_math_vec2_at(Vec2 v, nuint i);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec3_at")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec3_at")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec3_at(Vec3 v, nuint i);
+    public static partial float fx_math_vec3_at(Vec3 v, nuint i);
 
-    [LibraryImport(Library, EntryPoint = "fx_vec4_at")]
+    [LibraryImport(Library, EntryPoint = "fx_math_vec4_at")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_vec4_at(Vec4 v, nuint i);
+    public static partial float fx_math_vec4_at(Vec4 v, nuint i);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_identity")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_identity")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat2 fx_mat2_identity();
+    public static partial Mat2 fx_math_mat2_identity();
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_from_cols")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_from_cols")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat2 fx_mat2_from_cols(Vec2 c0, Vec2 c1);
+    public static partial Mat2 fx_math_mat2_from_cols(Vec2 c0, Vec2 c1);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_from_rows")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_from_rows")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat2 fx_mat2_from_rows(Vec2 r0, Vec2 r1);
+    public static partial Mat2 fx_math_mat2_from_rows(Vec2 r0, Vec2 r1);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_at")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_at")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_mat2_at(Mat2 m, nuint row, nuint col);
+    public static partial float fx_math_mat2_at(Mat2 m, nuint row, nuint col);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_from_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_from_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat2 fx_mat2_from_angle(float radians);
+    public static partial Mat2 fx_math_mat2_from_angle(float radians);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_from_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_from_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat2 fx_mat2_from_scale(Vec2 s);
+    public static partial Mat2 fx_math_mat2_from_scale(Vec2 s);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_mul_vec2")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_mul_vec2")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_mat2_mul_vec2(Mat2 m, Vec2 v);
+    public static partial Vec2 fx_math_mat2_mul_vec2(Mat2 m, Vec2 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_mul")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_mul")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat2 fx_mat2_mul(Mat2 a, Mat2 b);
+    public static partial Mat2 fx_math_mat2_mul(Mat2 a, Mat2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat2 fx_mat2_scale(Mat2 m, float s);
+    public static partial Mat2 fx_math_mat2_scale(Mat2 m, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_transpose")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_transpose")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat2 fx_mat2_transpose(Mat2 m);
+    public static partial Mat2 fx_math_mat2_transpose(Mat2 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_det")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_det")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_mat2_det(Mat2 m);
+    public static partial float fx_math_mat2_det(Mat2 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_inverse")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_inverse")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat2_inverse(Mat2 m, Mat2* @out);
+    public static partial byte fx_math_mat2_inverse(Mat2 m, Mat2* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat2_eql(Mat2 a, Mat2 b);
+    public static partial byte fx_math_mat2_eql(Mat2 a, Mat2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat2_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat2_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat2_approx_eql(Mat2 a, Mat2 b);
+    public static partial byte fx_math_mat2_approx_eql(Mat2 a, Mat2 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_make(float x, float y, float z, float w);
+    public static partial Quat fx_math_quat_make(float x, float y, float z, float w);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_identity")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_identity")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_identity();
+    public static partial Quat fx_math_quat_identity();
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_dot")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_dot")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_quat_dot(Quat a, Quat b);
+    public static partial float fx_math_quat_dot(Quat a, Quat b);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_len_sq")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_len_sq")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_quat_len_sq(Quat q);
+    public static partial float fx_math_quat_len_sq(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_len")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_len")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_quat_len(Quat q);
+    public static partial float fx_math_quat_len(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_norm")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_norm")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_norm(Quat q);
+    public static partial Quat fx_math_quat_norm(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_from_axis_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_from_axis_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_from_axis_angle(Vec3 axis, float radians);
+    public static partial Quat fx_math_quat_from_axis_angle(Vec3 axis, float radians);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_identity")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_identity")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_identity();
+    public static partial Mat3 fx_math_mat3_identity();
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_from_cols")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_from_cols")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_from_cols(Vec3 c0, Vec3 c1, Vec3 c2);
+    public static partial Mat3 fx_math_mat3_from_cols(Vec3 c0, Vec3 c1, Vec3 c2);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_from_rows")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_from_rows")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_from_rows(Vec3 r0, Vec3 r1, Vec3 r2);
+    public static partial Mat3 fx_math_mat3_from_rows(Vec3 r0, Vec3 r1, Vec3 r2);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_at")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_at")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_mat3_at(Mat3 m, nuint row, nuint col);
+    public static partial float fx_math_mat3_at(Mat3 m, nuint row, nuint col);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_from_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_from_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_from_scale(Vec3 s);
+    public static partial Mat3 fx_math_mat3_from_scale(Vec3 s);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_from_quat")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_from_quat")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_from_quat(Quat q);
+    public static partial Mat3 fx_math_mat3_from_quat(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_from_axis_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_from_axis_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_from_axis_angle(Vec3 axis, float radians);
+    public static partial Mat3 fx_math_mat3_from_axis_angle(Vec3 axis, float radians);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_mul_vec3")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_mul_vec3")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_mat3_mul_vec3(Mat3 m, Vec3 v);
+    public static partial Vec3 fx_math_mat3_mul_vec3(Mat3 m, Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_mul")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_mul")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_mul(Mat3 a, Mat3 b);
+    public static partial Mat3 fx_math_mat3_mul(Mat3 a, Mat3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_scale(Mat3 m, float s);
+    public static partial Mat3 fx_math_mat3_scale(Mat3 m, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_transpose")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_transpose")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat3_transpose(Mat3 m);
+    public static partial Mat3 fx_math_mat3_transpose(Mat3 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_det")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_det")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_mat3_det(Mat3 m);
+    public static partial float fx_math_mat3_det(Mat3 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_inverse")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_inverse")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat3_inverse(Mat3 m, Mat3* @out);
+    public static partial byte fx_math_mat3_inverse(Mat3 m, Mat3* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_normal_matrix")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_normal_matrix")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat3_normal_matrix(Mat3 m, Mat3* @out);
+    public static partial byte fx_math_mat3_normal_matrix(Mat3 m, Mat3* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_to_mat4")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_to_mat4")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat3_to_mat4(Mat3 m);
+    public static partial Mat4 fx_math_mat3_to_mat4(Mat3 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat3_eql(Mat3 a, Mat3 b);
+    public static partial byte fx_math_mat3_eql(Mat3 a, Mat3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat3_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat3_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat3_approx_eql(Mat3 a, Mat3 b);
+    public static partial byte fx_math_mat3_approx_eql(Mat3 a, Mat3 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_identity")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_identity")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_identity();
+    public static partial Mat4 fx_math_mat4_identity();
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_from_cols")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_from_cols")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_from_cols(Vec4 c0, Vec4 c1, Vec4 c2, Vec4 c3);
+    public static partial Mat4 fx_math_mat4_from_cols(Vec4 c0, Vec4 c1, Vec4 c2, Vec4 c3);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_from_rows")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_from_rows")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_from_rows(Vec4 r0, Vec4 r1, Vec4 r2, Vec4 r3);
+    public static partial Mat4 fx_math_mat4_from_rows(Vec4 r0, Vec4 r1, Vec4 r2, Vec4 r3);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_at")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_at")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_mat4_at(Mat4 m, nuint row, nuint col);
+    public static partial float fx_math_mat4_at(Mat4 m, nuint row, nuint col);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_row")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_row")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_mat4_row(Mat4 m, nuint i);
+    public static partial Vec4 fx_math_mat4_row(Mat4 m, nuint i);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_from_translation")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_from_translation")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_from_translation(Vec3 t);
+    public static partial Mat4 fx_math_mat4_from_translation(Vec3 t);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_from_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_from_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_from_scale(Vec3 s);
+    public static partial Mat4 fx_math_mat4_from_scale(Vec3 s);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_from_quat")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_from_quat")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_from_quat(Quat q);
+    public static partial Mat4 fx_math_mat4_from_quat(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_from_axis_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_from_axis_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_from_axis_angle(Vec3 axis, float radians);
+    public static partial Mat4 fx_math_mat4_from_axis_angle(Vec3 axis, float radians);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_from_trs")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_from_trs")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_from_trs(Vec3 position, Quat rotation, Vec3 s);
+    public static partial Mat4 fx_math_mat4_from_trs(Vec3 position, Quat rotation, Vec3 s);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_mul_vec4")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_mul_vec4")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec4 fx_mat4_mul_vec4(Mat4 m, Vec4 v);
+    public static partial Vec4 fx_math_mat4_mul_vec4(Mat4 m, Vec4 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_mul")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_mul")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_mul(Mat4 a, Mat4 b);
+    public static partial Mat4 fx_math_mat4_mul(Mat4 a, Mat4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_mul_point")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_mul_point")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_mat4_mul_point(Mat4 m, Vec3 v);
+    public static partial Vec3 fx_math_mat4_mul_point(Mat4 m, Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_mul_dir")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_mul_dir")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_mat4_mul_dir(Mat4 m, Vec3 v);
+    public static partial Vec3 fx_math_mat4_mul_dir(Mat4 m, Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_project")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_project")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat4_project(Mat4 m, Vec3 v, Vec3* @out);
+    public static partial byte fx_math_mat4_project(Mat4 m, Vec3 v, Vec3* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_scale_by")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_scale_by")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_scale_by(Mat4 m, float s);
+    public static partial Mat4 fx_math_mat4_scale_by(Mat4 m, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_add")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_add")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_add(Mat4 a, Mat4 b);
+    public static partial Mat4 fx_math_mat4_add(Mat4 a, Mat4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_transpose")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_transpose")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_transpose(Mat4 m);
+    public static partial Mat4 fx_math_mat4_transpose(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_to_mat3")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_to_mat3")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_mat4_to_mat3(Mat4 m);
+    public static partial Mat3 fx_math_mat4_to_mat3(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_translation")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_translation")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_mat4_translation(Mat4 m);
+    public static partial Vec3 fx_math_mat4_translation(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_scale_of")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_scale_of")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_mat4_scale_of(Mat4 m);
+    public static partial Vec3 fx_math_mat4_scale_of(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_normal_matrix")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_normal_matrix")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat4_normal_matrix(Mat4 m, Mat3* @out);
+    public static partial byte fx_math_mat4_normal_matrix(Mat4 m, Mat3* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_minor_det")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_minor_det")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_mat4_minor_det(Mat4 m, nuint skip_row, nuint skip_col);
+    public static partial float fx_math_mat4_minor_det(Mat4 m, nuint skip_row, nuint skip_col);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_det")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_det")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_mat4_det(Mat4 m);
+    public static partial float fx_math_mat4_det(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_inverse")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_inverse")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat4_inverse(Mat4 m, Mat4* @out);
+    public static partial byte fx_math_mat4_inverse(Mat4 m, Mat4* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_inverse_affine")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_inverse_affine")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat4_inverse_affine(Mat4 m, Mat4* @out);
+    public static partial byte fx_math_mat4_inverse_affine(Mat4 m, Mat4* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_inverse_rigid")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_inverse_rigid")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_mat4_inverse_rigid(Mat4 m);
+    public static partial Mat4 fx_math_mat4_inverse_rigid(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat4_eql(Mat4 a, Mat4 b);
+    public static partial byte fx_math_mat4_eql(Mat4 a, Mat4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat4_approx_eql(Mat4 a, Mat4 b);
+    public static partial byte fx_math_mat4_approx_eql(Mat4 a, Mat4 b);
 
-    [LibraryImport(Library, EntryPoint = "fx_mat4_is_finite")]
+    [LibraryImport(Library, EntryPoint = "fx_math_mat4_is_finite")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_mat4_is_finite(Mat4 m);
+    public static partial byte fx_math_mat4_is_finite(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_mul")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_mul")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_mul(Quat a, Quat b);
+    public static partial Quat fx_math_quat_mul(Quat a, Quat b);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_from_euler")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_from_euler")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_from_euler(float pitch, float yaw, float roll);
+    public static partial Quat fx_math_quat_from_euler(float pitch, float yaw, float roll);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_to_mat3")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_to_mat3")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_quat_to_mat3(Quat q);
+    public static partial Mat3 fx_math_quat_to_mat3(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_to_mat4")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_to_mat4")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_quat_to_mat4(Quat q);
+    public static partial Mat4 fx_math_quat_to_mat4(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_to_euler")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_to_euler")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Euler fx_quat_to_euler(Quat q);
+    public static partial Euler fx_math_quat_to_euler(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_from_to")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_from_to")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_from_to(Vec3 from, Vec3 to);
+    public static partial Quat fx_math_quat_from_to(Vec3 from, Vec3 to);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_from_mat3")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_from_mat3")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_from_mat3(Mat3 m);
+    public static partial Quat fx_math_quat_from_mat3(Mat3 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_from_mat4")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_from_mat4")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_from_mat4(Mat4 m);
+    public static partial Quat fx_math_quat_from_mat4(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_rotate")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_rotate")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_quat_rotate(Quat q, Vec3 v);
+    public static partial Vec3 fx_math_quat_rotate(Quat q, Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_conj")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_conj")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_conj(Quat q);
+    public static partial Quat fx_math_quat_conj(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_unrotate")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_unrotate")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_quat_unrotate(Quat q, Vec3 v);
+    public static partial Vec3 fx_math_quat_unrotate(Quat q, Vec3 v);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_inverse")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_inverse")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_inverse(Quat q);
+    public static partial Quat fx_math_quat_inverse(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_delta")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_delta")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_delta(Quat from, Quat to);
+    public static partial Quat fx_math_quat_delta(Quat from, Quat to);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_scale(Quat q, float s);
+    public static partial Quat fx_math_quat_scale(Quat q, float s);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_add")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_add")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_add(Quat a, Quat b);
+    public static partial Quat fx_math_quat_add(Quat a, Quat b);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_neg")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_neg")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_neg(Quat q);
+    public static partial Quat fx_math_quat_neg(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_nlerp_raw")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_nlerp_raw")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_nlerp_raw(Quat a, Quat b, float t);
+    public static partial Quat fx_math_quat_nlerp_raw(Quat a, Quat b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_slerp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_slerp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_slerp(Quat a, Quat b, float t);
+    public static partial Quat fx_math_quat_slerp(Quat a, Quat b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_nlerp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_nlerp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Quat fx_quat_nlerp(Quat a, Quat b, float t);
+    public static partial Quat fx_math_quat_nlerp(Quat a, Quat b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_angle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_angle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_quat_angle(Quat q);
+    public static partial float fx_math_quat_angle(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_axis")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_axis")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_quat_axis(Quat q);
+    public static partial Vec3 fx_math_quat_axis(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_angle_between")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_angle_between")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_quat_angle_between(Quat a, Quat b);
+    public static partial float fx_math_quat_angle_between(Quat a, Quat b);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_quat_eql(Quat a, Quat b);
+    public static partial byte fx_math_quat_eql(Quat a, Quat b);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_quat_approx_eql(Quat a, Quat b);
+    public static partial byte fx_math_quat_approx_eql(Quat a, Quat b);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_same_rotation")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_same_rotation")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_quat_same_rotation(Quat a, Quat b);
+    public static partial byte fx_math_quat_same_rotation(Quat a, Quat b);
 
-    [LibraryImport(Library, EntryPoint = "fx_quat_is_finite")]
+    [LibraryImport(Library, EntryPoint = "fx_math_quat_is_finite")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_quat_is_finite(Quat q);
+    public static partial byte fx_math_quat_is_finite(Quat q);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_identity")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_identity")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_identity();
+    public static partial Transform fx_math_transform_identity();
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_make(Vec3 translation, Quat rotation, Vec3 scale);
+    public static partial Transform fx_math_transform_make(Vec3 translation, Quat rotation, Vec3 scale);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_from_mat4")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_from_mat4")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_from_mat4(Mat4 m);
+    public static partial Transform fx_math_transform_from_mat4(Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_to_mat4")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_to_mat4")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_transform_to_mat4(Transform t);
+    public static partial Mat4 fx_math_transform_to_mat4(Transform t);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_to_mat3")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_to_mat3")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat3 fx_transform_to_mat3(Transform t);
+    public static partial Mat3 fx_math_transform_to_mat3(Transform t);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_apply")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_apply")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_transform_apply(Transform t, Vec3 p);
+    public static partial Vec3 fx_math_transform_apply(Transform t, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_apply_dir")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_apply_dir")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_transform_apply_dir(Transform t, Vec3 d);
+    public static partial Vec3 fx_math_transform_apply_dir(Transform t, Vec3 d);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_apply_inverse")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_apply_inverse")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_transform_apply_inverse(Transform t, Vec3 p);
+    public static partial Vec3 fx_math_transform_apply_inverse(Transform t, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_mul")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_mul")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_mul(Transform a, Transform b);
+    public static partial Transform fx_math_transform_mul(Transform a, Transform b);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_inverse")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_inverse")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_inverse(Transform t);
+    public static partial Transform fx_math_transform_inverse(Transform t);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_relative_to")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_relative_to")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_relative_to(Transform t, Transform parent);
+    public static partial Transform fx_math_transform_relative_to(Transform t, Transform parent);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_moved_locally")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_moved_locally")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_moved_locally(Transform t, Vec3 delta);
+    public static partial Transform fx_math_transform_moved_locally(Transform t, Vec3 delta);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_facing")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_facing")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_facing(Transform t, Vec3 target, Vec3 up_hint);
+    public static partial Transform fx_math_transform_facing(Transform t, Vec3 target, Vec3 up_hint);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_lerp")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_lerp")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_lerp(Transform a, Transform b, float t);
+    public static partial Transform fx_math_transform_lerp(Transform a, Transform b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_lerp_fast")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_lerp_fast")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Transform fx_transform_lerp_fast(Transform a, Transform b, float t);
+    public static partial Transform fx_math_transform_lerp_fast(Transform a, Transform b, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_transform_eql(Transform a, Transform b);
+    public static partial byte fx_math_transform_eql(Transform a, Transform b);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_transform_approx_eql(Transform a, Transform b);
+    public static partial byte fx_math_transform_approx_eql(Transform a, Transform b);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_is_finite")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_is_finite")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_transform_is_finite(Transform t);
+    public static partial byte fx_math_transform_is_finite(Transform t);
 
-    [LibraryImport(Library, EntryPoint = "fx_transform_has_uniform_scale")]
+    [LibraryImport(Library, EntryPoint = "fx_math_transform_has_uniform_scale")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_transform_has_uniform_scale(Transform t);
+    public static partial byte fx_math_transform_has_uniform_scale(Transform t);
 
-    [LibraryImport(Library, EntryPoint = "fx_clip_gl")]
+    [LibraryImport(Library, EntryPoint = "fx_math_clip_gl")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Clip fx_clip_gl();
+    public static partial Clip fx_math_clip_gl();
 
-    [LibraryImport(Library, EntryPoint = "fx_clip_vulkan")]
+    [LibraryImport(Library, EntryPoint = "fx_math_clip_vulkan")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Clip fx_clip_vulkan();
+    public static partial Clip fx_math_clip_vulkan();
 
-    [LibraryImport(Library, EntryPoint = "fx_clip_d3d")]
+    [LibraryImport(Library, EntryPoint = "fx_math_clip_d3d")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Clip fx_clip_d3d();
+    public static partial Clip fx_math_clip_d3d();
 
-    [LibraryImport(Library, EntryPoint = "fx_clip_depth_range")]
+    [LibraryImport(Library, EntryPoint = "fx_math_clip_depth_range")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial void fx_clip_depth_range(Clip clip, float* near_depth, float* far_depth);
+    public static partial void fx_math_clip_depth_range(Clip clip, float* near_depth, float* far_depth);
 
-    [LibraryImport(Library, EntryPoint = "fx_proj_flip_y")]
+    [LibraryImport(Library, EntryPoint = "fx_math_proj_flip_y")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_proj_flip_y(Mat4 m, Clip clip);
+    public static partial Mat4 fx_math_proj_flip_y(Mat4 m, Clip clip);
 
-    [LibraryImport(Library, EntryPoint = "fx_perspective")]
+    [LibraryImport(Library, EntryPoint = "fx_math_perspective")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_perspective(PerspectiveDesc o);
+    public static partial Mat4 fx_math_perspective(PerspectiveDesc o);
 
-    [LibraryImport(Library, EntryPoint = "fx_infinite_perspective")]
+    [LibraryImport(Library, EntryPoint = "fx_math_infinite_perspective")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_infinite_perspective(InfinitePerspectiveDesc o);
+    public static partial Mat4 fx_math_infinite_perspective(InfinitePerspectiveDesc o);
 
-    [LibraryImport(Library, EntryPoint = "fx_frustum_matrix")]
+    [LibraryImport(Library, EntryPoint = "fx_math_frustum_matrix")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_frustum_matrix(BoxProjection o);
+    public static partial Mat4 fx_math_frustum_matrix(BoxProjection o);
 
-    [LibraryImport(Library, EntryPoint = "fx_orthographic")]
+    [LibraryImport(Library, EntryPoint = "fx_math_orthographic")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_orthographic(BoxProjection o);
+    public static partial Mat4 fx_math_orthographic(BoxProjection o);
 
-    [LibraryImport(Library, EntryPoint = "fx_screen")]
+    [LibraryImport(Library, EntryPoint = "fx_math_screen")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_screen(float width, float height, Clip clip);
+    public static partial Mat4 fx_math_screen(float width, float height, Clip clip);
 
-    [LibraryImport(Library, EntryPoint = "fx_look_towards")]
+    [LibraryImport(Library, EntryPoint = "fx_math_look_towards")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_look_towards(Vec3 eye, Vec3 direction, Vec3 up, Handedness handedness);
+    public static partial Mat4 fx_math_look_towards(Vec3 eye, Vec3 direction, Vec3 up, Handedness handedness);
 
-    [LibraryImport(Library, EntryPoint = "fx_look_at")]
+    [LibraryImport(Library, EntryPoint = "fx_math_look_at")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Mat4 fx_look_at(Vec3 eye, Vec3 target, Vec3 up, Handedness handedness);
+    public static partial Mat4 fx_math_look_at(Vec3 eye, Vec3 target, Vec3 up, Handedness handedness);
 
-    [LibraryImport(Library, EntryPoint = "fx_unproject")]
+    [LibraryImport(Library, EntryPoint = "fx_math_unproject")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_unproject(Mat4 inverse_view_proj, Vec3 ndc, Vec3* @out);
+    public static partial byte fx_math_unproject(Mat4 inverse_view_proj, Vec3 ndc, Vec3* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_pixel_to_ndc")]
+    [LibraryImport(Library, EntryPoint = "fx_math_pixel_to_ndc")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec2 fx_pixel_to_ndc(Vec2 pixel, float width, float height, Clip clip);
+    public static partial Vec2 fx_math_pixel_to_ndc(Vec2 pixel, float width, float height, Clip clip);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_empty")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_empty")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_empty();
+    public static partial Aabb fx_math_aabb_empty();
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_infinite")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_infinite")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_infinite();
+    public static partial Aabb fx_math_aabb_infinite();
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_make(Vec3 min, Vec3 max);
+    public static partial Aabb fx_math_aabb_make(Vec3 min, Vec3 max);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_from_center_extents")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_from_center_extents")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_from_center_extents(Vec3 center, Vec3 half_size);
+    public static partial Aabb fx_math_aabb_from_center_extents(Vec3 center, Vec3 half_size);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_expand")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_expand")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_expand(Aabb b, Vec3 p);
+    public static partial Aabb fx_math_aabb_expand(Aabb b, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_from_points")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_from_points")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_from_points(Vec3* points, nuint count);
+    public static partial Aabb fx_math_aabb_from_points(Vec3* points, nuint count);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_center")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_center")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_aabb_center(Aabb b);
+    public static partial Vec3 fx_math_aabb_center(Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_extents")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_extents")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_aabb_extents(Aabb b);
+    public static partial Vec3 fx_math_aabb_extents(Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_size")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_size")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_aabb_size(Aabb b);
+    public static partial Vec3 fx_math_aabb_size(Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_is_empty")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_is_empty")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_aabb_is_empty(Aabb b);
+    public static partial byte fx_math_aabb_is_empty(Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_volume")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_volume")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_aabb_volume(Aabb b);
+    public static partial float fx_math_aabb_volume(Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_surface_area")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_surface_area")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_aabb_surface_area(Aabb b);
+    public static partial float fx_math_aabb_surface_area(Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_corners")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_corners")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial void fx_aabb_corners(Aabb b, Vec3* @out);
+    public static partial void fx_math_aabb_corners(Aabb b, Vec3* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_contains")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_contains")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_aabb_contains(Aabb b, Vec3 p);
+    public static partial byte fx_math_aabb_contains(Aabb b, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_contains_aabb")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_contains_aabb")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_aabb_contains_aabb(Aabb b, Aabb other);
+    public static partial byte fx_math_aabb_contains_aabb(Aabb b, Aabb other);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_intersects")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_intersects")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_aabb_intersects(Aabb a, Aabb b);
+    public static partial byte fx_math_aabb_intersects(Aabb a, Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_grow")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_grow")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_grow(Aabb b, float amount);
+    public static partial Aabb fx_math_aabb_grow(Aabb b, float amount);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_union")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_union")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_union(Aabb a, Aabb b);
+    public static partial Aabb fx_math_aabb_union(Aabb a, Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_intersection")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_intersection")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_intersection(Aabb a, Aabb b);
+    public static partial Aabb fx_math_aabb_intersection(Aabb a, Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_closest_point")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_closest_point")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_aabb_closest_point(Aabb b, Vec3 p);
+    public static partial Vec3 fx_math_aabb_closest_point(Aabb b, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_distance_sq")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_distance_sq")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_aabb_distance_sq(Aabb b, Vec3 p);
+    public static partial float fx_math_aabb_distance_sq(Aabb b, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_distance")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_distance")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_aabb_distance(Aabb b, Vec3 p);
+    public static partial float fx_math_aabb_distance(Aabb b, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_transformed")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_transformed")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_aabb_transformed(Aabb b, Mat4 m);
+    public static partial Aabb fx_math_aabb_transformed(Aabb b, Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_aabb_eql(Aabb a, Aabb b);
+    public static partial byte fx_math_aabb_eql(Aabb a, Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_aabb_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_aabb_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_aabb_approx_eql(Aabb a, Aabb b);
+    public static partial byte fx_math_aabb_approx_eql(Aabb a, Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Sphere fx_sphere_make(Vec3 center, float radius);
+    public static partial Sphere fx_math_sphere_make(Vec3 center, float radius);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_empty")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_empty")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Sphere fx_sphere_empty();
+    public static partial Sphere fx_math_sphere_empty();
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_is_empty")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_is_empty")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_sphere_is_empty(Sphere s);
+    public static partial byte fx_math_sphere_is_empty(Sphere s);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_from_points")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_from_points")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Sphere fx_sphere_from_points(Vec3* points, nuint count);
+    public static partial Sphere fx_math_sphere_from_points(Vec3* points, nuint count);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_from_aabb")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_from_aabb")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Sphere fx_sphere_from_aabb(Aabb b);
+    public static partial Sphere fx_math_sphere_from_aabb(Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_aabb")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_aabb")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Aabb fx_sphere_aabb(Sphere s);
+    public static partial Aabb fx_math_sphere_aabb(Sphere s);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_contains")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_contains")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_sphere_contains(Sphere s, Vec3 p);
+    public static partial byte fx_math_sphere_contains(Sphere s, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_contains_sphere")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_contains_sphere")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_sphere_contains_sphere(Sphere s, Sphere other);
+    public static partial byte fx_math_sphere_contains_sphere(Sphere s, Sphere other);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_intersects")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_intersects")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_sphere_intersects(Sphere a, Sphere b);
+    public static partial byte fx_math_sphere_intersects(Sphere a, Sphere b);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_intersects_aabb")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_intersects_aabb")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_sphere_intersects_aabb(Sphere s, Aabb b);
+    public static partial byte fx_math_sphere_intersects_aabb(Sphere s, Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_closest_point")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_closest_point")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_sphere_closest_point(Sphere s, Vec3 p);
+    public static partial Vec3 fx_math_sphere_closest_point(Sphere s, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_distance")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_distance")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_sphere_distance(Sphere s, Vec3 p);
+    public static partial float fx_math_sphere_distance(Sphere s, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_transformed")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_transformed")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Sphere fx_sphere_transformed(Sphere s, Mat4 m);
+    public static partial Sphere fx_math_sphere_transformed(Sphere s, Mat4 m);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_sphere_eql(Sphere a, Sphere b);
+    public static partial byte fx_math_sphere_eql(Sphere a, Sphere b);
 
-    [LibraryImport(Library, EntryPoint = "fx_sphere_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_sphere_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_sphere_approx_eql(Sphere a, Sphere b);
+    public static partial byte fx_math_sphere_approx_eql(Sphere a, Sphere b);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Plane fx_plane_make(Vec3 unit_normal, float d);
+    public static partial Plane fx_math_plane_make(Vec3 unit_normal, float d);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_from_point_normal")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_from_point_normal")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Plane fx_plane_from_point_normal(Vec3 point, Vec3 normal);
+    public static partial Plane fx_math_plane_from_point_normal(Vec3 point, Vec3 normal);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_from_points")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_from_points")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Plane fx_plane_from_points(Vec3 a, Vec3 b, Vec3 c);
+    public static partial Plane fx_math_plane_from_points(Vec3 a, Vec3 b, Vec3 c);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_normalized")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_normalized")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Plane fx_plane_normalized(Plane p);
+    public static partial Plane fx_math_plane_normalized(Plane p);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_distance")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_distance")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_plane_distance(Plane p, Vec3 point);
+    public static partial float fx_math_plane_distance(Plane p, Vec3 point);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_classify")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_classify")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial PlaneSide fx_plane_classify(Plane p, Vec3 point, float tolerance);
+    public static partial PlaneSide fx_math_plane_classify(Plane p, Vec3 point, float tolerance);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_project")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_project")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_plane_project(Plane p, Vec3 point);
+    public static partial Vec3 fx_math_plane_project(Plane p, Vec3 point);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_reflect_point")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_reflect_point")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_plane_reflect_point(Plane p, Vec3 point);
+    public static partial Vec3 fx_math_plane_reflect_point(Plane p, Vec3 point);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_flipped")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_flipped")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Plane fx_plane_flipped(Plane p);
+    public static partial Plane fx_math_plane_flipped(Plane p);
 
-    [LibraryImport(Library, EntryPoint = "fx_plane_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_plane_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_plane_approx_eql(Plane a, Plane b);
+    public static partial byte fx_math_plane_approx_eql(Plane a, Plane b);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_make")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_make")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Ray fx_ray_make(Vec3 origin, Vec3 direction);
+    public static partial Ray fx_math_ray_make(Vec3 origin, Vec3 direction);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_between")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_between")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Ray fx_ray_between(Vec3 from, Vec3 to);
+    public static partial Ray fx_math_ray_between(Vec3 from, Vec3 to);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_at")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_at")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_ray_at(Ray r, float t);
+    public static partial Vec3 fx_math_ray_at(Ray r, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_closest_point")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_closest_point")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Vec3 fx_ray_closest_point(Ray r, Vec3 p);
+    public static partial Vec3 fx_math_ray_closest_point(Ray r, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_distance")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_distance")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ray_distance(Ray r, Vec3 p);
+    public static partial float fx_math_ray_distance(Ray r, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_intersect_plane")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_intersect_plane")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_ray_intersect_plane(Ray r, Plane p, float* t_out);
+    public static partial byte fx_math_ray_intersect_plane(Ray r, Plane p, float* t_out);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_intersect_sphere")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_intersect_sphere")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_ray_intersect_sphere(Ray r, Sphere s, float* t_out);
+    public static partial byte fx_math_ray_intersect_sphere(Ray r, Sphere s, float* t_out);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_intersect_aabb")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_intersect_aabb")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_ray_intersect_aabb(Ray r, Aabb b, float* t_out);
+    public static partial byte fx_math_ray_intersect_aabb(Ray r, Aabb b, float* t_out);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_intersect_triangle")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_intersect_triangle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_ray_intersect_triangle(Ray r, Vec3 a, Vec3 b, Vec3 c, TriangleHit* @out);
+    public static partial byte fx_math_ray_intersect_triangle(Ray r, Vec3 a, Vec3 b, Vec3 c, TriangleHit* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_through_pixel")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_through_pixel")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_ray_through_pixel(Mat4 inverse_view_proj, Vec2 pixel, float width, float height, Clip clip, Ray* @out);
+    public static partial byte fx_math_ray_through_pixel(Mat4 inverse_view_proj, Vec2 pixel, float width, float height, Clip clip, Ray* @out);
 
-    [LibraryImport(Library, EntryPoint = "fx_ray_approx_eql")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ray_approx_eql")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_ray_approx_eql(Ray a, Ray b);
+    public static partial byte fx_math_ray_approx_eql(Ray a, Ray b);
 
-    [LibraryImport(Library, EntryPoint = "fx_frustum_from_view_projection")]
+    [LibraryImport(Library, EntryPoint = "fx_math_frustum_from_view_projection")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Frustum fx_frustum_from_view_projection(Mat4 m, Clip clip);
+    public static partial Frustum fx_math_frustum_from_view_projection(Mat4 m, Clip clip);
 
-    [LibraryImport(Library, EntryPoint = "fx_frustum_contains_point")]
+    [LibraryImport(Library, EntryPoint = "fx_math_frustum_contains_point")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_frustum_contains_point(Frustum* f, Vec3 p);
+    public static partial byte fx_math_frustum_contains_point(Frustum* f, Vec3 p);
 
-    [LibraryImport(Library, EntryPoint = "fx_frustum_test_sphere")]
+    [LibraryImport(Library, EntryPoint = "fx_math_frustum_test_sphere")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Containment fx_frustum_test_sphere(Frustum* f, Sphere s);
+    public static partial Containment fx_math_frustum_test_sphere(Frustum* f, Sphere s);
 
-    [LibraryImport(Library, EntryPoint = "fx_frustum_test_aabb")]
+    [LibraryImport(Library, EntryPoint = "fx_math_frustum_test_aabb")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial Containment fx_frustum_test_aabb(Frustum* f, Aabb b);
+    public static partial Containment fx_math_frustum_test_aabb(Frustum* f, Aabb b);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_linear")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_linear")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_linear(float t);
+    public static partial float fx_math_ease_linear(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quad_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quad_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quad_in(float t);
+    public static partial float fx_math_ease_quad_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quad_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quad_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quad_out(float t);
+    public static partial float fx_math_ease_quad_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quad_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quad_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quad_in_out(float t);
+    public static partial float fx_math_ease_quad_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_cubic_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_cubic_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_cubic_in(float t);
+    public static partial float fx_math_ease_cubic_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_cubic_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_cubic_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_cubic_out(float t);
+    public static partial float fx_math_ease_cubic_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_cubic_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_cubic_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_cubic_in_out(float t);
+    public static partial float fx_math_ease_cubic_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quart_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quart_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quart_in(float t);
+    public static partial float fx_math_ease_quart_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quart_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quart_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quart_out(float t);
+    public static partial float fx_math_ease_quart_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quart_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quart_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quart_in_out(float t);
+    public static partial float fx_math_ease_quart_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quint_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quint_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quint_in(float t);
+    public static partial float fx_math_ease_quint_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quint_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quint_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quint_out(float t);
+    public static partial float fx_math_ease_quint_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_quint_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_quint_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_quint_in_out(float t);
+    public static partial float fx_math_ease_quint_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_sine_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_sine_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_sine_in(float t);
+    public static partial float fx_math_ease_sine_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_sine_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_sine_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_sine_out(float t);
+    public static partial float fx_math_ease_sine_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_sine_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_sine_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_sine_in_out(float t);
+    public static partial float fx_math_ease_sine_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_expo_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_expo_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_expo_in(float t);
+    public static partial float fx_math_ease_expo_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_expo_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_expo_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_expo_out(float t);
+    public static partial float fx_math_ease_expo_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_expo_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_expo_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_expo_in_out(float t);
+    public static partial float fx_math_ease_expo_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_circ_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_circ_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_circ_in(float t);
+    public static partial float fx_math_ease_circ_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_circ_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_circ_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_circ_out(float t);
+    public static partial float fx_math_ease_circ_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_circ_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_circ_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_circ_in_out(float t);
+    public static partial float fx_math_ease_circ_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_back_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_back_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_back_in(float t);
+    public static partial float fx_math_ease_back_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_back_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_back_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_back_out(float t);
+    public static partial float fx_math_ease_back_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_back_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_back_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_back_in_out(float t);
+    public static partial float fx_math_ease_back_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_elastic_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_elastic_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_elastic_in(float t);
+    public static partial float fx_math_ease_elastic_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_elastic_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_elastic_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_elastic_out(float t);
+    public static partial float fx_math_ease_elastic_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_elastic_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_elastic_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_elastic_in_out(float t);
+    public static partial float fx_math_ease_elastic_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_bounce_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_bounce_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_bounce_out(float t);
+    public static partial float fx_math_ease_bounce_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_bounce_in")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_bounce_in")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_bounce_in(float t);
+    public static partial float fx_math_ease_bounce_in(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_bounce_in_out")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_bounce_in_out")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_bounce_in_out(float t);
+    public static partial float fx_math_ease_bounce_in_out(float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_apply")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_apply")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial float fx_ease_apply(Ease kind, float t);
+    public static partial float fx_math_ease_apply(Ease kind, float t);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_overshoots")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_overshoots")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_ease_overshoots(Ease kind);
+    public static partial byte fx_math_ease_overshoots(Ease kind);
 
-    [LibraryImport(Library, EntryPoint = "fx_ease_is_monotonic")]
+    [LibraryImport(Library, EntryPoint = "fx_math_ease_is_monotonic")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     [SuppressGCTransition]
-    public static partial byte fx_ease_is_monotonic(Ease kind);
+    public static partial byte fx_math_ease_is_monotonic(Ease kind);
 }

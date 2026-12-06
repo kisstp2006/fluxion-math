@@ -93,7 +93,7 @@ pub const Mat2 = extern struct {
 
     /// A turn of `radians` anticlockwise.
     pub fn fromAngle(radians: f32) Mat2 {
-        return fxAs(Mat2, fxCall(fxc.fx_mat2_from_angle, .{radians}));
+        return fxAs(Mat2, fxCall(fxc.fx_math_mat2_from_angle, .{radians}));
     }
 
     pub inline fn fromScale(s: Vec2) Mat2 {
@@ -101,38 +101,38 @@ pub const Mat2 = extern struct {
     }
 
     pub fn mul(a: Mat2, b: Mat2) Mat2 {
-        return fxAs(Mat2, fxCall(fxc.fx_mat2_mul, .{ a, b }));
+        return fxAs(Mat2, fxCall(fxc.fx_math_mat2_mul, .{ a, b }));
     }
 
     pub inline fn mulVec2(self: Mat2, v: Vec2) Vec2 {
-        return fxAs(Vec2, fxCall(fxc.fx_mat2_mul_vec2, .{ self, v }));
+        return fxAs(Vec2, fxCall(fxc.fx_math_mat2_mul_vec2, .{ self, v }));
     }
 
     pub inline fn scale(self: Mat2, s: f32) Mat2 {
-        return fxAs(Mat2, fxCall(fxc.fx_mat2_scale, .{ self, s }));
+        return fxAs(Mat2, fxCall(fxc.fx_math_mat2_scale, .{ self, s }));
     }
 
     pub inline fn transpose(self: Mat2) Mat2 {
-        return fxAs(Mat2, fxCall(fxc.fx_mat2_transpose, .{self}));
+        return fxAs(Mat2, fxCall(fxc.fx_math_mat2_transpose, .{self}));
     }
 
     pub inline fn det(self: Mat2) f32 {
-        return fxCall(fxc.fx_mat2_det, .{self});
+        return fxCall(fxc.fx_math_mat2_det, .{self});
     }
 
     /// Null where the matrix flattens the plane and has no inverse.
     pub fn inverse(self: Mat2) ?Mat2 {
         var out: Mat2 = undefined;
-        if (!fxCall(fxc.fx_mat2_inverse, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_mat2_inverse, .{ self, &out })) return null;
         return out;
     }
 
     pub fn eql(a: Mat2, b: Mat2) bool {
-        return fxCall(fxc.fx_mat2_eql, .{ a, b });
+        return fxCall(fxc.fx_math_mat2_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Mat2, b: Mat2) bool {
-        return fxCall(fxc.fx_mat2_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_mat2_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Mat2, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -185,37 +185,37 @@ pub const Mat3 = extern struct {
     /// normalised first, so one that has drifted still gives a rotation rather
     /// than a rotation with a scale baked into it.
     pub fn fromQuat(q: Quat) Mat3 {
-        return fxAs(Mat3, fxCall(fxc.fx_mat3_from_quat, .{q}));
+        return fxAs(Mat3, fxCall(fxc.fx_math_mat3_from_quat, .{q}));
     }
 
     pub fn fromAxisAngle(axis: Vec3, radians: f32) Mat3 {
-        return fxAs(Mat3, fxCall(fxc.fx_mat3_from_axis_angle, .{ axis, radians }));
+        return fxAs(Mat3, fxCall(fxc.fx_math_mat3_from_axis_angle, .{ axis, radians }));
     }
 
     pub fn mul(a: Mat3, b: Mat3) Mat3 {
-        return fxAs(Mat3, fxCall(fxc.fx_mat3_mul, .{ a, b }));
+        return fxAs(Mat3, fxCall(fxc.fx_math_mat3_mul, .{ a, b }));
     }
 
     pub inline fn mulVec3(self: Mat3, v: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_mat3_mul_vec3, .{ self, v }));
+        return fxAs(Vec3, fxCall(fxc.fx_math_mat3_mul_vec3, .{ self, v }));
     }
 
     pub inline fn scale(self: Mat3, s: f32) Mat3 {
-        return fxAs(Mat3, fxCall(fxc.fx_mat3_scale, .{ self, s }));
+        return fxAs(Mat3, fxCall(fxc.fx_math_mat3_scale, .{ self, s }));
     }
 
     pub inline fn transpose(self: Mat3) Mat3 {
-        return fxAs(Mat3, fxCall(fxc.fx_mat3_transpose, .{self}));
+        return fxAs(Mat3, fxCall(fxc.fx_math_mat3_transpose, .{self}));
     }
 
     pub fn det(self: Mat3) f32 {
-        return fxCall(fxc.fx_mat3_det, .{self});
+        return fxCall(fxc.fx_math_mat3_det, .{self});
     }
 
     /// Null where the matrix flattens space and has no inverse.
     pub fn inverse(self: Mat3) ?Mat3 {
         var out: Mat3 = undefined;
-        if (!fxCall(fxc.fx_mat3_inverse, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_mat3_inverse, .{ self, &out })) return null;
         return out;
     }
 
@@ -228,22 +228,22 @@ pub const Mat3 = extern struct {
     /// only worth calling where a non-uniform scale is in play.
     pub fn normalMatrix(self: Mat3) ?Mat3 {
         var out: Mat3 = undefined;
-        if (!fxCall(fxc.fx_mat3_normal_matrix, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_mat3_normal_matrix, .{ self, &out })) return null;
         return out;
     }
 
     /// The upper-left of a 4x4, which for a model matrix is its rotation and
     /// scale without its translation.
     pub inline fn mat4(self: Mat3) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat3_to_mat4, .{self}));
+        return fxAs(Mat4, fxCall(fxc.fx_math_mat3_to_mat4, .{self}));
     }
 
     pub fn eql(a: Mat3, b: Mat3) bool {
-        return fxCall(fxc.fx_mat3_eql, .{ a, b });
+        return fxCall(fxc.fx_math_mat3_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Mat3, b: Mat3) bool {
-        return fxCall(fxc.fx_mat3_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_mat3_approx_eql, .{ a, b });
     }
 
     pub fn format(self: Mat3, w: *std.Io.Writer) std.Io.Writer.Error!void {
@@ -312,23 +312,23 @@ pub const Mat4 = extern struct {
     }
 
     pub fn fromQuat(q: Quat) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat4_from_quat, .{q}));
+        return fxAs(Mat4, fxCall(fxc.fx_math_mat4_from_quat, .{q}));
     }
 
     pub fn fromAxisAngle(axis: Vec3, radians: f32) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat4_from_axis_angle, .{ axis, radians }));
+        return fxAs(Mat4, fxCall(fxc.fx_math_mat4_from_axis_angle, .{ axis, radians }));
     }
 
     /// Translation, rotation and scale in the order that means "scale it,
     /// then turn it, then put it there" - which is the order a scene graph
     /// wants and the only one that does not shear.
     pub fn fromTrs(position: Vec3, rotation: Quat, s: Vec3) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat4_from_trs, .{ position, rotation, s }));
+        return fxAs(Mat4, fxCall(fxc.fx_math_mat4_from_trs, .{ position, rotation, s }));
     }
 
     // -- applying one --
 
-    // The four below are the header's fx_mat4_mul_vec4 written here with
+    // The four below are the header's fx_math_mat4_mul_vec4 written here with
     // `@Vector`: ((c0 x + c1 y) + c2 z) + c3 w, two roundings a term and no
     // fused multiply-add, which is the header's sum in the header's order, so
     // the same bits. Zig contracts nothing unless asked (`@setFloatMode`), and
@@ -370,20 +370,20 @@ pub const Mat4 = extern struct {
     /// where the point lands on the eye plane and has no projection.
     pub fn project(self: Mat4, v: Vec3) ?Vec3 {
         var out: Vec3 = undefined;
-        if (!fxCall(fxc.fx_mat4_project, .{ self, v, &out })) return null;
+        if (!fxCall(fxc.fx_math_mat4_project, .{ self, v, &out })) return null;
         return out;
     }
 
     pub inline fn scaleBy(self: Mat4, s: f32) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat4_scale_by, .{ self, s }));
+        return fxAs(Mat4, fxCall(fxc.fx_math_mat4_scale_by, .{ self, s }));
     }
 
     pub fn add(a: Mat4, b: Mat4) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat4_add, .{ a, b }));
+        return fxAs(Mat4, fxCall(fxc.fx_math_mat4_add, .{ a, b }));
     }
 
     pub inline fn transpose(self: Mat4) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat4_transpose, .{self}));
+        return fxAs(Mat4, fxCall(fxc.fx_math_mat4_transpose, .{self}));
     }
 
     // -- taking one apart --
@@ -391,7 +391,7 @@ pub const Mat4 = extern struct {
     /// The upper-left 3x3: the rotation and scale, with the translation left
     /// behind.
     pub inline fn mat3(self: Mat4) Mat3 {
-        return fxAs(Mat3, fxCall(fxc.fx_mat4_to_mat3, .{self}));
+        return fxAs(Mat3, fxCall(fxc.fx_math_mat4_to_mat3, .{self}));
     }
 
     /// Where this matrix puts the origin.
@@ -402,21 +402,21 @@ pub const Mat4 = extern struct {
     /// The length of each of the first three columns: how much this matrix
     /// stretches along each of its own axes.
     pub fn scaleOf(self: Mat4) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_mat4_scale_of, .{self}));
+        return fxAs(Vec3, fxCall(fxc.fx_math_mat4_scale_of, .{self}));
     }
 
     /// The matrix that takes normals where this one takes positions. See
     /// `Mat3.normalMatrix`.
     pub fn normalMatrix(self: Mat4) ?Mat3 {
         var out: Mat3 = undefined;
-        if (!fxCall(fxc.fx_mat4_normal_matrix, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_mat4_normal_matrix, .{ self, &out })) return null;
         return out;
     }
 
     // -- inverses --
 
     pub fn det(self: Mat4) f32 {
-        return fxCall(fxc.fx_mat4_det, .{self});
+        return fxCall(fxc.fx_math_mat4_det, .{self});
     }
 
     /// The determinant of the 3x3 left when one row and one column are struck
@@ -447,7 +447,7 @@ pub const Mat4 = extern struct {
     /// the work.
     pub fn inverse(self: Mat4) ?Mat4 {
         var out: Mat4 = undefined;
-        if (!fxCall(fxc.fx_mat4_inverse, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_mat4_inverse, .{ self, &out })) return null;
         return out;
     }
 
@@ -462,7 +462,7 @@ pub const Mat4 = extern struct {
     /// knows which kind of matrix this is.
     pub fn inverseAffine(self: Mat4) ?Mat4 {
         var out: Mat4 = undefined;
-        if (!fxCall(fxc.fx_mat4_inverse_affine, .{ self, &out })) return null;
+        if (!fxCall(fxc.fx_math_mat4_inverse_affine, .{ self, &out })) return null;
         return out;
     }
 
@@ -473,7 +473,7 @@ pub const Mat4 = extern struct {
     /// A matrix with a scale in it will come back wrong. `inverseAffine`
     /// costs a little more and does not care.
     pub fn inverseRigid(self: Mat4) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat4_inverse_rigid, .{self}));
+        return fxAs(Mat4, fxCall(fxc.fx_math_mat4_inverse_rigid, .{self}));
     }
 
     // -- interop --
@@ -496,15 +496,15 @@ pub const Mat4 = extern struct {
     }
 
     pub fn eql(a: Mat4, b: Mat4) bool {
-        return fxCall(fxc.fx_mat4_eql, .{ a, b });
+        return fxCall(fxc.fx_math_mat4_eql, .{ a, b });
     }
 
     pub fn approxEql(a: Mat4, b: Mat4) bool {
-        return fxCall(fxc.fx_mat4_approx_eql, .{ a, b });
+        return fxCall(fxc.fx_math_mat4_approx_eql, .{ a, b });
     }
 
     pub fn isFinite(self: Mat4) bool {
-        return fxCall(fxc.fx_mat4_is_finite, .{self});
+        return fxCall(fxc.fx_math_mat4_is_finite, .{self});
     }
 
     /// Printed as rows, because that is how a matrix is read - even though
@@ -883,9 +883,9 @@ test "Mat4 products are the header's, bit for bit" {
         const n = Mat4.fromArray(b);
         const v = Vec4.init(element(random), element(random), element(random), element(random));
         const p = v.xyz();
-        try testing.expectEqual(bits(fxAs(Mat4, fxCall(fxc.fx_mat4_mul, .{ m, n }))), bits(m.mul(n)));
-        try testing.expectEqual(bits(fxAs(Vec4, fxCall(fxc.fx_mat4_mul_vec4, .{ m, v }))), bits(m.mulVec4(v)));
-        try testing.expectEqual(bits(fxAs(Vec3, fxCall(fxc.fx_mat4_mul_point, .{ m, p }))), bits(m.mulPoint(p)));
-        try testing.expectEqual(bits(fxAs(Vec3, fxCall(fxc.fx_mat4_mul_dir, .{ m, p }))), bits(m.mulDir(p)));
+        try testing.expectEqual(bits(fxAs(Mat4, fxCall(fxc.fx_math_mat4_mul, .{ m, n }))), bits(m.mul(n)));
+        try testing.expectEqual(bits(fxAs(Vec4, fxCall(fxc.fx_math_mat4_mul_vec4, .{ m, v }))), bits(m.mulVec4(v)));
+        try testing.expectEqual(bits(fxAs(Vec3, fxCall(fxc.fx_math_mat4_mul_point, .{ m, p }))), bits(m.mulPoint(p)));
+        try testing.expectEqual(bits(fxAs(Vec3, fxCall(fxc.fx_math_mat4_mul_dir, .{ m, p }))), bits(m.mulDir(p)));
     }
 }

@@ -5,10 +5,10 @@ TYPES = {"vec2": "Vec2", "vec3": "Vec3", "vec4": "Vec4", "mat2": "Mat2", "mat3":
          "quat": "Quat", "transform": "Transform", "aabb": "Aabb", "sphere": "Sphere", "plane": "Plane",
          "ray": "Ray", "frustum": "Frustum", "clip": "Clip", "ease": "Ease"}
 CT = {"float": "float", "bool": "bool", "uint32_t": "uint", "size_t": "usz", "void": "void",
-      "fx_euler": "Euler", "fx_triangle_hit": "TriangleHit", "fx_containment": "Containment",
-      "fx_plane_side": "PlaneSide", "fx_handedness": "Handedness", "fx_perspective_desc": "PerspectiveDesc",
-      "fx_infinite_perspective_desc": "InfinitePerspectiveDesc", "fx_box_projection": "BoxProjection"}
-for k, v in TYPES.items(): CT["fx_" + k] = v
+      "fx_math_euler": "Euler", "fx_math_triangle_hit": "TriangleHit", "fx_math_containment": "Containment",
+      "fx_math_plane_side": "PlaneSide", "fx_math_handedness": "Handedness", "fx_math_perspective_desc": "PerspectiveDesc",
+      "fx_math_infinite_perspective_desc": "InfinitePerspectiveDesc", "fx_math_box_projection": "BoxProjection"}
+for k, v in TYPES.items(): CT["fx_math_" + k] = v
 OPS = {("Vec2", "add"): "+", ("Vec2", "sub"): "-", ("Vec2", "neg"): "-", ("Vec2", "mul"): "*", ("Vec2", "scale"): "*", ("Vec2", "div"): "/",
        ("Vec3", "add"): "+", ("Vec3", "sub"): "-", ("Vec3", "neg"): "-", ("Vec3", "mul"): "*", ("Vec3", "scale"): "*", ("Vec3", "div"): "/",
        ("Vec4", "add"): "+", ("Vec4", "sub"): "-", ("Vec4", "neg"): "-", ("Vec4", "mul"): "*", ("Vec4", "scale"): "*",
@@ -17,10 +17,10 @@ OPS = {("Vec2", "add"): "+", ("Vec2", "sub"): "-", ("Vec2", "neg"): "-", ("Vec2"
        ("Transform", "mul"): "*"}
 RENAME = {"union": "union_with"}
 SPECIAL = {
-    "fx_clip_depth_range": "fn float[2] Clip.depth_range(self) { float[2] r; fx_clip_depth_range(self, &r[0], &r[1]); return r; }",
-    "fx_aabb_from_points": "fn Aabb aabb_from_points(Vec3[] points) => fx_aabb_from_points(points.ptr, points.len);",
-    "fx_sphere_from_points": "fn Sphere sphere_from_points(Vec3[] points) => fx_sphere_from_points(points.ptr, points.len);",
-    "fx_aabb_corners": "fn Vec3[8] Aabb.corners(self) { Vec3[8] r; fx_aabb_corners(self, &r); return r; }",
+    "fx_math_clip_depth_range": "fn float[2] Clip.depth_range(self) { float[2] r; fx_math_clip_depth_range(self, &r[0], &r[1]); return r; }",
+    "fx_math_aabb_from_points": "fn Aabb aabb_from_points(Vec3[] points) => fx_math_aabb_from_points(points.ptr, points.len);",
+    "fx_math_sphere_from_points": "fn Sphere sphere_from_points(Vec3[] points) => fx_math_sphere_from_points(points.ptr, points.len);",
+    "fx_math_aabb_corners": "fn Vec3[8] Aabb.corners(self) { Vec3[8] r; fx_math_aabb_corners(self, &r); return r; }",
 }
 
 
@@ -38,13 +38,13 @@ def sig(pp):
 
 banners = [(b.start(), b.group(1).strip()) for b in re.finditer(r"/\* -{20,}\n \* (.+?)\n", src)]
 out = []
-for m in re.finditer(r"^FX_MATH_DEF (\w+) (fx_\w+)\((.*?)\) \{", src, re.M):
+for m in re.finditer(r"^FX_MATH_API (\w+) (fx_\w+)\((.*?)\) \{", src, re.M):
     while banners and banners[0][0] < m.start():
         title = banners.pop(0)[1].lower()
         out += ["", "// " + "-" * (73 - len(title)) + " " + title, ""]
     ret, cname, params = CT[m.group(1)], m.group(2), m.group(3)
     ps = [] if params.strip() == "void" else [param(p) for p in params.split(",")]
-    body = cname[3:]
+    body = cname[len("fx_math_"):]
     owner = None
     for k, v in TYPES.items():
         if body.startswith(k + "_") and ps and ps[0][0] == v:

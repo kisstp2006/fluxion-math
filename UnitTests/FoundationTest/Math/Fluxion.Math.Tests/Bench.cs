@@ -44,7 +44,7 @@ static class Bench
     static float AddNative()
     {
         var acc = Vec3.Zero;
-        for (var i = 0; i < N; i++) acc = Native.fx_vec3_add(acc, Step);
+        for (var i = 0; i < N; i++) acc = Native.fx_math_vec3_add(acc, Step);
         return acc.X;
     }
 
@@ -60,7 +60,7 @@ static class Bench
     static float MulNative(Mat4 m)
     {
         var acc = Mat4.Identity();
-        for (var i = 0; i < N; i++) acc = Native.fx_mat4_mul(acc, m);
+        for (var i = 0; i < N; i++) acc = Native.fx_math_mat4_mul(acc, m);
         return acc.Cols[0].X;
     }
 
@@ -76,7 +76,7 @@ static class Bench
     static float PointNative(Mat4 m)
     {
         var p = new Vec3(1, 2, 3);
-        for (var i = 0; i < N; i++) p = Native.fx_mat4_mul_point(m, p);
+        for (var i = 0; i < N; i++) p = Native.fx_math_mat4_mul_point(m, p);
         return p.X;
     }
 

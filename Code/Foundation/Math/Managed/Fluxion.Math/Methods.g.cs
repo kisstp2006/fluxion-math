@@ -137,7 +137,7 @@ public partial struct Vec2
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 ClampLen(float max_len)
     {
-        return Native.fx_vec2_clamp_len(this, max_len);
+        return Native.fx_math_vec2_clamp_len(this, max_len);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -171,31 +171,31 @@ public partial struct Vec2
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 Floor()
     {
-        return Native.fx_vec2_floor(this);
+        return Native.fx_math_vec2_floor(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 Ceil()
     {
-        return Native.fx_vec2_ceil(this);
+        return Native.fx_math_vec2_ceil(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 Round()
     {
-        return Native.fx_vec2_round(this);
+        return Native.fx_math_vec2_round(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float MaxComp()
     {
-        return Native.fx_vec2_max_comp(this);
+        return Native.fx_math_vec2_max_comp(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float MinComp()
     {
-        return Native.fx_vec2_min_comp(this);
+        return Native.fx_math_vec2_min_comp(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -209,49 +209,49 @@ public partial struct Vec2
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 Reflect(Vec2 normal)
     {
-        return Native.fx_vec2_reflect(this, normal);
+        return Native.fx_math_vec2_reflect(this, normal);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 Project(Vec2 onto)
     {
-        return Native.fx_vec2_project(this, onto);
+        return Native.fx_math_vec2_project(this, onto);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 Reject(Vec2 from)
     {
-        return Native.fx_vec2_reject(this, from);
+        return Native.fx_math_vec2_reject(this, from);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float AngleBetween(Vec2 b)
     {
-        return Native.fx_vec2_angle_between(this, b);
+        return Native.fx_math_vec2_angle_between(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Angle()
     {
-        return Native.fx_vec2_angle(this);
+        return Native.fx_math_vec2_angle(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Vec2 FromAngle(float radians)
     {
-        return Native.fx_vec2_from_angle(radians);
+        return Native.fx_math_vec2_from_angle(radians);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 Rotate(float radians)
     {
-        return Native.fx_vec2_rotate(this, radians);
+        return Native.fx_math_vec2_rotate(this, radians);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 MoveTowards(Vec2 target, float max_delta)
     {
-        return Native.fx_vec2_move_towards(this, target, max_delta);
+        return Native.fx_math_vec2_move_towards(this, target, max_delta);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -264,19 +264,19 @@ public partial struct Vec2
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Vec2 b)
     {
-        return Native.fx_vec2_approx_eql(this, b) != 0;
+        return Native.fx_math_vec2_approx_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IsFinite()
     {
-        return Native.fx_vec2_is_finite(this) != 0;
+        return Native.fx_math_vec2_is_finite(this) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float At(nuint i)
     {
-        return Native.fx_vec2_at(this, i);
+        return Native.fx_math_vec2_at(this, i);
     }
 }
 
@@ -405,7 +405,7 @@ public partial struct Vec3
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 ClampLen(float max_len)
     {
-        return Native.fx_vec3_clamp_len(this, max_len);
+        return Native.fx_math_vec3_clamp_len(this, max_len);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -439,31 +439,31 @@ public partial struct Vec3
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Floor()
     {
-        return Native.fx_vec3_floor(this);
+        return Native.fx_math_vec3_floor(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Ceil()
     {
-        return Native.fx_vec3_ceil(this);
+        return Native.fx_math_vec3_ceil(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Round()
     {
-        return Native.fx_vec3_round(this);
+        return Native.fx_math_vec3_round(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float MaxComp()
     {
-        return Native.fx_vec3_max_comp(this);
+        return Native.fx_math_vec3_max_comp(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float MinComp()
     {
-        return Native.fx_vec3_min_comp(this);
+        return Native.fx_math_vec3_min_comp(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -477,37 +477,37 @@ public partial struct Vec3
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Reflect(Vec3 normal)
     {
-        return Native.fx_vec3_reflect(this, normal);
+        return Native.fx_math_vec3_reflect(this, normal);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Project(Vec3 onto)
     {
-        return Native.fx_vec3_project(this, onto);
+        return Native.fx_math_vec3_project(this, onto);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Reject(Vec3 from)
     {
-        return Native.fx_vec3_reject(this, from);
+        return Native.fx_math_vec3_reject(this, from);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float AngleBetween(Vec3 b)
     {
-        return Native.fx_vec3_angle_between(this, b);
+        return Native.fx_math_vec3_angle_between(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 MoveTowards(Vec3 target, float max_delta)
     {
-        return Native.fx_vec3_move_towards(this, target, max_delta);
+        return Native.fx_math_vec3_move_towards(this, target, max_delta);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 AnyPerp()
     {
-        return Native.fx_vec3_any_perp(this);
+        return Native.fx_math_vec3_any_perp(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -520,19 +520,19 @@ public partial struct Vec3
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Vec3 b)
     {
-        return Native.fx_vec3_approx_eql(this, b) != 0;
+        return Native.fx_math_vec3_approx_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IsFinite()
     {
-        return Native.fx_vec3_is_finite(this) != 0;
+        return Native.fx_math_vec3_is_finite(this) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float At(nuint i)
     {
-        return Native.fx_vec3_at(this, i);
+        return Native.fx_math_vec3_at(this, i);
     }
 }
 
@@ -695,31 +695,31 @@ public partial struct Vec4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec4 Floor()
     {
-        return Native.fx_vec4_floor(this);
+        return Native.fx_math_vec4_floor(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec4 Ceil()
     {
-        return Native.fx_vec4_ceil(this);
+        return Native.fx_math_vec4_ceil(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec4 Round()
     {
-        return Native.fx_vec4_round(this);
+        return Native.fx_math_vec4_round(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float MaxComp()
     {
-        return Native.fx_vec4_max_comp(this);
+        return Native.fx_math_vec4_max_comp(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float MinComp()
     {
-        return Native.fx_vec4_min_comp(this);
+        return Native.fx_math_vec4_min_comp(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -740,20 +740,20 @@ public partial struct Vec4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Vec4 b)
     {
-        return Native.fx_vec4_approx_eql(this, b) != 0;
+        return Native.fx_math_vec4_approx_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IsFinite()
     {
-        return Native.fx_vec4_is_finite(this) != 0;
+        return Native.fx_math_vec4_is_finite(this) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool PerspectiveDivide(out Vec3 @out)
     {
         Vec3 @out_;
-        var result = Native.fx_vec4_perspective_divide(this, &@out_) != 0;
+        var result = Native.fx_math_vec4_perspective_divide(this, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -761,7 +761,7 @@ public partial struct Vec4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float At(nuint i)
     {
-        return Native.fx_vec4_at(this, i);
+        return Native.fx_math_vec4_at(this, i);
     }
 }
 
@@ -770,74 +770,74 @@ public partial struct Mat2
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat2 Identity()
     {
-        return Native.fx_mat2_identity();
+        return Native.fx_math_mat2_identity();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat2 FromCols(Vec2 c0, Vec2 c1)
     {
-        return Native.fx_mat2_from_cols(c0, c1);
+        return Native.fx_math_mat2_from_cols(c0, c1);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat2 FromRows(Vec2 r0, Vec2 r1)
     {
-        return Native.fx_mat2_from_rows(r0, r1);
+        return Native.fx_math_mat2_from_rows(r0, r1);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float At(nuint row, nuint col)
     {
-        return Native.fx_mat2_at(this, row, col);
+        return Native.fx_math_mat2_at(this, row, col);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat2 FromAngle(float radians)
     {
-        return Native.fx_mat2_from_angle(radians);
+        return Native.fx_math_mat2_from_angle(radians);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat2 FromScale(Vec2 s)
     {
-        return Native.fx_mat2_from_scale(s);
+        return Native.fx_math_mat2_from_scale(s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec2 MulVec2(Vec2 v)
     {
-        return Native.fx_mat2_mul_vec2(this, v);
+        return Native.fx_math_mat2_mul_vec2(this, v);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat2 Mul(Mat2 b)
     {
-        return Native.fx_mat2_mul(this, b);
+        return Native.fx_math_mat2_mul(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat2 Scale(float s)
     {
-        return Native.fx_mat2_scale(this, s);
+        return Native.fx_math_mat2_scale(this, s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat2 Transpose()
     {
-        return Native.fx_mat2_transpose(this);
+        return Native.fx_math_mat2_transpose(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Det()
     {
-        return Native.fx_mat2_det(this);
+        return Native.fx_math_mat2_det(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Inverse(out Mat2 @out)
     {
         Mat2 @out_;
-        var result = Native.fx_mat2_inverse(this, &@out_) != 0;
+        var result = Native.fx_math_mat2_inverse(this, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -845,13 +845,13 @@ public partial struct Mat2
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Eql(Mat2 b)
     {
-        return Native.fx_mat2_eql(this, b) != 0;
+        return Native.fx_math_mat2_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Mat2 b)
     {
-        return Native.fx_mat2_approx_eql(this, b) != 0;
+        return Native.fx_math_mat2_approx_eql(this, b) != 0;
     }
 }
 
@@ -879,25 +879,25 @@ public partial struct Quat
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float LenSq()
     {
-        return Native.fx_quat_len_sq(this);
+        return Native.fx_math_quat_len_sq(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Len()
     {
-        return Native.fx_quat_len(this);
+        return Native.fx_math_quat_len(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat Norm()
     {
-        return Native.fx_quat_norm(this);
+        return Native.fx_math_quat_norm(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Quat FromAxisAngle(Vec3 axis, float radians)
     {
-        return Native.fx_quat_from_axis_angle(axis, radians);
+        return Native.fx_math_quat_from_axis_angle(axis, radians);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -914,43 +914,43 @@ public partial struct Quat
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Quat FromEuler(float pitch, float yaw, float roll)
     {
-        return Native.fx_quat_from_euler(pitch, yaw, roll);
+        return Native.fx_math_quat_from_euler(pitch, yaw, roll);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat3 ToMat3()
     {
-        return Native.fx_quat_to_mat3(this);
+        return Native.fx_math_quat_to_mat3(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat4 ToMat4()
     {
-        return Native.fx_quat_to_mat4(this);
+        return Native.fx_math_quat_to_mat4(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Euler ToEuler()
     {
-        return Native.fx_quat_to_euler(this);
+        return Native.fx_math_quat_to_euler(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Quat FromTo(Vec3 from, Vec3 to)
     {
-        return Native.fx_quat_from_to(from, to);
+        return Native.fx_math_quat_from_to(from, to);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Quat FromMat3(Mat3 m)
     {
-        return Native.fx_quat_from_mat3(m);
+        return Native.fx_math_quat_from_mat3(m);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Quat FromMat4(Mat4 m)
     {
-        return Native.fx_quat_from_mat4(m);
+        return Native.fx_math_quat_from_mat4(m);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -979,91 +979,91 @@ public partial struct Quat
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat Inverse()
     {
-        return Native.fx_quat_inverse(this);
+        return Native.fx_math_quat_inverse(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat Delta(Quat to)
     {
-        return Native.fx_quat_delta(this, to);
+        return Native.fx_math_quat_delta(this, to);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat Scale(float s)
     {
-        return Native.fx_quat_scale(this, s);
+        return Native.fx_math_quat_scale(this, s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat Add(Quat b)
     {
-        return Native.fx_quat_add(this, b);
+        return Native.fx_math_quat_add(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat Neg()
     {
-        return Native.fx_quat_neg(this);
+        return Native.fx_math_quat_neg(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat NlerpRaw(Quat b, float t)
     {
-        return Native.fx_quat_nlerp_raw(this, b, t);
+        return Native.fx_math_quat_nlerp_raw(this, b, t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat Slerp(Quat b, float t)
     {
-        return Native.fx_quat_slerp(this, b, t);
+        return Native.fx_math_quat_slerp(this, b, t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Quat Nlerp(Quat b, float t)
     {
-        return Native.fx_quat_nlerp(this, b, t);
+        return Native.fx_math_quat_nlerp(this, b, t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Angle()
     {
-        return Native.fx_quat_angle(this);
+        return Native.fx_math_quat_angle(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Axis()
     {
-        return Native.fx_quat_axis(this);
+        return Native.fx_math_quat_axis(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float AngleBetween(Quat b)
     {
-        return Native.fx_quat_angle_between(this, b);
+        return Native.fx_math_quat_angle_between(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Eql(Quat b)
     {
-        return Native.fx_quat_eql(this, b) != 0;
+        return Native.fx_math_quat_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Quat b)
     {
-        return Native.fx_quat_approx_eql(this, b) != 0;
+        return Native.fx_math_quat_approx_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool SameRotation(Quat b)
     {
-        return Native.fx_quat_same_rotation(this, b) != 0;
+        return Native.fx_math_quat_same_rotation(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IsFinite()
     {
-        return Native.fx_quat_is_finite(this) != 0;
+        return Native.fx_math_quat_is_finite(this) != 0;
     }
 }
 
@@ -1072,43 +1072,43 @@ public partial struct Mat3
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat3 Identity()
     {
-        return Native.fx_mat3_identity();
+        return Native.fx_math_mat3_identity();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat3 FromCols(Vec3 c0, Vec3 c1, Vec3 c2)
     {
-        return Native.fx_mat3_from_cols(c0, c1, c2);
+        return Native.fx_math_mat3_from_cols(c0, c1, c2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat3 FromRows(Vec3 r0, Vec3 r1, Vec3 r2)
     {
-        return Native.fx_mat3_from_rows(r0, r1, r2);
+        return Native.fx_math_mat3_from_rows(r0, r1, r2);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float At(nuint row, nuint col)
     {
-        return Native.fx_mat3_at(this, row, col);
+        return Native.fx_math_mat3_at(this, row, col);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat3 FromScale(Vec3 s)
     {
-        return Native.fx_mat3_from_scale(s);
+        return Native.fx_math_mat3_from_scale(s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat3 FromQuat(Quat q)
     {
-        return Native.fx_mat3_from_quat(q);
+        return Native.fx_math_mat3_from_quat(q);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat3 FromAxisAngle(Vec3 axis, float radians)
     {
-        return Native.fx_mat3_from_axis_angle(axis, radians);
+        return Native.fx_math_mat3_from_axis_angle(axis, radians);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1123,32 +1123,32 @@ public partial struct Mat3
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat3 Mul(Mat3 b)
     {
-        return Native.fx_mat3_mul(this, b);
+        return Native.fx_math_mat3_mul(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat3 Scale(float s)
     {
-        return Native.fx_mat3_scale(this, s);
+        return Native.fx_math_mat3_scale(this, s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat3 Transpose()
     {
-        return Native.fx_mat3_transpose(this);
+        return Native.fx_math_mat3_transpose(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Det()
     {
-        return Native.fx_mat3_det(this);
+        return Native.fx_math_mat3_det(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Inverse(out Mat3 @out)
     {
         Mat3 @out_;
-        var result = Native.fx_mat3_inverse(this, &@out_) != 0;
+        var result = Native.fx_math_mat3_inverse(this, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -1157,7 +1157,7 @@ public partial struct Mat3
     public readonly unsafe bool NormalMatrix(out Mat3 @out)
     {
         Mat3 @out_;
-        var result = Native.fx_mat3_normal_matrix(this, &@out_) != 0;
+        var result = Native.fx_math_mat3_normal_matrix(this, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -1165,19 +1165,19 @@ public partial struct Mat3
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat4 ToMat4()
     {
-        return Native.fx_mat3_to_mat4(this);
+        return Native.fx_math_mat3_to_mat4(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Eql(Mat3 b)
     {
-        return Native.fx_mat3_eql(this, b) != 0;
+        return Native.fx_math_mat3_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Mat3 b)
     {
-        return Native.fx_mat3_approx_eql(this, b) != 0;
+        return Native.fx_math_mat3_approx_eql(this, b) != 0;
     }
 }
 
@@ -1197,55 +1197,55 @@ public partial struct Mat4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 FromCols(Vec4 c0, Vec4 c1, Vec4 c2, Vec4 c3)
     {
-        return Native.fx_mat4_from_cols(c0, c1, c2, c3);
+        return Native.fx_math_mat4_from_cols(c0, c1, c2, c3);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 FromRows(Vec4 r0, Vec4 r1, Vec4 r2, Vec4 r3)
     {
-        return Native.fx_mat4_from_rows(r0, r1, r2, r3);
+        return Native.fx_math_mat4_from_rows(r0, r1, r2, r3);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float At(nuint row, nuint col)
     {
-        return Native.fx_mat4_at(this, row, col);
+        return Native.fx_math_mat4_at(this, row, col);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec4 Row(nuint i)
     {
-        return Native.fx_mat4_row(this, i);
+        return Native.fx_math_mat4_row(this, i);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 FromTranslation(Vec3 t)
     {
-        return Native.fx_mat4_from_translation(t);
+        return Native.fx_math_mat4_from_translation(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 FromScale(Vec3 s)
     {
-        return Native.fx_mat4_from_scale(s);
+        return Native.fx_math_mat4_from_scale(s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 FromQuat(Quat q)
     {
-        return Native.fx_mat4_from_quat(q);
+        return Native.fx_math_mat4_from_quat(q);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 FromAxisAngle(Vec3 axis, float radians)
     {
-        return Native.fx_mat4_from_axis_angle(axis, radians);
+        return Native.fx_math_mat4_from_axis_angle(axis, radians);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 FromTrs(Vec3 position, Quat rotation, Vec3 s)
     {
-        return Native.fx_mat4_from_trs(position, rotation, s);
+        return Native.fx_math_mat4_from_trs(position, rotation, s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1260,7 +1260,7 @@ public partial struct Mat4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat4 Mul(Mat4 b)
     {
-        return Native.fx_mat4_mul(this, b);
+        return Native.fx_math_mat4_mul(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1285,7 +1285,7 @@ public partial struct Mat4
     public readonly unsafe bool Project(Vec3 v, out Vec3 @out)
     {
         Vec3 @out_;
-        var result = Native.fx_mat4_project(this, v, &@out_) != 0;
+        var result = Native.fx_math_mat4_project(this, v, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -1293,25 +1293,25 @@ public partial struct Mat4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat4 ScaleBy(float s)
     {
-        return Native.fx_mat4_scale_by(this, s);
+        return Native.fx_math_mat4_scale_by(this, s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat4 Add(Mat4 b)
     {
-        return Native.fx_mat4_add(this, b);
+        return Native.fx_math_mat4_add(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat4 Transpose()
     {
-        return Native.fx_mat4_transpose(this);
+        return Native.fx_math_mat4_transpose(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat3 ToMat3()
     {
-        return Native.fx_mat4_to_mat3(this);
+        return Native.fx_math_mat4_to_mat3(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1324,14 +1324,14 @@ public partial struct Mat4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 ScaleOf()
     {
-        return Native.fx_mat4_scale_of(this);
+        return Native.fx_math_mat4_scale_of(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool NormalMatrix(out Mat3 @out)
     {
         Mat3 @out_;
-        var result = Native.fx_mat4_normal_matrix(this, &@out_) != 0;
+        var result = Native.fx_math_mat4_normal_matrix(this, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -1339,20 +1339,20 @@ public partial struct Mat4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float MinorDet(nuint skip_row, nuint skip_col)
     {
-        return Native.fx_mat4_minor_det(this, skip_row, skip_col);
+        return Native.fx_math_mat4_minor_det(this, skip_row, skip_col);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Det()
     {
-        return Native.fx_mat4_det(this);
+        return Native.fx_math_mat4_det(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Inverse(out Mat4 @out)
     {
         Mat4 @out_;
-        var result = Native.fx_mat4_inverse(this, &@out_) != 0;
+        var result = Native.fx_math_mat4_inverse(this, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -1361,7 +1361,7 @@ public partial struct Mat4
     public readonly unsafe bool InverseAffine(out Mat4 @out)
     {
         Mat4 @out_;
-        var result = Native.fx_mat4_inverse_affine(this, &@out_) != 0;
+        var result = Native.fx_math_mat4_inverse_affine(this, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -1369,25 +1369,25 @@ public partial struct Mat4
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat4 InverseRigid()
     {
-        return Native.fx_mat4_inverse_rigid(this);
+        return Native.fx_math_mat4_inverse_rigid(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Eql(Mat4 b)
     {
-        return Native.fx_mat4_eql(this, b) != 0;
+        return Native.fx_math_mat4_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Mat4 b)
     {
-        return Native.fx_mat4_approx_eql(this, b) != 0;
+        return Native.fx_math_mat4_approx_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IsFinite()
     {
-        return Native.fx_mat4_is_finite(this) != 0;
+        return Native.fx_math_mat4_is_finite(this) != 0;
     }
 }
 
@@ -1396,31 +1396,31 @@ public partial struct Transform
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Transform Identity()
     {
-        return Native.fx_transform_identity();
+        return Native.fx_math_transform_identity();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Transform Make(Vec3 translation, Quat rotation, Vec3 scale)
     {
-        return Native.fx_transform_make(translation, rotation, scale);
+        return Native.fx_math_transform_make(translation, rotation, scale);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Transform FromMat4(Mat4 m)
     {
-        return Native.fx_transform_from_mat4(m);
+        return Native.fx_math_transform_from_mat4(m);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat4 ToMat4()
     {
-        return Native.fx_transform_to_mat4(this);
+        return Native.fx_math_transform_to_mat4(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Mat3 ToMat3()
     {
-        return Native.fx_transform_to_mat3(this);
+        return Native.fx_math_transform_to_mat3(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1440,73 +1440,73 @@ public partial struct Transform
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 ApplyInverse(Vec3 p)
     {
-        return Native.fx_transform_apply_inverse(this, p);
+        return Native.fx_math_transform_apply_inverse(this, p);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Transform Mul(Transform b)
     {
-        return Native.fx_transform_mul(this, b);
+        return Native.fx_math_transform_mul(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Transform Inverse()
     {
-        return Native.fx_transform_inverse(this);
+        return Native.fx_math_transform_inverse(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Transform RelativeTo(Transform parent)
     {
-        return Native.fx_transform_relative_to(this, parent);
+        return Native.fx_math_transform_relative_to(this, parent);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Transform MovedLocally(Vec3 delta)
     {
-        return Native.fx_transform_moved_locally(this, delta);
+        return Native.fx_math_transform_moved_locally(this, delta);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Transform Facing(Vec3 target, Vec3 up_hint)
     {
-        return Native.fx_transform_facing(this, target, up_hint);
+        return Native.fx_math_transform_facing(this, target, up_hint);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Transform Lerp(Transform b, float t)
     {
-        return Native.fx_transform_lerp(this, b, t);
+        return Native.fx_math_transform_lerp(this, b, t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Transform LerpFast(Transform b, float t)
     {
-        return Native.fx_transform_lerp_fast(this, b, t);
+        return Native.fx_math_transform_lerp_fast(this, b, t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Eql(Transform b)
     {
-        return Native.fx_transform_eql(this, b) != 0;
+        return Native.fx_math_transform_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Transform b)
     {
-        return Native.fx_transform_approx_eql(this, b) != 0;
+        return Native.fx_math_transform_approx_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IsFinite()
     {
-        return Native.fx_transform_is_finite(this) != 0;
+        return Native.fx_math_transform_is_finite(this) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool HasUniformScale()
     {
-        return Native.fx_transform_has_uniform_scale(this) != 0;
+        return Native.fx_math_transform_has_uniform_scale(this) != 0;
     }
 }
 
@@ -1515,19 +1515,19 @@ public partial struct Clip
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Clip Gl()
     {
-        return Native.fx_clip_gl();
+        return Native.fx_math_clip_gl();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Clip Vulkan()
     {
-        return Native.fx_clip_vulkan();
+        return Native.fx_math_clip_vulkan();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Clip D3d()
     {
-        return Native.fx_clip_d3d();
+        return Native.fx_math_clip_d3d();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1535,7 +1535,7 @@ public partial struct Clip
     {
         float near_depth_;
         float far_depth_;
-        Native.fx_clip_depth_range(this, &near_depth_, &far_depth_);
+        Native.fx_math_clip_depth_range(this, &near_depth_, &far_depth_);
         near_depth = near_depth_;
         far_depth = far_depth_;
     }
@@ -1546,34 +1546,34 @@ public partial struct Frustum
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 Matrix(BoxProjection o)
     {
-        return Native.fx_frustum_matrix(o);
+        return Native.fx_math_frustum_matrix(o);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Frustum FromViewProjection(Mat4 m, Clip clip)
     {
-        return Native.fx_frustum_from_view_projection(m, clip);
+        return Native.fx_math_frustum_from_view_projection(m, clip);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ContainsPoint(Vec3 p)
     {
         var self = this;
-        return Native.fx_frustum_contains_point(&self, p) != 0;
+        return Native.fx_math_frustum_contains_point(&self, p) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Containment TestSphere(Sphere s)
     {
         var self = this;
-        return Native.fx_frustum_test_sphere(&self, s);
+        return Native.fx_math_frustum_test_sphere(&self, s);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Containment TestAabb(Aabb b)
     {
         var self = this;
-        return Native.fx_frustum_test_aabb(&self, b);
+        return Native.fx_math_frustum_test_aabb(&self, b);
     }
 }
 
@@ -1582,25 +1582,25 @@ public partial struct Aabb
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Aabb Empty()
     {
-        return Native.fx_aabb_empty();
+        return Native.fx_math_aabb_empty();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Aabb Infinite()
     {
-        return Native.fx_aabb_infinite();
+        return Native.fx_math_aabb_infinite();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Aabb Make(Vec3 min, Vec3 max)
     {
-        return Native.fx_aabb_make(min, max);
+        return Native.fx_math_aabb_make(min, max);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Aabb FromCenterExtents(Vec3 center, Vec3 half_size)
     {
-        return Native.fx_aabb_from_center_extents(center, half_size);
+        return Native.fx_math_aabb_from_center_extents(center, half_size);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1614,7 +1614,7 @@ public partial struct Aabb
     public static unsafe Aabb FromPoints(ReadOnlySpan<Vec3> points)
     {
         fixed (Vec3* points_ = points)
-            return Native.fx_aabb_from_points(points_, (nuint)points.Length);
+            return Native.fx_math_aabb_from_points(points_, (nuint)points.Length);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1634,25 +1634,25 @@ public partial struct Aabb
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Size()
     {
-        return Native.fx_aabb_size(this);
+        return Native.fx_math_aabb_size(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IsEmpty()
     {
-        return Native.fx_aabb_is_empty(this) != 0;
+        return Native.fx_math_aabb_is_empty(this) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Volume()
     {
-        return Native.fx_aabb_volume(this);
+        return Native.fx_math_aabb_volume(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float SurfaceArea()
     {
-        return Native.fx_aabb_surface_area(this);
+        return Native.fx_math_aabb_surface_area(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1660,79 +1660,79 @@ public partial struct Aabb
     {
         if (@out.Length < 8) throw new ArgumentException("eight corners", nameof(@out));
         fixed (Vec3* @out_ = @out)
-            Native.fx_aabb_corners(this, @out_);
+            Native.fx_math_aabb_corners(this, @out_);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Contains(Vec3 p)
     {
-        return Native.fx_aabb_contains(this, p) != 0;
+        return Native.fx_math_aabb_contains(this, p) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ContainsAabb(Aabb other)
     {
-        return Native.fx_aabb_contains_aabb(this, other) != 0;
+        return Native.fx_math_aabb_contains_aabb(this, other) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Intersects(Aabb b)
     {
-        return Native.fx_aabb_intersects(this, b) != 0;
+        return Native.fx_math_aabb_intersects(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Aabb Grow(float amount)
     {
-        return Native.fx_aabb_grow(this, amount);
+        return Native.fx_math_aabb_grow(this, amount);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Aabb Union(Aabb b)
     {
-        return Native.fx_aabb_union(this, b);
+        return Native.fx_math_aabb_union(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Aabb Intersection(Aabb b)
     {
-        return Native.fx_aabb_intersection(this, b);
+        return Native.fx_math_aabb_intersection(this, b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 ClosestPoint(Vec3 p)
     {
-        return Native.fx_aabb_closest_point(this, p);
+        return Native.fx_math_aabb_closest_point(this, p);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float DistanceSq(Vec3 p)
     {
-        return Native.fx_aabb_distance_sq(this, p);
+        return Native.fx_math_aabb_distance_sq(this, p);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Distance(Vec3 p)
     {
-        return Native.fx_aabb_distance(this, p);
+        return Native.fx_math_aabb_distance(this, p);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Aabb Transformed(Mat4 m)
     {
-        return Native.fx_aabb_transformed(this, m);
+        return Native.fx_math_aabb_transformed(this, m);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Eql(Aabb b)
     {
-        return Native.fx_aabb_eql(this, b) != 0;
+        return Native.fx_math_aabb_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Aabb b)
     {
-        return Native.fx_aabb_approx_eql(this, b) != 0;
+        return Native.fx_math_aabb_approx_eql(this, b) != 0;
     }
 }
 
@@ -1741,92 +1741,92 @@ public partial struct Sphere
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Sphere Make(Vec3 center, float radius)
     {
-        return Native.fx_sphere_make(center, radius);
+        return Native.fx_math_sphere_make(center, radius);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Sphere Empty()
     {
-        return Native.fx_sphere_empty();
+        return Native.fx_math_sphere_empty();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IsEmpty()
     {
-        return Native.fx_sphere_is_empty(this) != 0;
+        return Native.fx_math_sphere_is_empty(this) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Sphere FromPoints(ReadOnlySpan<Vec3> points)
     {
         fixed (Vec3* points_ = points)
-            return Native.fx_sphere_from_points(points_, (nuint)points.Length);
+            return Native.fx_math_sphere_from_points(points_, (nuint)points.Length);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Sphere FromAabb(Aabb b)
     {
-        return Native.fx_sphere_from_aabb(b);
+        return Native.fx_math_sphere_from_aabb(b);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Aabb Aabb()
     {
-        return Native.fx_sphere_aabb(this);
+        return Native.fx_math_sphere_aabb(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Contains(Vec3 p)
     {
-        return Native.fx_sphere_contains(this, p) != 0;
+        return Native.fx_math_sphere_contains(this, p) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ContainsSphere(Sphere other)
     {
-        return Native.fx_sphere_contains_sphere(this, other) != 0;
+        return Native.fx_math_sphere_contains_sphere(this, other) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Intersects(Sphere b)
     {
-        return Native.fx_sphere_intersects(this, b) != 0;
+        return Native.fx_math_sphere_intersects(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IntersectsAabb(Aabb b)
     {
-        return Native.fx_sphere_intersects_aabb(this, b) != 0;
+        return Native.fx_math_sphere_intersects_aabb(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 ClosestPoint(Vec3 p)
     {
-        return Native.fx_sphere_closest_point(this, p);
+        return Native.fx_math_sphere_closest_point(this, p);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Distance(Vec3 p)
     {
-        return Native.fx_sphere_distance(this, p);
+        return Native.fx_math_sphere_distance(this, p);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Sphere Transformed(Mat4 m)
     {
-        return Native.fx_sphere_transformed(this, m);
+        return Native.fx_math_sphere_transformed(this, m);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool Eql(Sphere b)
     {
-        return Native.fx_sphere_eql(this, b) != 0;
+        return Native.fx_math_sphere_eql(this, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Sphere b)
     {
-        return Native.fx_sphere_approx_eql(this, b) != 0;
+        return Native.fx_math_sphere_approx_eql(this, b) != 0;
     }
 }
 
@@ -1835,61 +1835,61 @@ public partial struct Plane
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Plane Make(Vec3 unit_normal, float d)
     {
-        return Native.fx_plane_make(unit_normal, d);
+        return Native.fx_math_plane_make(unit_normal, d);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Plane FromPointNormal(Vec3 point, Vec3 normal)
     {
-        return Native.fx_plane_from_point_normal(point, normal);
+        return Native.fx_math_plane_from_point_normal(point, normal);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Plane FromPoints(Vec3 a, Vec3 b, Vec3 c)
     {
-        return Native.fx_plane_from_points(a, b, c);
+        return Native.fx_math_plane_from_points(a, b, c);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Plane Normalized()
     {
-        return Native.fx_plane_normalized(this);
+        return Native.fx_math_plane_normalized(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Distance(Vec3 point)
     {
-        return Native.fx_plane_distance(this, point);
+        return Native.fx_math_plane_distance(this, point);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe PlaneSide Classify(Vec3 point, float tolerance)
     {
-        return Native.fx_plane_classify(this, point, tolerance);
+        return Native.fx_math_plane_classify(this, point, tolerance);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 Project(Vec3 point)
     {
-        return Native.fx_plane_project(this, point);
+        return Native.fx_math_plane_project(this, point);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 ReflectPoint(Vec3 point)
     {
-        return Native.fx_plane_reflect_point(this, point);
+        return Native.fx_math_plane_reflect_point(this, point);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Plane Flipped()
     {
-        return Native.fx_plane_flipped(this);
+        return Native.fx_math_plane_flipped(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Plane b)
     {
-        return Native.fx_plane_approx_eql(this, b) != 0;
+        return Native.fx_math_plane_approx_eql(this, b) != 0;
     }
 }
 
@@ -1898,38 +1898,38 @@ public partial struct Ray
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Ray Make(Vec3 origin, Vec3 direction)
     {
-        return Native.fx_ray_make(origin, direction);
+        return Native.fx_math_ray_make(origin, direction);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Ray Between(Vec3 from, Vec3 to)
     {
-        return Native.fx_ray_between(from, to);
+        return Native.fx_math_ray_between(from, to);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 At(float t)
     {
-        return Native.fx_ray_at(this, t);
+        return Native.fx_math_ray_at(this, t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe Vec3 ClosestPoint(Vec3 p)
     {
-        return Native.fx_ray_closest_point(this, p);
+        return Native.fx_math_ray_closest_point(this, p);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe float Distance(Vec3 p)
     {
-        return Native.fx_ray_distance(this, p);
+        return Native.fx_math_ray_distance(this, p);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool IntersectPlane(Plane p, out float t_out)
     {
         float t_out_;
-        var result = Native.fx_ray_intersect_plane(this, p, &t_out_) != 0;
+        var result = Native.fx_math_ray_intersect_plane(this, p, &t_out_) != 0;
         t_out = t_out_;
         return result;
     }
@@ -1938,7 +1938,7 @@ public partial struct Ray
     public readonly unsafe bool IntersectSphere(Sphere s, out float t_out)
     {
         float t_out_;
-        var result = Native.fx_ray_intersect_sphere(this, s, &t_out_) != 0;
+        var result = Native.fx_math_ray_intersect_sphere(this, s, &t_out_) != 0;
         t_out = t_out_;
         return result;
     }
@@ -1947,7 +1947,7 @@ public partial struct Ray
     public readonly unsafe bool IntersectAabb(Aabb b, out float t_out)
     {
         float t_out_;
-        var result = Native.fx_ray_intersect_aabb(this, b, &t_out_) != 0;
+        var result = Native.fx_math_ray_intersect_aabb(this, b, &t_out_) != 0;
         t_out = t_out_;
         return result;
     }
@@ -1956,7 +1956,7 @@ public partial struct Ray
     public readonly unsafe bool IntersectTriangle(Vec3 a, Vec3 b, Vec3 c, out TriangleHit @out)
     {
         TriangleHit @out_;
-        var result = Native.fx_ray_intersect_triangle(this, a, b, c, &@out_) != 0;
+        var result = Native.fx_math_ray_intersect_triangle(this, a, b, c, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -1965,7 +1965,7 @@ public partial struct Ray
     public static unsafe bool ThroughPixel(Mat4 inverse_view_proj, Vec2 pixel, float width, float height, Clip clip, out Ray @out)
     {
         Ray @out_;
-        var result = Native.fx_ray_through_pixel(inverse_view_proj, pixel, width, height, clip, &@out_) != 0;
+        var result = Native.fx_math_ray_through_pixel(inverse_view_proj, pixel, width, height, clip, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -1973,7 +1973,7 @@ public partial struct Ray
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly unsafe bool ApproxEql(Ray b)
     {
-        return Native.fx_ray_approx_eql(this, b) != 0;
+        return Native.fx_math_ray_approx_eql(this, b) != 0;
     }
 }
 
@@ -1982,205 +1982,205 @@ public static partial class Easing
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Linear(float t)
     {
-        return Native.fx_ease_linear(t);
+        return Native.fx_math_ease_linear(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuadIn(float t)
     {
-        return Native.fx_ease_quad_in(t);
+        return Native.fx_math_ease_quad_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuadOut(float t)
     {
-        return Native.fx_ease_quad_out(t);
+        return Native.fx_math_ease_quad_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuadInOut(float t)
     {
-        return Native.fx_ease_quad_in_out(t);
+        return Native.fx_math_ease_quad_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float CubicIn(float t)
     {
-        return Native.fx_ease_cubic_in(t);
+        return Native.fx_math_ease_cubic_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float CubicOut(float t)
     {
-        return Native.fx_ease_cubic_out(t);
+        return Native.fx_math_ease_cubic_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float CubicInOut(float t)
     {
-        return Native.fx_ease_cubic_in_out(t);
+        return Native.fx_math_ease_cubic_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuartIn(float t)
     {
-        return Native.fx_ease_quart_in(t);
+        return Native.fx_math_ease_quart_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuartOut(float t)
     {
-        return Native.fx_ease_quart_out(t);
+        return Native.fx_math_ease_quart_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuartInOut(float t)
     {
-        return Native.fx_ease_quart_in_out(t);
+        return Native.fx_math_ease_quart_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuintIn(float t)
     {
-        return Native.fx_ease_quint_in(t);
+        return Native.fx_math_ease_quint_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuintOut(float t)
     {
-        return Native.fx_ease_quint_out(t);
+        return Native.fx_math_ease_quint_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float QuintInOut(float t)
     {
-        return Native.fx_ease_quint_in_out(t);
+        return Native.fx_math_ease_quint_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float SineIn(float t)
     {
-        return Native.fx_ease_sine_in(t);
+        return Native.fx_math_ease_sine_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float SineOut(float t)
     {
-        return Native.fx_ease_sine_out(t);
+        return Native.fx_math_ease_sine_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float SineInOut(float t)
     {
-        return Native.fx_ease_sine_in_out(t);
+        return Native.fx_math_ease_sine_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float ExpoIn(float t)
     {
-        return Native.fx_ease_expo_in(t);
+        return Native.fx_math_ease_expo_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float ExpoOut(float t)
     {
-        return Native.fx_ease_expo_out(t);
+        return Native.fx_math_ease_expo_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float ExpoInOut(float t)
     {
-        return Native.fx_ease_expo_in_out(t);
+        return Native.fx_math_ease_expo_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float CircIn(float t)
     {
-        return Native.fx_ease_circ_in(t);
+        return Native.fx_math_ease_circ_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float CircOut(float t)
     {
-        return Native.fx_ease_circ_out(t);
+        return Native.fx_math_ease_circ_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float CircInOut(float t)
     {
-        return Native.fx_ease_circ_in_out(t);
+        return Native.fx_math_ease_circ_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float BackIn(float t)
     {
-        return Native.fx_ease_back_in(t);
+        return Native.fx_math_ease_back_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float BackOut(float t)
     {
-        return Native.fx_ease_back_out(t);
+        return Native.fx_math_ease_back_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float BackInOut(float t)
     {
-        return Native.fx_ease_back_in_out(t);
+        return Native.fx_math_ease_back_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float ElasticIn(float t)
     {
-        return Native.fx_ease_elastic_in(t);
+        return Native.fx_math_ease_elastic_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float ElasticOut(float t)
     {
-        return Native.fx_ease_elastic_out(t);
+        return Native.fx_math_ease_elastic_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float ElasticInOut(float t)
     {
-        return Native.fx_ease_elastic_in_out(t);
+        return Native.fx_math_ease_elastic_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float BounceOut(float t)
     {
-        return Native.fx_ease_bounce_out(t);
+        return Native.fx_math_ease_bounce_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float BounceIn(float t)
     {
-        return Native.fx_ease_bounce_in(t);
+        return Native.fx_math_ease_bounce_in(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float BounceInOut(float t)
     {
-        return Native.fx_ease_bounce_in_out(t);
+        return Native.fx_math_ease_bounce_in_out(t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Apply(Ease kind, float t)
     {
-        return Native.fx_ease_apply(kind, t);
+        return Native.fx_math_ease_apply(kind, t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe bool Overshoots(Ease kind)
     {
-        return Native.fx_ease_overshoots(kind) != 0;
+        return Native.fx_math_ease_overshoots(kind) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe bool IsMonotonic(Ease kind)
     {
-        return Native.fx_ease_is_monotonic(kind) != 0;
+        return Native.fx_math_ease_is_monotonic(kind) != 0;
     }
 }
 
@@ -2219,49 +2219,49 @@ public static partial class FxMath
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe bool IsFinite(float a)
     {
-        return Native.fx_is_finite(a) != 0;
+        return Native.fx_math_is_finite(a) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Inf()
     {
-        return Native.fx_inf();
+        return Native.fx_math_inf();
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Radians(float degrees)
     {
-        return Native.fx_radians(degrees);
+        return Native.fx_math_radians(degrees);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Degrees(float radians)
     {
-        return Native.fx_degrees(radians);
+        return Native.fx_math_degrees(radians);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Turns(float turns)
     {
-        return Native.fx_turns(turns);
+        return Native.fx_math_turns(turns);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float WrapAngle(float value)
     {
-        return Native.fx_wrap_angle(value);
+        return Native.fx_math_wrap_angle(value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float AngleDelta(float from, float to)
     {
-        return Native.fx_angle_delta(from, to);
+        return Native.fx_math_angle_delta(from, to);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float LerpAngle(float from, float to, float t)
     {
-        return Native.fx_lerp_angle(from, to, t);
+        return Native.fx_math_lerp_angle(from, to, t);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2285,110 +2285,110 @@ public static partial class FxMath
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Unlerp(float a, float b, float value)
     {
-        return Native.fx_unlerp(a, b, value);
+        return Native.fx_math_unlerp(a, b, value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Remap(float value, float in_low, float in_high, float out_low, float out_high)
     {
-        return Native.fx_remap(value, in_low, in_high, out_low, out_high);
+        return Native.fx_math_remap(value, in_low, in_high, out_low, out_high);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Step(float edge, float value)
     {
-        return Native.fx_step(edge, value);
+        return Native.fx_math_step(edge, value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Smoothstep(float low, float high, float value)
     {
-        return Native.fx_smoothstep(low, high, value);
+        return Native.fx_math_smoothstep(low, high, value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Smootherstep(float low, float high, float value)
     {
-        return Native.fx_smootherstep(low, high, value);
+        return Native.fx_math_smootherstep(low, high, value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Signf(float value)
     {
-        return Native.fx_signf(value);
+        return Native.fx_math_signf(value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float MoveTowards(float value, float target, float max_delta)
     {
-        return Native.fx_move_towards(value, target, max_delta);
+        return Native.fx_math_move_towards(value, target, max_delta);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe float Damp(float current, float target, float half_life, float dt)
     {
-        return Native.fx_damp(current, target, half_life, dt);
+        return Native.fx_math_damp(current, target, half_life, dt);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe bool ApproxEql(float a, float b, float tolerance)
     {
-        return Native.fx_approx_eql(a, b, tolerance) != 0;
+        return Native.fx_math_approx_eql(a, b, tolerance) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe bool Approx(float a, float b)
     {
-        return Native.fx_approx(a, b) != 0;
+        return Native.fx_math_approx(a, b) != 0;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 ProjFlipY(Mat4 m, Clip clip)
     {
-        return Native.fx_proj_flip_y(m, clip);
+        return Native.fx_math_proj_flip_y(m, clip);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 Perspective(PerspectiveDesc o)
     {
-        return Native.fx_perspective(o);
+        return Native.fx_math_perspective(o);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 InfinitePerspective(InfinitePerspectiveDesc o)
     {
-        return Native.fx_infinite_perspective(o);
+        return Native.fx_math_infinite_perspective(o);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 Orthographic(BoxProjection o)
     {
-        return Native.fx_orthographic(o);
+        return Native.fx_math_orthographic(o);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 Screen(float width, float height, Clip clip)
     {
-        return Native.fx_screen(width, height, clip);
+        return Native.fx_math_screen(width, height, clip);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 LookTowards(Vec3 eye, Vec3 direction, Vec3 up, Handedness handedness)
     {
-        return Native.fx_look_towards(eye, direction, up, handedness);
+        return Native.fx_math_look_towards(eye, direction, up, handedness);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Mat4 LookAt(Vec3 eye, Vec3 target, Vec3 up, Handedness handedness)
     {
-        return Native.fx_look_at(eye, target, up, handedness);
+        return Native.fx_math_look_at(eye, target, up, handedness);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe bool Unproject(Mat4 inverse_view_proj, Vec3 ndc, out Vec3 @out)
     {
         Vec3 @out_;
-        var result = Native.fx_unproject(inverse_view_proj, ndc, &@out_) != 0;
+        var result = Native.fx_math_unproject(inverse_view_proj, ndc, &@out_) != 0;
         @out = @out_;
         return result;
     }
@@ -2396,6 +2396,6 @@ public static partial class FxMath
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static unsafe Vec2 PixelToNdc(Vec2 pixel, float width, float height, Clip clip)
     {
-        return Native.fx_pixel_to_ndc(pixel, width, height, clip);
+        return Native.fx_math_pixel_to_ndc(pixel, width, height, clip);
     }
 }
