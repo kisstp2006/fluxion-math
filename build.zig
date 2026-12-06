@@ -101,7 +101,7 @@ pub fn build(b: *std.Build) void {
 
     // zig build example
     const example_mod = b.createModule(.{
-        .root_source_file = b.path("examples/demo.zig"),
+        .root_source_file = b.path("Data/Samples/demo.zig"),
         .target = target,
         .optimize = optimize,
         .imports = &.{.{ .name = "fluxion_math", .module = mod }},
@@ -122,7 +122,7 @@ pub fn build(b: *std.Build) void {
     // optimised, the library included: a debug build's timings say nothing.
     const bench_optimize: std.lang.Optimize = if (optimize == .debug) .fast else optimize;
     const bench = b.addExecutable(.{ .name = "fluxion-math-bench", .root_module = b.createModule(.{
-        .root_source_file = b.path("bench/bench.zig"),
+        .root_source_file = b.path("Tools/Bench/bench.zig"),
         .target = target,
         .optimize = bench_optimize,
         .imports = &.{.{ .name = "fluxion_math", .module = b.createModule(.{

@@ -1,4 +1,4 @@
-# Writes the function part of Code/Foundation/Math/C3/fluxion_math.c3 from the C header: python tools/gen_c3.py Code/Foundation/Math/fluxion_math.h
+# Writes the function part of Code/Foundation/Math/C3/fluxion_math.c3 from the C header: python Tools/gen_c3.py Code/Foundation/Math/fluxion_math.h
 import re, sys
 src = open(sys.argv[1], encoding="utf-8").read()
 TYPES = {"vec2": "Vec2", "vec3": "Vec3", "vec4": "Vec4", "mat2": "Mat2", "mat3": "Mat3", "mat4": "Mat4",

@@ -18,7 +18,7 @@
         "Code",
         "UnitTests",
         "tests",
-        "examples",
+        "Data",
         "README.md",
     },
 }

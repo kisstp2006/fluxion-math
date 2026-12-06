@@ -53,6 +53,8 @@ modules:
 | `Code/Foundation/Math/C3/` | The C3 module, `fluxion::foundation::math`. |
 | `Code/Foundation/Math/Managed/` | The C# binding, `Fluxion.Math`, and its generator. |
 | `UnitTests/FoundationTest/Math/` | The C, C3 and C# tests. |
+| `Tools/` | The build's helper scripts and generators, and the benchmark (`Tools/Bench/`, `zig build bench`). |
+| `Data/Samples/` | The examples. |
 
 - **Zig** (`src/`) is that header translated (`addTranslateC`), with the
   methods, optionals and enums Zig code expects over it. The translation is Zig
