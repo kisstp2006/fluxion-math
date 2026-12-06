@@ -47,7 +47,10 @@ inline`, so a C caller pays nothing a hand-written expression would not.
 - **Zig** (`src/`) is that header translated (`addTranslateC`), with the
   methods, optionals and enums Zig code expects over it. The translation is Zig
   source, so the calls inline and run at compile time like Zig's own; the Zig
-  tests in `src/` check the C through it.
+  tests in `src/` check the C through it. `Mat4`'s products with a matrix, a
+  vector, a point and a direction are written in Zig with `@Vector`, the C's
+  sums in the C's order, so they keep the columns in registers and give the
+  same bits.
 - **C** callers include the header. `native/fluxion_math.c` compiles every
   function once more as an exported symbol: `zig build native` makes the
   shared library.
@@ -352,6 +355,7 @@ zig build native        # the C library, shared (for C and .NET)
 zig build test-managed  # the C# binding's tests (.NET 10 SDK)
 zig build example       # build and run the demo tour
 zig build docs        # generate API docs into zig-out/docs
+zig build bench         # time the bulk work (-- --out math.json writes fluxion-bench-v1)
 ```
 
 ## Conventions, and where they came from

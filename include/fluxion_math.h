@@ -663,6 +663,16 @@ FX_MATH_DEF bool fx_mat3_approx_eql(fx_mat3 a, fx_mat3 b) {
  * Mat4
  * --------------------------------------------------------------------- */
 
+/* Four floats as one value where the compiler has vector types; the helpers
+ * are not FX_MATH_DEF, so they are no part of the library's symbols. */
+#if defined(__GNUC__) || defined(__clang__) || defined(__Aro__)
+#  define FX_MATH_VECTORS 1
+typedef float fx__v4 __attribute__((vector_size(16)));
+static inline fx__v4 fx__v4_load(fx_vec4 v) { fx__v4 r = { v.x, v.y, v.z, v.w }; return r; }
+static inline fx__v4 fx__v4_splat(float s) { fx__v4 r = { s, s, s, s }; return r; }
+static inline fx_vec4 fx__v4_store(fx__v4 v) { fx_vec4 r = { v[0], v[1], v[2], v[3] }; return r; }
+#endif
+
 FX_MATH_DEF fx_mat4 fx_mat4_identity(void) {
     fx_mat4 m = { { { 1, 0, 0, 0 }, { 0, 1, 0, 0 }, { 0, 0, 1, 0 }, { 0, 0, 0, 1 } } };
     return m;
@@ -701,9 +711,20 @@ FX_MATH_DEF fx_mat4 fx_mat4_from_trs(fx_vec3 position, fx_quat rotation, fx_vec3
         fx_vec4_from_vec3(fx_vec3_scale(r.cols[2], s.z), 0),
         fx_vec4_from_vec3(position, 1));
 }
+/* ((c0 x + c1 y) + c2 z) + c3 w, two roundings a term, no fused multiply-add:
+ * on four lanes at once where the compiler has vector types (GCC, Clang, and
+ * Zig's translation of this header, which makes them @Vector), field by field
+ * elsewhere. The same sums in the same order, so the same bits either way. */
 FX_MATH_DEF fx_vec4 fx_mat4_mul_vec4(fx_mat4 m, fx_vec4 v) {
+#if defined(FX_MATH_VECTORS)
+    fx__v4 r = fx__v4_load(m.cols[0]) * fx__v4_splat(v.x) + fx__v4_load(m.cols[1]) * fx__v4_splat(v.y);
+    r = r + fx__v4_load(m.cols[2]) * fx__v4_splat(v.z);
+    r = r + fx__v4_load(m.cols[3]) * fx__v4_splat(v.w);
+    return fx__v4_store(r);
+#else
     return fx_vec4_add(fx_vec4_add(fx_vec4_add(fx_vec4_scale(m.cols[0], v.x), fx_vec4_scale(m.cols[1], v.y)),
         fx_vec4_scale(m.cols[2], v.z)), fx_vec4_scale(m.cols[3], v.w));
+#endif
 }
 FX_MATH_DEF fx_mat4 fx_mat4_mul(fx_mat4 a, fx_mat4 b) {
     return fx_mat4_from_cols(fx_mat4_mul_vec4(a, b.cols[0]), fx_mat4_mul_vec4(a, b.cols[1]),
@@ -752,6 +773,11 @@ FX_MATH_DEF float fx_mat4_minor_det(fx_mat4 m, size_t skip_row, size_t skip_col)
         sub[0][1] * (sub[1][0] * sub[2][2] - sub[1][2] * sub[2][0]) +
         sub[0][2] * (sub[1][0] * sub[2][1] - sub[1][1] * sub[2][0]);
 }
+/* The determinant of a 3x3 given by rows: fx_mat4_minor_det's sum, term for
+ * term. Not FX_MATH_DEF, so no part of the library's symbols. */
+static inline float fx__det3(float a00, float a01, float a02, float a10, float a11, float a12, float a20, float a21, float a22) {
+    return a00 * (a11 * a22 - a12 * a21) - a01 * (a10 * a22 - a12 * a20) + a02 * (a10 * a21 - a11 * a20);
+}
 FX_MATH_DEF float fx_mat4_det(fx_mat4 m) {
     float result = 0;
     float sign = 1;
@@ -761,16 +787,59 @@ FX_MATH_DEF float fx_mat4_det(fx_mat4 m) {
     }
     return result;
 }
-/* The general inverse; false for a singular matrix. */
+/* The general inverse; false for a singular matrix. Each of the sixteen
+ * minors once, by constant indices: the determinant's four are the
+ * adjugate's first column. */
 FX_MATH_DEF bool fx_mat4_inverse(fx_mat4 m, fx_mat4 *out) {
-    float d = fx_mat4_det(m);
+    /* The elements by row and column, as fx_mat4_at reads them. */
+    const float e00 = m.cols[0].x, e01 = m.cols[1].x, e02 = m.cols[2].x, e03 = m.cols[3].x;
+    const float e10 = m.cols[0].y, e11 = m.cols[1].y, e12 = m.cols[2].y, e13 = m.cols[3].y;
+    const float e20 = m.cols[0].z, e21 = m.cols[1].z, e22 = m.cols[2].z, e23 = m.cols[3].z;
+    const float e30 = m.cols[0].w, e31 = m.cols[1].w, e32 = m.cols[2].w, e33 = m.cols[3].w;
+    /* minor[r][c]: the determinant without row r and column c. */
+    const float minor[4][4] = {
+        {
+            fx__det3(e11, e12, e13, e21, e22, e23, e31, e32, e33),
+            fx__det3(e10, e12, e13, e20, e22, e23, e30, e32, e33),
+            fx__det3(e10, e11, e13, e20, e21, e23, e30, e31, e33),
+            fx__det3(e10, e11, e12, e20, e21, e22, e30, e31, e32),
+        },
+        {
+            fx__det3(e01, e02, e03, e21, e22, e23, e31, e32, e33),
+            fx__det3(e00, e02, e03, e20, e22, e23, e30, e32, e33),
+            fx__det3(e00, e01, e03, e20, e21, e23, e30, e31, e33),
+            fx__det3(e00, e01, e02, e20, e21, e22, e30, e31, e32),
+        },
+        {
+            fx__det3(e01, e02, e03, e11, e12, e13, e31, e32, e33),
+            fx__det3(e00, e02, e03, e10, e12, e13, e30, e32, e33),
+            fx__det3(e00, e01, e03, e10, e11, e13, e30, e31, e33),
+            fx__det3(e00, e01, e02, e10, e11, e12, e30, e31, e32),
+        },
+        {
+            fx__det3(e01, e02, e03, e11, e12, e13, e21, e22, e23),
+            fx__det3(e00, e02, e03, e10, e12, e13, e20, e22, e23),
+            fx__det3(e00, e01, e03, e10, e11, e13, e20, e21, e23),
+            fx__det3(e00, e01, e02, e10, e11, e12, e20, e21, e22),
+        },
+    };
+    /* fx_mat4_det's sum, from minors already in hand. */
+    float d = 0;
+    float sign = 1;
+    d += sign * e00 * minor[0][0];
+    sign = -sign;
+    d += sign * e01 * minor[0][1];
+    sign = -sign;
+    d += sign * e02 * minor[0][2];
+    sign = -sign;
+    d += sign * e03 * minor[0][3];
     if (d == 0) return false;
     float inv_det = 1.0f / d;
     fx_mat4 r;
     for (size_t row = 0; row < 4; row++) {
         for (size_t col = 0; col < 4; col++) {
             float cofactor_sign = ((row + col) % 2 == 0) ? 1.0f : -1.0f;
-            float value = cofactor_sign * fx_mat4_minor_det(m, col, row) * inv_det;
+            float value = cofactor_sign * minor[col][row] * inv_det;
             switch (row) {
             case 0: r.cols[col].x = value; break;
             case 1: r.cols[col].y = value; break;

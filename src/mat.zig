@@ -328,24 +328,41 @@ pub const Mat4 = extern struct {
 
     // -- applying one --
 
+    // The four below are the header's fx_mat4_mul_vec4 written here with
+    // `@Vector`: ((c0 x + c1 y) + c2 z) + c3 w, two roundings a term and no
+    // fused multiply-add, which is the header's sum in the header's order, so
+    // the same bits. Zig contracts nothing unless asked (`@setFloatMode`), and
+    // this keeps the columns in registers where the call through the C twin
+    // copies them field by field.
+
+    inline fn mulLanes(m: Mat4, v: Vec4) Vec4.Simd {
+        var sum = m.cols[0].simd() * @as(Vec4.Simd, @splat(v.x)) + m.cols[1].simd() * @as(Vec4.Simd, @splat(v.y));
+        sum = sum + m.cols[2].simd() * @as(Vec4.Simd, @splat(v.z));
+        sum = sum + m.cols[3].simd() * @as(Vec4.Simd, @splat(v.w));
+        return sum;
+    }
+
     pub fn mul(a: Mat4, b: Mat4) Mat4 {
-        return fxAs(Mat4, fxCall(fxc.fx_mat4_mul, .{ a, b }));
+        return .{ .cols = .{
+            .fromSimd(mulLanes(a, b.cols[0])), .fromSimd(mulLanes(a, b.cols[1])),
+            .fromSimd(mulLanes(a, b.cols[2])), .fromSimd(mulLanes(a, b.cols[3])),
+        } };
     }
 
     pub inline fn mulVec4(self: Mat4, v: Vec4) Vec4 {
-        return fxAs(Vec4, fxCall(fxc.fx_mat4_mul_vec4, .{ self, v }));
+        return .fromSimd(mulLanes(self, v));
     }
 
     /// A position: `w` is one, so the translation applies. The result is not
     /// divided through by `w` - for a projection matrix, which is the only
     /// kind that changes it, see `project`.
     pub inline fn mulPoint(self: Mat4, v: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_mat4_mul_point, .{ self, v }));
+        return Vec4.fromSimd(mulLanes(self, v.point())).xyz();
     }
 
     /// A direction: `w` is zero, so the translation does not apply.
     pub inline fn mulDir(self: Mat4, v: Vec3) Vec3 {
-        return fxAs(Vec3, fxCall(fxc.fx_mat4_mul_dir, .{ self, v }));
+        return Vec4.fromSimd(mulLanes(self, v.direction())).xyz();
     }
 
     /// A position, all the way through the perspective divide - so for a
@@ -834,4 +851,41 @@ test "printing lays a matrix out in rows" {
         \\|   1.000   0.000 |
         \\|   0.000   1.000 |
     , w2.buffered());
+}
+
+test "Mat4 products are the header's, bit for bit" {
+    // Random matrices, with every tenth element a value that is easy to get
+    // wrong: signed zeros, infinities, a subnormal, the largest float. NaN is
+    // left out: which of two NaNs a sum keeps is the compiler's to choose,
+    // here and in the C alike.
+    const specials = [_]f32{ 0.0, -0.0, std.math.inf(f32), -std.math.inf(f32), std.math.floatTrueMin(f32), std.math.floatMax(f32), 1e-30, -1e30 };
+    var prng = std.Random.DefaultPrng.init(0x3a7_4c0);
+    const random = prng.random();
+    const element = struct {
+        fn f(r: std.Random) f32 {
+            if (r.uintLessThan(u8, 10) == 0) return specials[r.uintLessThan(usize, specials.len)];
+            return (r.float(f32) * 2 - 1) * std.math.pow(f32, 10, @floatFromInt(r.intRangeAtMost(i32, -3, 3)));
+        }
+    }.f;
+    const bits = struct {
+        fn of(value: anytype) [@sizeOf(@TypeOf(value)) / 4]u32 {
+            return @bitCast(std.mem.toBytes(value));
+        }
+    }.of;
+    for (0..2000) |_| {
+        var a: [16]f32 = undefined;
+        var b: [16]f32 = undefined;
+        for (&a, &b) |*x, *y| {
+            x.* = element(random);
+            y.* = element(random);
+        }
+        const m = Mat4.fromArray(a);
+        const n = Mat4.fromArray(b);
+        const v = Vec4.init(element(random), element(random), element(random), element(random));
+        const p = v.xyz();
+        try testing.expectEqual(bits(fxAs(Mat4, fxCall(fxc.fx_mat4_mul, .{ m, n }))), bits(m.mul(n)));
+        try testing.expectEqual(bits(fxAs(Vec4, fxCall(fxc.fx_mat4_mul_vec4, .{ m, v }))), bits(m.mulVec4(v)));
+        try testing.expectEqual(bits(fxAs(Vec3, fxCall(fxc.fx_mat4_mul_point, .{ m, p }))), bits(m.mulPoint(p)));
+        try testing.expectEqual(bits(fxAs(Vec3, fxCall(fxc.fx_mat4_mul_dir, .{ m, p }))), bits(m.mulDir(p)));
+    }
 }

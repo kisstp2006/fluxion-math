@@ -90,6 +90,26 @@ pub fn build(b: *std.Build) void {
     const example_step = b.step("example", "Build and run the demo program");
     example_step.dependOn(&run_example.step);
 
+    // zig build bench [-- --out math.json]: vectors, matrices, quaternions,
+    // transforms and bounds in bulk, on values made from a fixed seed. Always
+    // optimised, the library included: a debug build's timings say nothing.
+    const bench_optimize: std.lang.Optimize = if (optimize == .debug) .fast else optimize;
+    const bench = b.addExecutable(.{ .name = "fluxion-math-bench", .root_module = b.createModule(.{
+        .root_source_file = b.path("bench/bench.zig"),
+        .target = target,
+        .optimize = bench_optimize,
+        .imports = &.{.{ .name = "fluxion_math", .module = b.createModule(.{
+            .root_source_file = b.path("src/root.zig"),
+            .target = target,
+            .optimize = bench_optimize,
+            .link_libc = target.result.os.tag != .freestanding,
+            .imports = &.{.{ .name = "fluxion_math_c", .module = cApi(b, target, bench_optimize) }},
+        }) }},
+    }) });
+    const run_bench = b.addRunArtifact(bench);
+    run_bench.addPassthruArgs();
+    b.step("bench", "Time vector, matrix, quaternion and bounds work in bulk").dependOn(&run_bench.step);
+
     // zig build docs -> zig-out/docs
     const docs_lib = b.addLibrary(.{
         .name = "fluxion-math",
@@ -120,8 +140,11 @@ fn cApi(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Opti
     return translate.createModule();
 }
 
+/// The C library, optimised even in a debug build: it is the header's
+/// functions as calls for C and .NET, and nothing in it is stepped through
+/// from Zig.
 fn nativeModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize) *std.Build.Module {
-    const m = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true });
+    const m = b.createModule(.{ .target = target, .optimize = if (optimize == .debug) .fast else optimize, .link_libc = true });
     m.addIncludePath(b.path("include"));
     m.addCSourceFile(.{ .file = b.path("native/fluxion_math.c"), .flags = &c_flags });
     return m;
