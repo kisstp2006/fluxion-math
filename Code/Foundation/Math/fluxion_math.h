@@ -75,16 +75,14 @@ extern "C" {
 #  define __builtin_inff() ((float)INFINITY)
 #endif
 
-#if defined(FX_MATH_BUILD)
-#  if defined(_WIN32) && defined(FX_MATH_SHARED)
-#    define FX_MATH_API __declspec(dllexport)
-#  elif defined(FX_MATH_SHARED) && defined(__GNUC__)
-#    define FX_MATH_API __attribute__((visibility("default")))
-#  else
-#    define FX_MATH_API
-#  endif
+#include "fluxion_basics.h"
+
+#if !defined(FX_MATH_BUILD)
+# define FX_MATH_API static inline
+#elif defined(FX_MATH_SHARED)
+# define FX_MATH_API FX_EXPORT
 #else
-#  define FX_MATH_API static inline
+# define FX_MATH_API
 #endif
 
 /* ------------------------------------------------------------------------

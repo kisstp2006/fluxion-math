@@ -67,6 +67,7 @@ pub fn build(b: *std.Build) void {
     // The header from C, warnings as errors: c_test.c.
     const c_test_mod = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true });
     c_test_mod.addIncludePath(b.path(module_dir));
+    useFoundation(b, c_test_mod);
     c_test_mod.addCSourceFile(.{ .file = b.path(tests_dir ++ "/c_test.c"), .flags = &c_flags });
     const c_test = b.addExecutable(.{ .name = "fluxion-math-c-test", .root_module = c_test_mod });
 
@@ -168,6 +169,7 @@ fn cApi(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Opti
         .link_libc = target.result.os.tag != .freestanding,
     });
     translate.addIncludePath(b.path(module_dir));
+    useFoundation(b, translate);
     return translate.createModule();
 }
 
@@ -182,9 +184,18 @@ fn cApi(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Opti
 fn nativeModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.lang.Optimize, shared: bool) *std.Build.Module {
     const m = b.createModule(.{ .target = target, .optimize = if (optimize == .debug) .fast else optimize, .link_libc = shared, .pic = true });
     m.addIncludePath(b.path(module_dir));
+    useFoundation(b, m);
     m.addCSourceFile(.{
         .file = b.path(module_dir ++ "/Implementation/fluxion_math.c"),
         .flags = if (shared) &(c_flags ++ [_][]const u8{ "-DFX_MATH_BUILD", "-DFX_MATH_SHARED" }) else &(c_flags ++ [_][]const u8{ "-DFX_MATH_BUILD", "-ffreestanding" }),
     });
     return m;
+}
+
+/// The Fluxion Foundation's headers: fluxion_basics.h, which the C header
+/// includes, and fluxion_test.h, which the C tests do.
+fn useFoundation(b: *std.Build, m: anytype) void {
+    const foundation = b.dependency("fluxion_foundation", .{});
+    m.addIncludePath(foundation.path("Code/Foundation/Basics"));
+    m.addIncludePath(foundation.path("Code/Foundation/Testing"));
 }
